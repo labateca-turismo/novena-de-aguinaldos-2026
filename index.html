@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f172a" />
-  <meta name="description" content="Novena de Aguinaldos católica animada (16 al 24 de diciembre), fiel a las pautas de la Conferencia Episcopal de Colombia y al Magisterio del Papa León XIV." />
+  <meta name="description" content="Novena de Aguinaldos católica animada (16 al 24 de diciembre) con ilustraciones, audios de villancicos, maracas y cántico de Gozos, fiel a la CEC y al Papa León XIV." />
   <link rel="manifest" href="manifest.json" />
   <title>Novena de Aguinaldos — Camino de Esperanza y Paz (Colombia)</title>
   <style>
@@ -13,7 +13,7 @@
       --bg-grad: radial-gradient(ellipse at top, #172542 0%, #0b1220 70%);
       --surface: #131e33;
       --surface-2: #1a2842;
-      --border: rgba(245, 198, 102, 0.24);
+      --border: rgba(245, 198, 102, 0.25);
       --text: #f8f5ee;
       --muted: #cbd5e1;
       --gold: #f5b942;
@@ -93,7 +93,7 @@
     .app-shell {
       position: relative;
       z-index: 1;
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       padding: 16px 16px 64px;
     }
@@ -112,222 +112,120 @@
       box-shadow: var(--shadow);
       margin-bottom: 16px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; }
     .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: var(--gold-soft);
-      border: 1px solid var(--border);
-      display: grid;
-      place-items: center;
-      font-size: 20px;
-      flex-shrink: 0;
+      width: 38px; height: 38px; border-radius: 12px;
+      background: var(--gold-soft); border: 1px solid var(--border);
+      display: grid; place-items: center; font-size: 20px; flex-shrink: 0;
     }
-    .brand h1 {
-      margin: 0;
-      font-size: 1.05rem;
-      line-height: 1.2;
-      color: var(--gold);
-      letter-spacing: 0.2px;
-    }
-    .brand p {
-      margin: 2px 0 0;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
+    .brand h1 { margin: 0; font-size: 1.05rem; line-height: 1.2; color: var(--gold); letter-spacing: 0.2px; }
+    .brand p { margin: 2px 0 0; font-size: 0.78rem; color: var(--muted); }
 
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 7px 11px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      appearance: none; border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); border-radius: 10px; padding: 7px 11px;
+      font-size: 0.82rem; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
       transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
     }
     .btn:hover { border-color: var(--gold); }
     .btn:active { transform: scale(0.97); }
-    .btn-primary {
-      background: var(--gold);
-      color: #141008;
-      border-color: var(--gold);
-    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--gold); color: #141008; border-color: var(--gold); }
     body.theme-paper .btn-primary { color: #ffffff; }
-    .btn-active {
-      background: var(--gold-soft);
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-    .btn-wa {
-      background: #15803d;
-      color: #ffffff;
-      border-color: #16a34a;
-    }
+    .btn-active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+    .btn-wa { background: #15803d; color: #ffffff; border-color: #16a34a; }
     .btn-wa:hover { background: #166534; }
 
-    /* Hero Pesebre + Velitas */
+    /* Hero Illustrated Banner + Velitas */
     .hero-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 16px;
-      margin-bottom: 16px;
-      overflow: hidden;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: 16px; margin-bottom: 16px; overflow: hidden;
     }
-    .pesebre-wrap {
+    .scene-frame {
       position: relative;
       border-radius: 14px;
       overflow: hidden;
-      background: linear-gradient(180deg, #0b1630 0%, #162647 58%, #2a1f1b 100%);
+      background: #0b1630;
       border: 1px solid var(--border);
       margin-bottom: 14px;
-    }
-    .pesebre-svg {
-      display: block;
+      aspect-ratio: 16 / 7.2;
+      min-height: 185px;
+      max-height: 310px;
       width: 100%;
-      height: auto;
-      max-height: 240px;
     }
-    .pesebre-caption {
+    .scene-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      animation: kenBurns 22s ease-in-out infinite alternate;
+      transition: opacity 0.45s ease;
+    }
+    @keyframes kenBurns {
+      0% { transform: scale(1) translate(0, 0); }
+      100% { transform: scale(1.07) translate(-1%, -1.5%); }
+    }
+    .scene-vignette {
       position: absolute;
-      left: 12px;
-      bottom: 10px;
-      right: 12px;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(11,18,32,0.12) 0%, rgba(11,18,32,0.05) 45%, rgba(11,18,32,0.82) 100%);
+      pointer-events: none;
+    }
+    .scene-caption {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 12px;
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       flex-wrap: wrap;
       gap: 8px;
-      pointer-events: none;
+    }
+    .scene-lema {
+      color: #fffbeb;
+      font-size: 1rem;
+      font-weight: 700;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+      margin: 4px 0 0;
     }
     .pesebre-badge {
-      background: rgba(11, 18, 32, 0.8);
+      background: rgba(11, 18, 32, 0.82);
       color: #fef3c7;
-      border: 1px solid rgba(245, 185, 66, 0.45);
-      padding: 5px 10px;
+      border: 1px solid rgba(245, 185, 66, 0.5);
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       backdrop-filter: blur(4px);
     }
 
-    /* Progressive SVG layers */
-    .nativity-layer {
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-    .nativity-layer.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @keyframes starPulse {
-      0%, 100% { opacity: 0.85; transform: scale(1); }
-      50% { opacity: 1; transform: scale(1.1); }
-    }
-    .star-glow {
-      transform-origin: 400px 48px;
-      animation: starPulse 3.2s ease-in-out infinite;
-    }
-
     /* 9 Velitas selector */
-    .velitas-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .velitas-header h2 {
-      margin: 0;
-      font-size: 0.95rem;
-      color: var(--gold);
-    }
-    .velitas-grid {
-      display: grid;
-      grid-template-columns: repeat(9, minmax(56px, 1fr));
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
+    .velitas-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .velitas-header h2 { margin: 0; font-size: 0.95rem; color: var(--gold); }
+    .velitas-grid { display: grid; grid-template-columns: repeat(9, minmax(56px, 1fr)); gap: 6px; overflow-x: auto; padding-bottom: 4px; }
     .velita-btn {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 4px 6px;
-      cursor: pointer;
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 8px 4px 6px; cursor: pointer; color: var(--text);
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
       transition: border-color 0.2s, transform 0.15s, background 0.2s;
     }
     .velita-btn:hover { border-color: var(--gold); }
-    .velita-btn.current {
-      border-color: var(--gold);
-      background: var(--gold-soft);
-      box-shadow: 0 0 0 1px var(--gold);
-    }
-    .candle-graphic {
-      position: relative;
-      width: 14px;
-      height: 30px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-    }
-    .candle-body {
-      width: 12px;
-      height: 18px;
-      border-radius: 3px 3px 2px 2px;
-      background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 100%);
-      border: 1px solid rgba(0, 0, 0, 0.15);
-    }
-    .velita-btn.lit .candle-body {
-      background: linear-gradient(180deg, #fffbeb 0%, #fde68a 100%);
-    }
+    .velita-btn.current { border-color: var(--gold); background: var(--gold-soft); box-shadow: 0 0 0 1px var(--gold); }
+    .candle-graphic { position: relative; width: 14px; height: 30px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+    .candle-body { width: 12px; height: 18px; border-radius: 3px 3px 2px 2px; background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 100%); border: 1px solid rgba(0, 0, 0, 0.15); }
+    .velita-btn.lit .candle-body { background: linear-gradient(180deg, #fffbeb 0%, #fde68a 100%); }
     .candle-flame {
-      width: 8px;
-      height: 11px;
-      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      width: 8px; height: 11px; border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
       background: radial-gradient(circle at 50% 70%, #ffffff 0%, #fde047 45%, #f97316 100%);
       box-shadow: 0 0 10px 3px rgba(251, 191, 36, 0.7);
-      margin-bottom: 1px;
-      opacity: 0;
-      transform: scale(0.4);
-      transition: opacity 0.3s ease, transform 0.3s ease;
+      margin-bottom: 1px; opacity: 0; transform: scale(0.4); transition: opacity 0.3s ease, transform 0.3s ease;
     }
-    .velita-btn.lit .candle-flame,
-    .velita-btn.current .candle-flame {
-      opacity: 1;
-      transform: scale(1);
-      animation: flicker 2.1s ease-in-out infinite alternate;
-    }
-    .velita-btn.current:not(.lit) .candle-flame {
-      opacity: 0.65;
-    }
+    .velita-btn.lit .candle-flame, .velita-btn.current .candle-flame { opacity: 1; transform: scale(1); animation: flicker 2.1s ease-in-out infinite alternate; }
+    .velita-btn.current:not(.lit) .candle-flame { opacity: 0.65; }
     @keyframes flicker {
       0% { transform: scale(1) rotate(-2deg); }
       50% { transform: scale(1.06, 0.96) rotate(2deg); }
@@ -337,364 +235,192 @@
     .velita-date { font-size: 0.68rem; color: var(--muted); }
 
     /* Stepper / Sections nav */
-    .steps-bar {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding: 4px 2px 10px;
-      margin-bottom: 12px;
-      scrollbar-width: thin;
-    }
+    .steps-bar { display: flex; gap: 6px; overflow-x: auto; padding: 4px 2px 10px; margin-bottom: 12px; scrollbar-width: thin; }
     .step-pill {
-      white-space: nowrap;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      border-radius: 999px;
-      padding: 7px 13px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
+      white-space: nowrap; border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      border-radius: 999px; padding: 7px 13px; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.2s;
     }
-    .step-pill.active {
-      background: var(--gold);
-      color: #141008;
-      border-color: var(--gold);
-    }
+    .step-pill.active { background: var(--gold); color: #141008; border-color: var(--gold); }
     body.theme-paper .step-pill.active { color: #ffffff; }
+
+    /* Audio Control Bar */
+    .audio-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      margin: 12px 0 16px;
+    }
+    .audio-bar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .audio-status {
+      font-size: 0.82rem;
+      color: var(--gold);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+    }
+    .eq-bars span {
+      width: 3px;
+      background: var(--gold);
+      border-radius: 2px;
+      animation: eqBounce 0.7s ease-in-out infinite alternate;
+    }
+    .eq-bars span:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bars span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes eqBounce {
+      from { height: 4px; }
+      to { height: 14px; }
+    }
 
     /* Main reading card */
     .reading-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 24px 22px;
-      margin-bottom: 16px;
-      animation: fadeUp 0.28s ease;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 24px 22px; margin-bottom: 16px; animation: fadeUp 0.28s ease;
     }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
     .reading-meta {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 8px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
     }
-    .step-kicker {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.9px;
-      color: var(--gold);
-      font-weight: 700;
-    }
-    .reading-title {
-      margin: 4px 0 0;
-      font-size: calc(1.38rem * var(--font-scale));
-      line-height: 1.25;
-      color: var(--text);
-    }
+    .step-kicker { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.9px; color: var(--gold); font-weight: 700; }
+    .reading-title { margin: 4px 0 0; font-size: calc(1.38rem * var(--font-scale)); line-height: 1.25; color: var(--text); }
 
-    .prayer-text {
-      font-size: calc(1.06rem * var(--font-scale));
-      line-height: 1.8;
-      color: var(--text);
-    }
-    .prayer-text p {
-      margin: 0 0 14px;
-    }
+    .prayer-text { font-size: calc(1.06rem * var(--font-scale)); line-height: 1.8; color: var(--text); }
+    .prayer-text p { margin: 0 0 14px; }
     .prayer-text p:last-child { margin-bottom: 0; }
 
-    .scripture-box {
+    .fixed-prayer-card {
       background: var(--surface-2);
-      border-left: 4px solid var(--gold);
-      border-radius: 0 12px 12px 0;
-      padding: 12px 16px;
-      margin: 0 0 16px;
-    }
-    .scripture-ref {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--gold);
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      margin-bottom: 4px;
-    }
-    .scripture-quote {
-      margin: 0;
-      font-style: italic;
-      font-size: calc(1rem * var(--font-scale));
-      color: var(--text);
-    }
-
-    .rubric {
-      background: var(--gold-soft);
-      border-left: 3px solid var(--gold);
-      padding: 10px 14px;
-      border-radius: 0 10px 10px 0;
-      font-size: calc(0.9rem * var(--font-scale));
-      color: var(--text);
-      margin: 14px 0;
-    }
-
-    /* Rosary / Hail Mary interactive beads */
-    .beads-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      margin-top: 16px;
-      padding: 12px 14px;
-      background: var(--surface-2);
-      border-radius: 12px;
       border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 0 14px 14px 0;
+      padding: 14px 16px;
+      margin-top: 14px;
     }
-    .bead {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 2px solid var(--gold);
-      background: transparent;
+    .fixed-prayer-card h4 {
+      margin: 0 0 6px;
       color: var(--gold);
-      font-weight: 700;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      transition: all 0.2s;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
-    .bead.done {
-      background: var(--gold);
-      color: #141008;
+    .fixed-prayer-card p {
+      margin: 0;
+      font-size: calc(0.98rem * var(--font-scale));
+      line-height: 1.7;
     }
-    body.theme-paper .bead.done { color: #ffffff; }
 
-    /* Gozos styling */
-    .gozo-refrain {
+    .closing-invocation {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 14px;
       background: var(--gold-soft);
       border: 1px solid var(--gold);
-      border-radius: 14px;
-      padding: 14px 16px;
       text-align: center;
-      font-weight: 700;
       font-size: calc(1.12rem * var(--font-scale));
+      font-weight: 700;
       color: var(--gold);
-      margin: 14px 0;
-      position: relative;
     }
-    .gozo-refrain.pulse-on {
-      animation: goldenBeat 1.5s ease-in-out infinite;
+
+    .scripture-box {
+      background: var(--surface-2); border-left: 4px solid var(--gold);
+      border-radius: 0 12px 12px 0; padding: 14px 16px; margin: 14px 0 16px;
     }
+    .scripture-ref { font-size: 0.82rem; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px; }
+    .scripture-quote { margin: 0; font-style: italic; font-size: calc(1.04rem * var(--font-scale)); color: var(--text); }
+
+    .rubric {
+      background: var(--gold-soft); border-left: 3px solid var(--gold);
+      padding: 10px 14px; border-radius: 0 10px 10px 0; font-size: calc(0.9rem * var(--font-scale)); color: var(--text); margin: 14px 0;
+    }
+
+    .beads-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      margin-top: 14px; padding: 12px 14px; background: var(--surface-2); border-radius: 12px; border: 1px solid var(--border);
+    }
+    .bead {
+      width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--gold);
+      background: transparent; color: var(--gold); font-weight: 700; cursor: pointer; display: grid; place-items: center; transition: all 0.2s;
+    }
+    .bead.done { background: var(--gold); color: #141008; }
+    body.theme-paper .bead.done { color: #ffffff; }
+
+    /* Gozos */
+    .gozo-refrain {
+      background: var(--gold-soft); border: 1px solid var(--gold); border-radius: 14px;
+      padding: 14px 16px; text-align: center; font-weight: 700;
+      font-size: calc(1.12rem * var(--font-scale)); color: var(--gold); margin: 14px 0;
+    }
+    .gozo-refrain.pulse-on { animation: goldenBeat 1.5s ease-in-out infinite; }
     @keyframes goldenBeat {
       0%, 100% { box-shadow: 0 0 0 0 rgba(245, 185, 66, 0.35); transform: scale(1); }
       50% { box-shadow: 0 0 0 10px rgba(245, 185, 66, 0); transform: scale(1.015); }
     }
-    .gozo-stanza {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 18px;
-      margin-bottom: 12px;
-    }
-    .gozo-num {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--gold);
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      margin-bottom: 6px;
-    }
+    .gozo-stanza { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; margin-bottom: 12px; }
+    .gozo-num { font-size: 0.78rem; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; }
 
-    /* Reflection & Pastoral cards */
-    .pastoral-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-    .pastoral-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-    }
-    .pastoral-box h4 {
-      margin: 0 0 6px;
-      font-size: 0.88rem;
-      color: var(--gold);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .pastoral-box p {
-      margin: 0;
-      font-size: calc(0.95rem * var(--font-scale));
-      color: var(--text);
-    }
+    /* 6-element Pastoral grid */
+    .pastoral-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
+    .pastoral-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+    .pastoral-box h4 { margin: 0 0 6px; font-size: 0.88rem; color: var(--gold); display: flex; align-items: center; gap: 6px; }
+    .pastoral-box p { margin: 0; font-size: calc(0.96rem * var(--font-scale)); color: var(--text); }
 
-    details.collapsible {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 16px;
-      margin-top: 14px;
-    }
-    details.collapsible summary {
-      cursor: pointer;
-      font-weight: 700;
-      color: var(--gold);
-      font-size: calc(0.95rem * var(--font-scale));
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
+    details.collapsible { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px 16px; margin-top: 14px; }
+    details.collapsible summary { cursor: pointer; font-weight: 700; color: var(--gold); font-size: calc(0.95rem * var(--font-scale)); list-style: none; display: flex; align-items: center; justify-content: space-between; }
     details.collapsible summary::-webkit-details-marker { display: none; }
 
-    /* Temporary private intentions */
-    .intentions-box {
-      margin-top: 16px;
-      padding: 14px 16px;
-      background: var(--surface-2);
-      border: 1px dashed var(--border);
-      border-radius: 14px;
-    }
-    .intentions-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 8px;
-      flex-wrap: wrap;
-    }
-    .intentions-row input {
-      flex: 1;
-      min-width: 190px;
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.92rem;
-    }
-    .intentions-list {
-      list-style: none;
-      padding: 0;
-      margin: 10px 0 0;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .intentions-list li {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.9rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
+    .intentions-box { margin-top: 16px; padding: 14px 16px; background: var(--surface-2); border: 1px dashed var(--border); border-radius: 14px; }
+    .intentions-row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+    .intentions-row input { flex: 1; min-width: 190px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 0.92rem; }
+    .intentions-list { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-direction: column; gap: 6px; }
+    .intentions-list li { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; font-size: 0.9rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 
-    /* Villancicos tabs */
-    .carol-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-    .carol-lyrics {
-      white-space: pre-line;
-      font-size: calc(1.02rem * var(--font-scale));
-      line-height: 1.75;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-    }
+    .carol-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .carol-lyrics { white-space: pre-line; font-size: calc(1.02rem * var(--font-scale)); line-height: 1.75; background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
 
-    /* Footer navigation */
-    .nav-footer {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-    }
+    .nav-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
 
     /* TV / Sala Mode */
-    body.tv-mode .app-shell {
-      max-width: 1180px;
-      padding: 18px 24px 48px;
-    }
-    body.tv-mode .hero-card {
-      display: none;
-    }
-    body.tv-mode .reading-card {
-      padding: 34px 38px;
-      min-height: 62vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    body.tv-mode .prayer-text {
-      font-size: calc(1.42rem * var(--font-scale));
-      line-height: 1.75;
-    }
-    body.tv-mode .reading-title {
-      font-size: calc(1.85rem * var(--font-scale));
-    }
-    .tv-pager {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-top: 18px;
-      padding: 12px 16px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-    }
-    body.tv-mode .tv-pager.active {
-      display: flex;
-    }
+    body.tv-mode .app-shell { max-width: 1180px; padding: 18px 24px 48px; }
+    body.tv-mode .hero-card { display: none; }
+    body.tv-mode .reading-card { padding: 34px 38px; min-height: 62vh; display: flex; flex-direction: column; justify-content: space-between; }
+    body.tv-mode .prayer-text { font-size: calc(1.42rem * var(--font-scale)); line-height: 1.75; }
+    body.tv-mode .reading-title { font-size: calc(1.85rem * var(--font-scale)); }
+    .tv-pager { display: none; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; padding: 12px 16px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; }
+    body.tv-mode .tv-pager.active { display: flex; }
 
-    .pastoral-note {
-      font-size: 0.84rem;
-      color: var(--muted);
-      text-align: center;
-      margin-top: 22px;
-      padding: 14px 16px;
-      border-top: 1px solid var(--border);
-      line-height: 1.6;
-    }
+    .pastoral-note { font-size: 0.84rem; color: var(--muted); text-align: center; margin-top: 22px; padding: 14px 16px; border-top: 1px solid var(--border); line-height: 1.6; }
 
     @media (max-width: 640px) {
       .reading-card { padding: 18px 15px; }
       .topbar { padding: 10px 12px; }
       .btn { padding: 6px 9px; font-size: 0.78rem; }
+      .scene-frame { aspect-ratio: 16 / 9; }
     }
-
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
       #star-canvas { display: none; }
     }
-
     @media print {
-      #star-canvas, .topbar, .velitas-grid, .steps-bar, .nav-footer, .intentions-box, .btn { display: none !important; }
+      #star-canvas, .topbar, .velitas-grid, .steps-bar, .nav-footer, .intentions-box, .btn, .audio-bar { display: none !important; }
       body { background: #ffffff !important; color: #000000 !important; }
       .reading-card, .hero-card { box-shadow: none !important; border: 1px solid #cccccc !important; }
     }
@@ -724,117 +450,16 @@
       </div>
     </header>
 
-    <!-- PROGRESSIVE PESEBRE + 9 VELITAS -->
-    <section class="hero-card" aria-label="Pesebre progresivo y selector de días">
-      <div class="pesebre-wrap">
-        <svg class="pesebre-svg" viewBox="0 0 800 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pesebre progresivo de Adviento y Navidad">
-          <defs>
-            <radialGradient id="starGrad" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#fffbeb" stop-opacity="1"/>
-              <stop offset="40%" stop-color="#fde047" stop-opacity="0.75"/>
-              <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
-            </radialGradient>
-            <radialGradient id="childGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.95"/>
-              <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.35"/>
-              <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
-            </radialGradient>
-            <linearGradient id="hillGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#1e293b"/>
-              <stop offset="100%" stop-color="#0f172a"/>
-            </linearGradient>
-          </defs>
-
-          <!-- Day 1: Hills & Stable -->
-          <g id="layer-1" class="nativity-layer visible">
-            <path d="M0 215 Q160 155 340 198 T800 185 L800 260 L0 260 Z" fill="url(#hillGrad)"/>
-            <path d="M0 232 Q250 195 520 222 T800 215 L800 260 L0 260 Z" fill="#1e1714"/>
-            <polygon points="270,132 400,78 530,132" fill="#4a2e1b" stroke="#92400e" stroke-width="3"/>
-            <rect x="295" y="132" width="12" height="92" fill="#5c3a21"/>
-            <rect x="493" y="132" width="12" height="92" fill="#5c3a21"/>
-            <rect x="290" y="218" width="220" height="10" rx="3" fill="#3f2716"/>
-            <circle cx="95" cy="48" r="2" fill="#fef3c7" opacity="0.8"/>
-            <circle cx="170" cy="76" r="1.6" fill="#fef3c7" opacity="0.7"/>
-            <circle cx="630" cy="54" r="2.2" fill="#fef3c7" opacity="0.85"/>
-            <circle cx="715" cy="82" r="1.8" fill="#fef3c7" opacity="0.7"/>
-            <circle cx="240" cy="36" r="1.5" fill="#fef3c7" opacity="0.75"/>
-          </g>
-
-          <!-- Day 2: Angel of Annunciation -->
-          <g id="layer-2" class="nativity-layer">
-            <circle cx="210" cy="92" r="28" fill="url(#starGrad)" opacity="0.45"/>
-            <path d="M188 94 Q170 76 196 80 Q204 88 202 100 Z" fill="#fde68a" opacity="0.85"/>
-            <path d="M232 94 Q250 76 224 80 Q216 88 218 100 Z" fill="#fde68a" opacity="0.85"/>
-            <circle cx="210" cy="78" r="7" fill="#fef3c7"/>
-            <path d="M202 87 L218 87 L223 116 L197 116 Z" fill="#fffbeb"/>
-          </g>
-
-          <!-- Day 3: Light beam of Incarnation -->
-          <g id="layer-3" class="nativity-layer">
-            <polygon points="400,52 335,222 465,222" fill="url(#childGlow)" opacity="0.38"/>
-          </g>
-
-          <!-- Day 4: Mary & Joseph -->
-          <g id="layer-4" class="nativity-layer">
-            <circle cx="350" cy="154" r="10" fill="#f1d0b0"/>
-            <path d="M336 166 Q350 160 364 166 L369 220 L331 220 Z" fill="#7c2d12"/>
-            <line x1="328" y1="148" x2="325" y2="220" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="448" cy="160" r="9.5" fill="#f1d0b0"/>
-            <path d="M435 168 Q448 162 461 168 L468 220 L428 220 Z" fill="#1d4ed8"/>
-            <path d="M438 152 Q448 144 458 152 L463 176 L433 176 Z" fill="#dbeafe" opacity="0.85"/>
-          </g>
-
-          <!-- Day 5: Donkey on the way to Bethlehem -->
-          <g id="layer-5" class="nativity-layer">
-            <ellipse cx="145" cy="208" rx="22" ry="12" fill="#64748b"/>
-            <circle cx="168" cy="197" r="8" fill="#64748b"/>
-            <path d="M167 190 L164 179 M172 190 L175 180" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
-            <line x1="132" y1="216" x2="132" y2="232" stroke="#475569" stroke-width="4"/>
-            <line x1="156" y1="216" x2="156" y2="232" stroke="#475569" stroke-width="4"/>
-          </g>
-
-          <!-- Day 6: Warm hospitality lantern -->
-          <g id="layer-6" class="nativity-layer">
-            <circle cx="301" cy="154" r="22" fill="url(#starGrad)" opacity="0.6"/>
-            <rect x="296" y="146" width="10" height="14" rx="2" fill="#fef08a" stroke="#b45309" stroke-width="1.5"/>
-            <line x1="301" y1="132" x2="301" y2="146" stroke="#b45309" stroke-width="2"/>
-          </g>
-
-          <!-- Day 7: Ox & Empty Manger (signo de espera según Directorio 111) -->
-          <g id="layer-7" class="nativity-layer">
-            <ellipse cx="555" cy="208" rx="26" ry="14" fill="#78350f"/>
-            <circle cx="530" cy="198" r="10" fill="#78350f"/>
-            <path d="M523 190 Q518 183 526 184 M534 190 Q539 183 531 184" stroke="#fde68a" stroke-width="2" fill="none"/>
-            <path d="M380 218 L420 218 L413 203 L387 203 Z" fill="#92400e" stroke="#f59e0b" stroke-width="1.5"/>
-            <path d="M384 203 Q400 194 416 203" fill="#eab308"/>
-          </g>
-
-          <!-- Day 8: Shepherds, sheep & Bright Star of Bethlehem -->
-          <g id="layer-8" class="nativity-layer">
-            <circle cx="655" cy="176" r="8" fill="#e5be9e"/>
-            <path d="M645 186 L665 186 L668 224 L642 224 Z" fill="#3f6212"/>
-            <line x1="670" y1="168" x2="672" y2="224" stroke="#a16207" stroke-width="2.5"/>
-            <ellipse cx="622" cy="218" rx="13" ry="8" fill="#f8fafc"/>
-            <circle cx="611" cy="214" r="4.5" fill="#1e293b"/>
-            <ellipse cx="694" cy="220" rx="11" ry="7" fill="#f1f5f9"/>
-            <circle cx="684" cy="216" r="4" fill="#1e293b"/>
-            <g class="star-glow">
-              <circle cx="400" cy="48" r="34" fill="url(#starGrad)"/>
-              <polygon points="400,22 406,42 426,48 406,54 400,74 394,54 374,48 394,42" fill="#fffbeb"/>
-            </g>
-          </g>
-
-          <!-- Day 9: Baby Jesus placed in the Manger on Christmas Eve -->
-          <g id="layer-9" class="nativity-layer">
-            <circle cx="400" cy="198" r="42" fill="url(#childGlow)"/>
-            <ellipse cx="400" cy="200" rx="12" ry="6.5" fill="#fffbeb"/>
-            <circle cx="392" cy="197" r="5" fill="#f5cfa8"/>
-            <circle cx="392" cy="197" r="8.5" fill="none" stroke="#fde047" stroke-width="1.5" opacity="0.9"/>
-          </g>
-        </svg>
-
-        <div class="pesebre-caption">
-          <span class="pesebre-badge" id="pesebre-label">Día 1 · 16 de diciembre</span>
+    <!-- ILLUSTRATED SCENE + 9 VELITAS -->
+    <section class="hero-card" aria-label="Ilustración del día y selector de los 9 días">
+      <div class="scene-frame">
+        <img id="scene-img" class="scene-img" src="assets/pesebre_espera.jpg" alt="Escena navideña de la Novena de Aguinaldos" />
+        <div class="scene-vignette"></div>
+        <div class="scene-caption">
+          <div>
+            <span class="pesebre-badge" id="pesebre-label">Día 1 · 16 de diciembre</span>
+            <p class="scene-lema" id="scene-lema">«Dios se hace humano para dignificar nuestra vida.»</p>
+          </div>
           <span class="pesebre-badge" id="pesebre-progress">0/9 velitas encendidas</span>
         </div>
       </div>
@@ -846,11 +471,11 @@
       <div class="velitas-grid" id="velitas-grid" role="tablist" aria-label="Días de la Novena"></div>
 
       <details class="collapsible" style="margin-top:12px;">
-        <summary>⛪ Orientaciones pastorales para rezar bien (Conferencia Episcopal de Colombia y Papa León XIV) <span>▾</span></summary>
+        <summary>⛪ Orientaciones pastorales (Conferencia Episcopal de Colombia y Papa León XIV, 2026) <span>▾</span></summary>
         <div style="margin-top:10px; font-size:0.88rem; color:var(--muted); line-height:1.6;">
-          <p style="margin:0 0 8px;">• <strong>Sentido litúrgico (CEC, nov. 2026):</strong> Las devociones populares secundan la liturgia y conducen a ella; no la reemplazan. La Novena y el pesebre nos llevan al altar (Confesión y Eucaristía de Nochebuena).</p>
-          <p style="margin:0 0 8px;">• <strong>Cómo rezarla en familia:</strong> Asignar con anticipación quién leerá, leer despacio ante el pesebre (con la cuna vacía hasta el 24 de diciembre, según <em>Directorio 111</em> y <em>Admirabile signum</em>) y dejar el encuentro, la comida y la música para después de la oración.</p>
-          <p style="margin:0;">• <strong>En comunión con el Papa León XIV (Adviento 2026):</strong> Vivimos esta espera en el silencio acogedor de María, custodiando la dignidad de la persona humana y el encuentro real cara a cara (<em>Magnifica Humanitas</em>), pidiendo pasos concretos de paz y orando especialmente este diciembre <strong>por las familias monoparentales</strong>.</p>
+          <p style="margin:0 0 8px;">• <strong>Sentido litúrgico (CEC, nov. 2026):</strong> Las devociones populares secundan la liturgia y conducen a ella; no la reemplazan. La Novena nos prepara para la <strong>Confesión</strong> y la <strong>Eucaristía de Nochebuena y Navidad</strong>.</p>
+          <p style="margin:0 0 8px;">• <strong>Cómo rezarla en familia:</strong> Asignar turnos de lectura, contemplar el signo del día ante el pesebre (con la cuna vacía hasta el 24 de diciembre, <em>Directorio 111</em>) y dejar la comida y celebración para después de la oración.</p>
+          <p style="margin:0;">• <strong>En comunión con el Papa León XIV (Adviento 2026):</strong> Vivimos esta espera custodiando la dignidad humana (<em>Magnifica Humanitas</em>), dando pasos concretos hacia la paz y orando especialmente este diciembre <strong>por las familias monoparentales</strong>.</p>
         </div>
       </details>
     </section>
@@ -864,19 +489,24 @@
     <!-- PASTORAL NOTE -->
     <footer class="pastoral-note">
       🕊️ <strong>Criterio pastoral (Conferencia Episcopal de Colombia):</strong> <em>«La corona, la Novena, el pesebre y el árbol están al servicio de la contemplación. Vividos así, no nos alejan del altar: nos llevan a él.»</em><br/>
-      Te invitamos a acercarte en estos días al sacramento de la <strong>Reconciliación</strong> y celebrar en comunidad la <strong>Eucaristía de Nochebuena y Navidad</strong>.
+      <strong>Audio 100% offline:</strong> las melodías de los villancicos, el cántico de los Gozos y las maracas se generan en vivo desde la propia app sin consumir datos.
     </footer>
   </div>
 
   <script>
     // =========================================================================
-    // DATOS COMPLETOS: NOVENA DE AGUINALDOS (TRADICIÓN COLOMBIANA + PAUTAS CEC / PAPA LEÓN XIV 2026)
+    // ORACIONES FIJAS COMPLETAS (INCLUYE PADRE NUESTRO, AVEMARÍA Y GLORIA)
     // =========================================================================
+    const FIXED_BASICS = {
+      padreNuestro: "Padre nuestro, que estás en el cielo, santificado sea tu Nombre; venga a nosotros tu Reino; hágase tu voluntad en la tierra como en el cielo. Danos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden; no nos dejes caer en la tentación, y líbranos del mal. Amén.",
+      aveMaria: "Dios te salve, María, llena eres de gracia, el Señor es contigo. Bendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús. Santa María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.",
+      gloria: "Gloria al Padre, y al Hijo, y al Espíritu Santo. Como era en el principio, ahora y siempre, por los siglos de los siglos. Amén."
+    };
+
     const PRAYERS = {
       todosLosDias: [
         "Benignísimo Dios de infinita caridad, que tanto amasteis a los hombres, que les disteis en vuestro Hijo la mejor prenda de vuestro amor, para que hecho hombre en las entrañas de una Virgen naciese en un pesebre para nuestra salud y remedio; yo, en nombre de todos los mortales, os doy infinitas gracias por tan soberano beneficio.",
-        "En retorno de él os ofrezco la pobreza, humildad y demás virtudes de vuestro Hijo humanado, suplicándoos por sus divinos méritos, por las incomodidades con que nació y por las tiernas lágrimas que derramó en el pesebre, que dispongáis nuestros corazones con humildad profunda, con amor encendido, con total desprecio de todo lo terreno, para que Jesús recién nacido tenga en ellos su cuna y more eternamente. Amén.",
-        "(Se reza tres veces el Gloria al Padre, al Hijo y al Espíritu Santo.)"
+        "En retorno de él os ofrezco la pobreza, humildad y demás virtudes de vuestro Hijo humanado, suplicándoos por sus divinos méritos, por las incomodidades con que nació y por las tiernas lágrimas que derramó en el pesebre, que dispongáis nuestros corazones con humildad profunda, con amor encendido, con total desprecio de todo lo terreno, para que Jesús recién nacido tenga en ellos su cuna y more eternamente. Amén."
       ],
       virgen: [
         "Soberana María, que por vuestras grandes virtudes y especialmente por vuestra humildad, merecisteis que todo un Dios os escogiese por madre suya, os suplico que vos misma preparéis y dispongáis mi alma y la de todos los que en este tiempo hicieren esta novena, para el nacimiento espiritual de vuestro adorado Hijo.",
@@ -891,6 +521,7 @@
         "Llenos de confianza en Vos, ¡oh Jesús!, que sois la misma verdad, venimos a exponeros toda nuestra miseria. Ayudadnos a llevar una vida santa, para conseguir una eternidad bienaventurada. Concedednos, por los méritos infinitos de vuestra encarnación y de vuestra infancia, la gracia de la cual necesitamos tanto.",
         "Nos entregamos a Vos, ¡oh Niño omnipotente!, seguros de que no quedará frustrada nuestra esperanza, y de que en virtud de vuestra divina promesa, acogeréis y despacharéis favorablemente nuestra súplica. Amén."
       ],
+      cierreNinoJesus: "Divino Niño Jesús, bendícenos con tu amor.",
       gozos: [
         "¡Oh, Sapiencia suma del Dios soberano,\nque a infantil alcance te rebajas sacro!\n¡Oh, Divino Niño, ven para enseñarnos\nla prudencia que hace verdaderos sabios!",
         "¡Oh, Adonaí potente que a Moisés hablando,\nde Israel al pueblo diste los mandatos!\n¡Ah, ven prontamente para rescatarnos,\ny que un niño débil muestre fuerte el brazo!",
@@ -907,320 +538,435 @@
       ]
     };
 
+    const SCENE_IMAGES = {
+      espera: "assets/pesebre_espera.jpg",
+      camino: "assets/camino_belen.jpg",
+      familia: "assets/sagrada_familia.jpg",
+      navidad: "assets/nino_jesus.jpg"
+    };
+
     const DAYS = [
       {
-        day: 1,
-        date: "16 de diciembre",
-        theme: "La Promesa: Reavivar la esperanza en Dios",
-        pesebreHint: "Se prepara el portal con la cuna vacía en signo de espera",
-        scriptureRef: "Isaías 9, 1.5",
-        scriptureText: "«El pueblo que caminaba en tinieblas vio una luz grande... Porque un niño nos ha nacido, un hijo se nos ha dado.»",
+        day: 1, date: "16 de diciembre", image: SCENE_IMAGES.espera, villancicoInicial: 0,
+        lema: "Dios se hace humano para dignificar nuestra vida.",
+        signo: "Una vela blanca encendida frente al pesebre, signo de la Luz verdadera que ilumina la dignidad de cada persona. Al encenderla, cada integrante de la familia nombra un motivo de gratitud por la vida.",
+        scriptureRef: "Juan 1, 14",
+        scriptureText: "Y la Palabra se hizo carne, y puso su morada entre nosotros, y hemos contemplado su gloria, gloria que recibe del Padre como Hijo único, lleno de gracia y de verdad.",
+        meditacion: [
+          "Al iniciar esta Novena de Aguinaldos, contemplamos el asombro más grande de la fe cristiana: Dios no quiso salvarnos desde lejos, sino que asumió nuestra carne, nuestra historia y nuestros afectos. Al hacerse uno de nosotros, Cristo revela la «Magnifica Humanitas», esa grandeza sagrada que habita en todo ser humano, desde el abuelo que guarda la memoria hasta el niño que descubre el mundo.",
+          "En medio de las prisas y heridas que atraviesan nuestra sociedad colombiana y el mundo entero, esta primera noche nos invita a mirarnos en casa con ojos nuevos. Si Dios eligió poner su morada entre nosotros, nuestra familia está llamada a ser un hogar donde nadie sea descartado y donde el respeto cotidiano refleje la ternura del Hijo que viene."
+        ],
+        gesto: "Esta noche, antes de retirarse a descansar, cada miembro de la familia agradecerá de viva voz una cualidad o un servicio recibido de otro familiar durante el año.",
+        dinamicaNinos: "Recortar una pequeña estrella de papel, escribir su nombre en ella y colocarla junto al pesebre recordando que Jesús ama y cuida a cada uno.",
+        suplica: "Señor Jesús, Palabra eterna que te haces niño por amor, enséñanos a reconocer tu rostro en cada persona y haz de nuestra familia un hogar luminoso que defienda la vida y la dignidad humana. Amén.",
         consideracion: [
           "En el principio de los tiempos el Verbo reposaba en el seno de su Padre en lo más alto de los cielos; allí era la causa, a la par que el modelo de toda creación. En esas profundidades de una incalculable eternidad permanecía el Niño de Belén antes de que se dignara bajar a la tierra y tomara visiblemente posesión de la gruta de Belén.",
-          "Allí es donde debemos buscar sus principios, que jamás han comenzado; de allí debemos datar la genealogía de lo eterno, que no tiene antepasados, y contemplar la vida de complacencia infinita que allí llevaba.",
           "La vida del Verbo Eterno en el seno de su Padre era una vida maravillosa y sin embargo, misterio sublime, busca otra morada en una mansión creada. No era porque en su mansión eterna faltase algo a su infinita felicidad, sino porque su misericordia infinita anhelaba la redención y la salvación del género humano, que sin Él no podría verificarse.",
-          "El pecado de Adán había ofendido a un Dios y esa ofensa infinita no podía ser condonada sino por los méritos del mismo Dios. La raza de Adán había desobedecido y merecido un castigo eterno; era pues necesario para salvarla y satisfacer su culpa que Dios, sin dejar el cielo, tomase la forma del hombre sobre la tierra y con la obediencia a los designios de su Padre, expiase aquella desobediencia, ingratitud y rebeldía.",
           "Era necesario, en las miras de su amor, que tomase la forma, las debilidades e ignorancia sistemática del hombre; que creciese para darle crecimiento espiritual; que sufriese, para enseñarle a morir a sus pasiones y a su orgullo. Y por eso el Verbo Eterno, ardiendo en deseos de salvar al hombre, resolvió hacerse hombre también y así redimir al culpable."
-        ],
-        reflexionBreve: "Los obispos de Colombia nos invitan este Adviento a «reavivar la esperanza». ¿En qué área de nuestra vida familiar necesitamos volver a confiar en la promesa de Dios?",
-        dinamicaNinos: "Dibujen una estrella en papel con una petición de esperanza para su familia y pónganla cerca del pesebre.",
-        suplica: "Señor Jesús, luz que vence toda tiniebla, reaviva la esperanza en nuestros hogares y en toda Colombia, para que caminemos unidos hacia tu paz.",
-        compromiso: "Llamar o visitar mañana a un familiar, adulto mayor o persona sola para llevarle una palabra de ánimo y cercanía."
+        ]
       },
       {
-        day: 2,
-        date: "17 de diciembre",
-        theme: "La Anunciación: Escuchar a Dios en el silencio",
-        pesebreHint: "El Arcángel anuncia la Buena Noticia a María",
-        scriptureRef: "Lucas 1, 38",
-        scriptureText: "«He aquí la esclava del Señor; hágase en mí según tu palabra.»",
+        day: 2, date: "17 de diciembre", image: SCENE_IMAGES.espera, villancicoInicial: 2,
+        lema: "Con María decimos sí a la paz de Dios.",
+        signo: "Una flor fresca o una ramita verde colocada junto a la imagen de la Virgen María, símbolo de su corazón disponible y fecundo ante la Palabra.",
+        scriptureRef: "Lucas 1, 30-31.38",
+        scriptureText: "El ángel le dijo: «No temas, María, porque has encontrado gracia ante Dios. Concebirás en tu vientre y darás a luz un hijo, y le pondrás por nombre Jesús». María contestó: «He aquí la esclava del Señor; hágase en mí según tu palabra».",
+        meditacion: [
+          "María escucha a Dios en el silencio sencillo de Nazaret y responde sin miedo, confiando en que para el Señor nada es imposible. Su «hágase» abre las puertas de la historia a la salvación y nos muestra que la verdadera paz comienza cuando dejamos de imponer nuestras rencillas y aprendemos a escuchar con humildad.",
+          "En nuestras familias multigeneracionales, escucharse con paciencia entre jóvenes y mayores es un acto profundo de amor. Como nos anima la Iglesia en Colombia, construir una cultura de encuentro empieza en la sala de nuestra casa, venciendo la indiferencia y respondiendo con generosidad a lo que Dios nos pide cada día."
+        ],
+        gesto: "Guardar hoy quince minutos sin pantallas ni teléfonos para escuchar con atención una historia, preocupación o alegría de los abuelos o de los más jóvenes de la casa.",
+        dinamicaNinos: "Susurrar en silencio frente a la imagen de María un pequeño «sí» a una tarea buena que harán mañana en casa sin protestar.",
+        suplica: "Virgen María, Madre del sí confiado, alcánzanos un corazón atento y valiente para escuchar la voz de Dios y ser instrumentos de serenidad y reconciliación en nuestra familia y en nuestra patria. Amén.",
         consideracion: [
           "El Verbo Eterno se halla a punto de tomar su naturaleza creada en la santa casa de Nazaret, en donde moraban María y José. Cuando la sombra del decreto divino vino a deslizarse sobre ella, María estaba sola y engolfada en la oración.",
-          "Pasaba las silenciosas horas de la noche en la unión más estrecha con Dios; y mientras oraba, el Verbo tomó posesión de su morada creada. Sin embargo, no llegó inopinadamente: antes de presentarse envió un mensajero, que fue el Arcángel San Gabriel, para pedir a María de parte de Dios su consentimiento para la encarnación.",
-          "El Creador no quiso efectuar ese gran misterio sin la aquiescencia de su criatura. Aquel momento fue muy solemne: era potestativo en María rehusar... Con qué adorables delicias, con qué inefable complacencia aguardaría la Santísima Trinidad a que María abriese los labios y pronunciase el «sí» que debió ser suave melodía para sus oídos, y con el cual se conformaba su profunda humildad a la omnipotente voluntad divina.",
-          "La Virgen Inmaculada ha dado su asentimiento. El Arcángel ha desaparecido. Dios se ha revestido de una naturaleza creada; la voluntad eterna está cumplida y la creación completa. En las regiones del mundo angélico estalla el júbilo inmenso, pero la Virgen María ni le oía ni le hubiese prestado atención a él. Tenía inclinada la cabeza y su alma estaba sumida en el silencio que se asemejaba al de Dios. El Verbo se había hecho carne, y aunque todavía invisible para el mundo, habitaba ya entre los hombres que su inmenso amor había venido a rescatar."
-        ],
-        reflexionBreve: "El Papa León XIV recuerda que María acogió al Verbo en el silencio. ¿Qué ruidos o temores nos impiden escuchar a Dios y decirle «sí» hoy?",
-        dinamicaNinos: "Cada niño comparte una forma concreta en la que puede obedecer y ayudar en casa con alegría esta semana.",
-        suplica: "Virgen María, enséñanos a guardar silencio interior para escuchar la voz de Dios y responder con generosidad a su voluntad.",
-        compromiso: "Practicar la escucha paciente en casa y en el trabajo, respondiendo con amabilidad incluso en momentos de estrés."
+          "El Creador no quiso efectuar ese gran misterio sin la aquiescencia de su criatura. Con qué adorables delicias aguardaría la Santísima Trinidad a que María abriese los labios y pronunciase el «sí» con el cual se conformaba su profunda humildad a la omnipotente voluntad divina.",
+          "La Virgen Inmaculada ha dado su asentimiento. El Verbo se había hecho carne, y aunque todavía invisible para el mundo, habitaba ya entre los hombres que su inmenso amor había venido a rescatar."
+        ]
       },
       {
-        day: 3,
-        date: "18 de diciembre",
-        theme: "La Encarnación: Custodiar la dignidad humana",
-        pesebreHint: "La luz de la Encarnación desciende sobre el portal",
-        scriptureRef: "Juan 1, 14",
-        scriptureText: "«Y el Verbo se hizo carne y habitó entre nosotros, y hemos contemplado su gloria.»",
-        consideracion: [
-          "Así había comenzado su vida encarnada el Niño Jesús. Consideremos el alma gloriosa y el santo cuerpo que había tomado, adorándolos profundamente. Admirando en primer lugar el alma de ese Divino Niño, consideremos en ella la plenitud de su gracia santificadora; la de su ciencia beatífica, por la cual desde el primer momento de su vida vio la divina esencia más claramente que todos los ángeles y leyó lo pasado y lo venidero con todos sus arcanos conocimientos.",
-          "No supo nunca por experiencia lo que era la duda ni la perplejidad. Aunque había tomado todas las debilidades de nuestra naturaleza, no tomó las que son consecuencias del pecado, como la ignorancia o el error.",
-          "Del alma del Niño Jesús pasemos ahora a su cuerpo, que era un mundo de maravillas, una obra maestra de la mano de Dios. No era, como el nuestro, una traba para el alma; era por el contrario un nuevo elemento de santidad. Quiso que fuese pequeño y débil como el de todos los niños, y sujeto a todas las incomodidades de la infancia, para asemejarse más a nosotros y participar de nuestras humillaciones.",
-          "La belleza de ese cuerpo del Divino Niño fue superior a cuanto se ha imaginado jamás; la divina sangre que por sus venas empezó a circular desde el momento de la Encarnación es la que lava todas las manchas del mundo culpable. Pidámosle que lave las nuestras en el sacramento de la penitencia, para que el día de su dichoso nacimiento nos encuentre purificados, perdonados y dispuestos a recibirle con amor y provecho espiritual."
+        day: 3, date: "18 de diciembre", image: SCENE_IMAGES.espera, villancicoInicial: 3,
+        lema: "Quien lleva a Jesús se pone en camino.",
+        signo: "Un pequeño canasto o una tela extendida al pie del pesebre, donde la familia deposita hoy un alimento no perecedero o un detalle para compartir con quien lo necesite.",
+        scriptureRef: "Lucas 1, 39-42",
+        scriptureText: "En aquellos mismos días, María se levantó y se puso en camino de prisa hacia la montaña, a una ciudad de Judá; entró en casa de Zacarías y saludó a Isabel. Aconteció que, en cuanto oyó Isabel el saludo de María, saltó la criatura en su vientre.",
+        meditacion: [
+          "Apenas concibe al Salvador, María no se encierra en sí misma; sale de prisa a servir a su prima Isabel. El encuentro entre la mujer joven y la anciana se convierte en fiesta porque llevan consigo la presencia viva de Dios. Quien acoge a Cristo en su interior no puede permanecer indiferente ante la soledad o la necesidad del prójimo.",
+          "En este tiempo de Adviento, nuestras casas están llamadas a abrir sus puertas a la solidaridad cercana. Un saludo afectuoso, una llamada a un familiar lejano o una ayuda discreta a un vecino convierten nuestra Navidad en un verdadero signo de fraternidad que une generaciones y sana distancias."
         ],
-        reflexionBreve: "Al hacerse hombre, Dios dignificó para siempre a cada persona humana. En tiempos tan digitales (como recuerda la encíclica Magnifica Humanitas), ¿cómo cuidamos el trato humano real en familia?",
-        dinamicaNinos: "Dar un abrazo a quien está al lado y decirle en voz alta algo bueno que agradeces de su vida.",
-        suplica: "Señor encarnado, enséñanos a reconocer tu rostro y tu dignidad sagrada en cada persona, especialmente en los más frágiles.",
-        compromiso: "Agradecer por su nombre a alguien que nos presta un servicio diario y preparar nuestra Confesión de Navidad."
+        gesto: "Llamar o visitar hoy a un adulto mayor, a un enfermo o a un familiar que viva lejos para regalarle una palabra de aliento y cercanía.",
+        dinamicaNinos: "Hacer un dibujo colorido de alegría para regalárselo a un abuelo, a un tío o a un vecino mayor de la comunidad.",
+        suplica: "Señor de la vida, que hiciste saltar de gozo al niño en el vientre de Isabel, despierta en nosotros la prisa buena de la caridad para llevar consuelo, servicio y alegría a quienes más lo necesitan. Amén.",
+        consideracion: [
+          "Así había comenzado su vida encarnada el Niño Jesús. Consideremos el alma gloriosa y el santo cuerpo que había tomado, adorándolos profundamente. En su alma resplandecía la plenitud de su gracia santificadora y su ciencia beatífica.",
+          "Quiso que su cuerpo fuese pequeño y débil como el de todos los niños, y sujeto a todas las incomodidades de la infancia, para asemejarse más a nosotros y participar de nuestras humillaciones.",
+          "Pidámosle que lave nuestras manchas en el sacramento de la penitencia, para que el día de su dichoso nacimiento nos encuentre purificados, perdonados y dispuestos a recibirle con amor."
+        ]
       },
       {
-        day: 4,
-        date: "19 de diciembre",
-        theme: "La Familia de Nazaret: Orar y sostenernos unidos",
-        pesebreHint: "María y José acompañan con ternura la espera",
-        scriptureRef: "Filipenses 2, 5-7",
-        scriptureText: "«Tengan los mismos sentimientos de Cristo Jesús... se despojó de sí mismo tomando condición de siervo.»",
-        consideracion: [
-          "Desde el seno de su madre comenzó el Niño Jesús a poner en práctica su eterna sumisión a Dios, que continuó sin la menor interrupción durante toda su vida. Adoraba a su Eterno Padre, le amaba, se sometía a su voluntad; aceptaba con resignación toda su debilidad, toda su humillación, todas sus incomodidades.",
-          "¿Quién de nosotros quisiera retroceder a un estado semejante con el pleno goce de la razón y de la reflexión? ¿Quién podría sostener a sabiendas un martirio tan prolongado, tan penoso de todas maneras? Por ahí empezó el Divino Niño su dolorosa y humillante carrera; así empezó a anonadarse delante de su Padre, a enseñarnos lo que Dios merece por parte de su criatura, a expiar nuestro orgullo, origen de todos nuestros pecados, y a hacernos sentir toda la criminalidad y desorden del orgullo.",
-          "Deseamos hacer una verdadera oración; empecemos por formarnos de ella una exacta idea, contemplando al Niño en el seno de su madre. El Divino Jesús ora y ora del modo más excelente. No habla, no medita ni se deshace en tiernos afectos. Su mismo estado, aceptado con la intención de honrar a Dios, es su oración y ese estado expresa altamente todo lo que Dios merece, y de qué modo quiere ser adorado de nosotros.",
-          "Unámonos a las adoraciones del Niño Dios en el seno de María; unámonos a su profundo abatimiento, y sea éste el primer afecto de nuestro sacrificio a Dios. Démonos a Dios, no para ser algo como lo pretende continuamente nuestra vanidad, sino para ser nada, para quedar eternamente consumidos y anonadados, para renunciar a la estimación de nosotros mismos, a todo cuidado de nuestra grandeza aunque sea espiritual, a todo movimiento de vanagloria."
+        day: 4, date: "19 de diciembre", image: SCENE_IMAGES.camino, villancicoInicial: 1,
+        lema: "Dios sostiene con ternura a cada hogar.",
+        signo: "Unas llaves de la casa colocadas frente a la imagen de San José, confiándole el cuidado, el trabajo honesto y la protección de todas las familias.",
+        scriptureRef: "Mateo 1, 20-21.24",
+        scriptureText: "El ángel del Señor se le apareció en sueños y le dijo: «José, hijo de David, no temas acoger a María, tu mujer, porque la criatura que hay en ella viene del Espíritu Santo. Dará a luz un hijo y tú le pondrás por nombre Jesús». Cuando José se despertó, hizo lo que le había mandado el ángel del Señor.",
+        meditacion: [
+          "San José nos enseña la grandeza silenciosa de quien cuida, protege y sostiene el hogar incluso cuando los planes cambian de forma inesperada. Su obediencia serena y su ternura firme nos recuerdan que la familia no se define por la perfección, sino por el amor fiel que acompaña y levanta cada día.",
+          "Hoy dirigimos nuestra mirada agradecida y solidaria hacia tantas madres y padres que sacan adelante solos a sus hijos en Colombia y en el mundo entero. En sintonía con la intención de oración del Papa León XIV para este mes de diciembre, la comunidad cristiana abraza a las familias monoparentales, reconociendo su coraje cotidiano y comprometiéndose a ser para ellas una red viva de apoyo, cercanía y esperanza."
         ],
-        reflexionBreve: "En comunión con la intención del Papa León XIV para este mes de diciembre, oremos por todas las familias, especialmente por las familias monoparentales. ¿Cómo podemos acompañarlas y apoyarlas mejor?",
-        dinamicaNinos: "Escoger un juguete o libro en buen estado para donarlo a un niño que lo necesite esta Navidad.",
-        suplica: "Sagrada Familia de Nazaret, bendice nuestros hogares y sostén con tu gracia a las madres y padres que sacan adelante solos a sus hijos.",
-        compromiso: "Ofrecer una ayuda concreta o un gesto de respaldo a una familia monoparental o con dificultades económicas."
+        gesto: "Ofrecer hoy una ayuda concreta —cuidado de niños, mercado, escucha o compañía— a una madre o un padre cabeza de hogar de nuestro entorno cercano.",
+        dinamicaNinos: "Agradecer con un abrazo fuerte a quienes cuidan y trabajan cada día por el hogar, y colocar una herramienta de juguete o un lápiz junto a San José como señal de gratitud.",
+        suplica: "Padre providente, unidos a la intención del Papa León XIV, te pedimos hoy de modo especial por las familias monoparentales: fortalece a las madres y padres que sostienen solos su hogar, concédeles trabajo digno, salud y consuelo, y haz que en la Iglesia encuentren siempre una familia que los abrace y acompañe. Por Jesucristo, nuestro Señor. Amén.",
+        consideracion: [
+          "Desde el seno de su madre comenzó el Niño Jesús a poner en práctica su eterna sumisión a Dios, que continuó sin la menor interrupción durante toda su vida. Adoraba a su Eterno Padre, le amaba y se sometía a su voluntad.",
+          "Deseamos hacer una verdadera oración; empecemos por formarnos de ella una exacta idea, contemplando al Niño en el seno de su madre. Su mismo estado, aceptado con la intención de honrar a Dios, es su oración.",
+          "Unámonos a las adoraciones del Niño Dios en el seno de María y a su profunda humildad, renunciando a todo movimiento de vanagloria."
+        ]
       },
       {
-        day: 5,
-        date: "20 de diciembre",
-        theme: "Camino de fe: Solidaridad y tejido comunitario",
-        pesebreHint: "El camino hacia Belén se llena de esperanza",
-        scriptureRef: "Lucas 1, 45",
-        scriptureText: "«¡Feliz la que ha creído que se cumplirían las cosas que le fueron dichas de parte del Señor!»",
-        consideracion: [
-          "Ya hemos visto la vida que llevaba el Niño Jesús en el seno de su purísima Madre; veamos hoy toda la vida que llevaba también María durante el mismo espacio de tiempo. Necesidad hay de que nos detengamos en ella si queremos comprender, en cuanto es posible a nuestra limitada capacidad, los sublimes misterios de la Encarnación y el modo como hemos de responder a ellos.",
-          "María no cesaba de aspirar por el momento en que gozaría de esa visión beatífica terrestre: la faz de Dios encarnado. Estaba a punto de ver aquella faz humana que debía iluminar el cielo durante toda la eternidad. Iba a leer el amor filial en aquellos mismos ojos cuyos rayos deberían esparcir para siempre la felicidad en millones de elegidos. Iba a ver aquel rostro todos los días, a todas horas, cada instante, durante muchos años.",
-          "Iba a verle en la ignorancia aparente de la infancia, en los encantos particulares de la juventud y en la serenidad reflexiva de la edad madura... Haría cuanto quisiese de aquella faz divina; podría estrecharla contra la suya, cubrirla de besos, contemplarla a su sabor con su redoblado fervor.",
-          "Tal era la expectativa de María... era inaudita en sí misma, más todavía por el esplendor de la gracia que la rodeaba y por el milagro de su santidad. Oraba María y se preparaba para el dichoso instante del nacimiento; aprendamos de Ella a esperar a Jesús con corazón vigilante, humilde y solidario."
+        day: 5, date: "20 de diciembre", image: SCENE_IMAGES.camino, villancicoInicial: 4,
+        lema: "Caminamos juntos como peregrinos de esperanza.",
+        signo: "Un par de sandalias o un pequeño camino de piedritas trazado hacia el portal del pesebre, recordando el viaje de José y María hacia Belén.",
+        scriptureRef: "Lucas 2, 4-5",
+        scriptureText: "También José, por ser de la casa y familia de David, subió desde la ciudad de Nazaret, en Galilea, a la ciudad de David, que se llama Belén, en Judea, para empadronarse con su esposa María, que estaba encinta.",
+        meditacion: [
+          "El camino hacia Belén no fue cómodo ni fácil: José y María recorrieron largas jornadas con incertidumbre, confiando únicamente en la promesa de Dios. En ese andar compartido descubrimos que la vida familiar es también una peregrinación donde los pasos firmes de unos sostienen el cansancio de otros.",
+          "Al contemplar a la Sagrada Familia en camino, pensamos en millones de hermanos migrantes, desplazados y caminantes que buscan un futuro digno lejos de su tierra. La «Magnifica Humanitas» que celebramos en este Adviento nos llama a no cerrar las fronteras del corazón y a caminar en sinodalidad, cuidando juntos a los más frágiles del trayecto."
         ],
-        reflexionBreve: "Los obispos colombianos nos llaman a reconstruir el tejido social y fortalecer los vínculos de solidaridad. ¿Qué comunidad o vecino cercano necesita hoy nuestra mano amiga?",
-        dinamicaNinos: "Colocar un granito de arroz en una taza por cada familia del país y del mundo que busca un hogar seguro y pan en su mesa.",
-        suplica: "Señor, que nuestra fe se traduzca en obras de caridad y solidaridad que sanen heridas y construyan fraternidad.",
-        compromiso: "Vivir hoy la «Novena Solidaria»: destinar el valor de un gusto o refrigerio para compartir mercado o ayuda con una obra parroquial."
+        gesto: "Orar en familia por las personas migrantes y desplazadas, y compartir esta semana una prenda limpia o una ayuda con alguna obra social o parroquia que los acoja.",
+        dinamicaNinos: "Acomodar figuritas o piedritas en el pesebre formando un caminito hacia el portal mientras repiten: «Jesús camina con nosotros».",
+        suplica: "Señor Jesús, peregrino desde el vientre de María, acompaña a quienes hoy recorren caminos difíciles buscando techo, pan y dignidad, y enséñanos a caminar unidos en la esperanza y la hospitalidad. Amén.",
+        consideracion: [
+          "Ya hemos visto la vida que llevaba el Niño Jesús en el seno de su purísima Madre; veamos hoy toda la vida que llevaba también María durante el mismo espacio de tiempo.",
+          "María no cesaba de aspirar por el momento en que gozaría de la faz de Dios encarnado. Iba a ver aquel rostro todos los días, a todas horas, cada instante, durante muchos años.",
+          "Oraba María y se preparaba para el dichoso instante del nacimiento; aprendamos de Ella a esperar a Jesús con corazón vigilante, humilde y solidario."
+        ]
       },
       {
-        day: 6,
-        date: "21 de diciembre",
-        theme: "Providencia y Hospitalidad: Abrir posada al hermano",
-        pesebreHint: "Un farol cálido se enciende en el portal como signo de acogida",
-        scriptureRef: "Miqueas 5, 1",
-        scriptureText: "«Pero tú, Belén de Efrata, pequeña entre los clanes de Judá, de ti saldrá el que ha de gobernar a Israel.»",
-        consideracion: [
-          "Jesús había sido concebido en Nazaret, domicilio de San José y de María, y allí era de creerse que había de nacer, según todas las probabilidades. Mas Dios lo tenía dispuesto de otra manera y los profetas habían anunciado que el Mesías nacería en Belén de Judá, ciudad de David.",
-          "Para que se cumpliese esa predicción, Dios se sirvió de un medio que no parecía tener ninguna relación con este objeto, a saber: la orden dada por el emperador Augusto de que todos los súbditos del imperio romano se empadronasen en el lugar de donde eran originarios. María y José, como descendientes que eran de David, no estaban dispensados de ir a Belén.",
-          "Ni la situación de la Virgen Santísima ni la necesidad en que estaba José del trabajo diario que les aseguraba la subsistencia, pudo eximirles de este largo y penoso viaje, en la estación más rigurosa e incómoda del año. No ignora Jesús en qué lugar debe nacer e inspira a sus padres que se entreguen a la Providencia, y que de esta manera concurran inconscientemente a la ejecución de los designios eternos.",
-          "Almas interiores, observad este manejo del Divino Niño, porque es el más importante de la vida espiritual: aprended que quien se haya entregado a Dios ya no ha de pertenecerse a sí mismo, ni ha de querer en cada instante sino lo que Dios quiera para él; siguiéndole ciegamente aun en las cosas exteriores, tales como el cambio de lugar donde le plazca que habite."
+        day: 6, date: "21 de diciembre", image: SCENE_IMAGES.camino, villancicoInicial: 0,
+        lema: "Abre tu casa al Príncipe de la Paz.",
+        signo: "Una cinta blanca o una pequeña paloma de papel colocada en el centro del pesebre, símbolo del compromiso familiar por desarmar las palabras y construir paz.",
+        scriptureRef: "Isaías 9, 5-6",
+        scriptureText: "Porque un niño nos ha nacido, un hijo se nos ha dado: lleva a hombros el principado, y es su nombre: «Maravilla de Consejero, Dios fuerte, Padre de eternidad, Príncipe de la paz». Para dilatar el principado con una paz sin límites.",
+        meditacion: [
+          "El profeta Isaías anuncia que el reinado del Mesías no se sostiene en la violencia ni en la imposición, sino en la justicia y en una paz sin límites. En un mundo herido por guerras y en una Colombia que anhela reconciliación verdadera en sus campos y ciudades, el Niño de Belén viene a desarmar nuestros corazones.",
+          "La paz universal que clama el Papa León XIV comienza con gestos humildes en nuestra propia mesa: pedir perdón a tiempo, evitar el juicio duro y renunciar al rencor. Cuando abuelos, padres, hijos y nietos eligen el diálogo sereno, el hogar se convierte en una pequeña semilla del Reino de Dios."
         ],
-        reflexionBreve: "¿A quién le hemos cerrado las puertas del corazón por prejuicio, desconfianza o indiferencia, y cómo podemos ser hogar que acoge?",
-        dinamicaNinos: "Hacer un letrero pequeño que diga «Aquí hay posada para Jesús» y colocarlo cerca de la puerta o del pesebre.",
-        suplica: "Padre providente, enséñanos a confiar en tus caminos y danos un corazón hospitalario que acoja al peregrino y al necesitado.",
-        compromiso: "Invitar a rezar la novena a un vecino, compañero o familia que normalmente no participa."
+        gesto: "Practicar hoy el «ayuno de palabras hirientes» y buscar la reconciliación mediante un mensaje o abrazo sincero con alguien con quien haya existido alguna distancia.",
+        dinamicaNinos: "Doblar una palomita de papel o dibujar un corazón blanco y ponerlo cerca del pesebre pidiendo paz para todos los niños del mundo.",
+        suplica: "Príncipe de la Paz, que vienes manso y humilde a sanar nuestras divisiones, derrama tu Espíritu sobre Colombia y sobre todos los pueblos en conflicto, y haz de nuestra familia una escuela de perdón y concordia. Amén.",
+        consideracion: [
+          "Jesús había sido concebido en Nazaret, mas Dios había anunciado por los profetas que el Mesías nacería en Belén de Judá, ciudad de David.",
+          "María y José emprendieron el largo y penoso viaje entregándose con plena confianza a la Providencia divina, concurriendo así a la ejecución de los designios eternos.",
+          "Aprendamos que quien se ha entregado a Dios confía en su guía en cada instante y se dispone a abrirle posada en su corazón."
+        ]
       },
       {
-        day: 7,
-        date: "22 de diciembre",
-        theme: "Sobriedad y Humildad: Preparar el camino al Señor",
-        pesebreHint: "El buey y la humilde cuna de paja aguardan al Salvador",
-        scriptureRef: "Lucas 3, 4",
-        scriptureText: "«Preparen el camino del Señor, enderecen sus senderos.»",
-        consideracion: [
-          "Representémonos el viaje de María y José hacia Belén, llevando consigo aún no nacido, al Creador del universo, hecho hombre. Contemplemos la humildad y la obediencia de ese Divino Niño, que aunque de raza judía y habiendo amado durante siglos a su pueblo con una predilección inexplicable, obedece así a un príncipe extranjero que forma el censo de población de su provincia.",
-          "El espíritu de Dios se complace en el alma humilde y sencilla. El anhelo de José, la expectativa de María, son cosas que no puede expresar el lenguaje humano. El Padre Eterno se halla, si nos es lícito emplear esta expresión, adorablemente impaciente por dar a su Hijo único al mundo y verle ocupar su puesto entre las criaturas visibles.",
-          "El Espíritu Santo arde en deseos de presentar a la luz del día esa santa humanidad, que Él mismo ha formado con tan especial y divino esmero. En cuanto al Divino Niño, objeto de tantos anhelos, recordemos que hacia nosotros avanza lo mismo que hacia Belén.",
-          "Apresuremos con nuestro deseo el momento de su llegada; purifiquemos nuestras almas para que sean su mística morada, y nuestros corazones para que sean su recámara terrenal; que nuestros actos de mortificación y desprendimiento «preparen los caminos del Señor y hagan rectos sus senderos»."
+        day: 7, date: "22 de diciembre", image: SCENE_IMAGES.camino, villancicoInicial: 3,
+        lema: "En la humildad brilla la grandeza humana.",
+        signo: "Un puñado de paja, heno o un pequeño cuenco con agua limpia junto al pesebre, recordando la sencillez de la creación y la humildad que Dios elige para nacer.",
+        scriptureRef: "Miqueas 5, 1.3-4",
+        scriptureText: "Pero tú, Belén de Efratá, pequeña entre los clanes de Judá, de ti sacaré al que ha de ser jefe en Israel. Él estará firme y pastoreará con la fuerza del Señor, con el poder del nombre del Señor, su Dios; y ellos habitarán tranquilos, porque él mismo será la paz.",
+        meditacion: [
+          "Dios no eligió un palacio ruidoso sino la pequeña aldea de Belén para manifestar su gloria. Así trastoca los criterios del mundo que miden el valor de las personas por lo que tienen o aparentan. En la sencillez del portal resplandece la verdadera grandeza humana: ser amados por Dios y capaces de amar sin medida.",
+          "En medio de un diciembre que a veces nos empuja al consumo excesivo y al afán, esta contemplación nos devuelve a lo esencial. Cuidar la casa común, agradecer lo sencillo y valorar el tiempo compartido por encima de los regalos costosos prepara un pesebre limpio y verdadero en el corazón de nuestra familia."
         ],
-        reflexionBreve: "La Iglesia nos anima a defender el Adviento del consumismo excesivo (Directorio 105). ¿Qué gasto innecesario o distracción digital podemos soltar para vivir una Navidad más sobria y verdadera?",
-        dinamicaNinos: "Guardar 30 segundos de silencio total mirando el pesebre vacío para escuchar el corazón y pensar en Jesús.",
-        suplica: "Divino Niño, líbranos de la superficialidad y el ruido; danos un corazón sencillo, sobrio y disponible para ti.",
-        compromiso: "Compartir mañana una comida familiar completamente sin celulares ni pantallas para conversar y mirarse a los ojos."
+        gesto: "Revisar en familia cómo celebrar esta Navidad con sobriedad y cuidado de la naturaleza, evitando desperdicios de comida, energía o envolturas innecesarias.",
+        dinamicaNinos: "Colocar suavemente una brizna de paja o un papelito amarillo en la cuna vacía del Niño Jesús por cada buena acción sencilla realizada durante el día.",
+        suplica: "Señor que eliges lo pequeño y sencillo para revelar tu grandeza, líbranos de la vanidad y del afán desmedido, y danos un corazón humilde que sepa cuidar la creación y descubrirte en los más pobres. Amén.",
+        consideracion: [
+          "Representémonos el viaje de María y José hacia Belén, llevando consigo aún no nacido al Creador del universo hecho hombre. El espíritu de Dios se complace en el alma humilde y sencilla.",
+          "Recordemos que el Divino Niño avanza hoy hacia nosotros lo mismo que hacia Belén.",
+          "Apresuremos con nuestro deseo el momento de su llegada y preparemos los caminos del Señor con actos de desprendimiento y caridad."
+        ]
       },
       {
-        day: 8,
-        date: "23 de diciembre",
-        theme: "Vigilia de Paz: Pasos concretos de reconciliación",
-        pesebreHint: "Llegan los pastores y brilla con fuerza la Estrella de Belén",
-        scriptureRef: "Efesios 2, 14",
-        scriptureText: "«Porque Él es nuestra paz: el que de los dos pueblos hizo uno, derribando el muro que los separaba.»",
-        consideracion: [
-          "Llegan a Belén José y María buscando hospedaje en los mesones, pero no encuentran, ya por hallarse todos ocupados, ya porque se les deshechase a causa de su pobreza. Empero, nada puede turbar la paz interior de los que están fijos en Dios.",
-          "Si José experimentaba tristeza cuando era rechazado de casa en casa, porque pensaba en María y en el Niño, sonreíase también con santa tranquilidad cuando fijaba la mirada en su casta esposa. El ruido de cada puerta que se cerraba ante ellos era una dulce melodía para sus oídos. Eso era lo que había venido a buscar.",
-          "El deseo de esas humillaciones era lo que había contribuido a hacerle tomar la forma humana. ¡Oh! ¡Divino Niño de Belén! Estos días que tantos han pasado en fiestas y diversiones o descansando muellemente en cómodas y ricas mansiones, ha sido para vuestros padres un día de fatiga y vejaciones de toda clase.",
-          "¡Ay! El espíritu de Belén es el de un mundo que ha olvidado a Dios. ¡Cuántas veces no ha sido también el nuestro! ¿No cerramos continuamente con ruda ignorancia la puerta a los llamamientos de Dios, que nos solicita convertirnos, o santificarnos o conformarnos con su voluntad? ¡Póngase el sol del 23 de diciembre con sus últimos resplandores sobre los techos de Belén; que su noche nos encuentre vigilantes y reconciliados!"
+        day: 8, date: "23 de diciembre", image: SCENE_IMAGES.familia, villancicoInicial: 4,
+        lema: "Despiertos en la noche para anunciar la alegría.",
+        signo: "Unas pequeñas campanas, maracas o instrumentos caseros junto al pesebre, signo del gozo compartido que los pastores llevaron por toda la región.",
+        scriptureRef: "Lucas 2, 8-11",
+        scriptureText: "En la misma región había unos pastores que pasaban la noche al aire libre, velando por turno su rebaño. De repente un ángel del Señor se les presentó y les dijo: «No teman, pues les anuncio una gran alegría, que lo será para todo el pueblo: hoy les ha nacido, en la ciudad de David, un Salvador, que es el Mesías, el Señor».",
+        meditacion: [
+          "Los primeros en recibir la gran noticia del nacimiento de Jesús fueron los pastores, trabajadores humildes que velaban en la oscuridad de la noche. Dios siempre habla primero a quienes mantienen el corazón despierto y disponible, y confía su alegría a quienes saben compartirla en comunidad.",
+          "Nuestra tradición colombiana de rezar la Novena entre vecinos, cantar villancicos y compartir un alimento sencillo prolonga aquella noche de los pastores. A las puertas de la Nochebuena, recordemos que la alegría cristiana no es evasión, sino la certeza profunda de que Dios no nos abandona y camina con su pueblo."
         ],
-        reflexionBreve: "El Papa León XIV pide «pasos concretos hacia la paz» en el mundo y en el corazón. ¿Con quién necesito reconciliarme o a quién debo escuchar más antes de la Nochebuena?",
-        dinamicaNinos: "Pedir perdón por alguna falta o mal genio de la semana y darse un abrazo sincero de paz en familia.",
-        suplica: "Príncipe de la Paz, sana las relaciones fracturadas en nuestras familias, en nuestra patria y en el mundo entero; haznos instrumentos de tu paz.",
-        compromiso: "Enviar hoy un mensaje sincero de perdón, reconciliación o gratitud a alguien con quien nos hemos distanciado."
+        gesto: "Invitar a un vecino, a un amigo o a alguien que pase estas fechas solo a compartir los villancicos y un detalle fraterno en casa durante esta víspera navideña.",
+        dinamicaNinos: "Acompañar el villancico final con palmas o instrumentos caseros, y luego contar en una frase qué es lo que más los alegra de la llegada del Niño Jesús.",
+        suplica: "Dios de la alegría verdadera, que iluminaste la noche de los pastores con el canto de los ángeles, mantén despierta nuestra fe para que anunciemos con gozo y cercanía que Tú eres nuestro Salvador. Amén.",
+        consideracion: [
+          "Llegan a Belén José y María buscando hospedaje en los mesones, pero no encuentran a causa de su pobreza. Empero, nada puede turbar la paz interior de los que están fijos en Dios.",
+          "¿No cerramos a veces la puerta a los llamamientos de Dios, que nos solicita convertirnos y conformarnos con su voluntad?",
+          "Póngase el sol del 23 de diciembre sobre Belén y que su noche nos encuentre vigilantes, reconciliados y llenos de alegría."
+        ]
       },
       {
-        day: 9,
-        date: "24 de diciembre",
-        theme: "Nochebuena: Nacimiento del Salvador y gratitud plena",
-        pesebreHint: "¡Ha nacido el Niño Jesús! Colocamos su imagen en la cuna",
-        scriptureRef: "Lucas 2, 7.14 (Lectura recomendada por la CEC para Nochebuena: Lc 2, 1-14)",
-        scriptureText: "«Dio a luz a su hijo primogénito, lo envolvió en pañales y lo recostó en un pesebre... ¡Gloria a Dios en el cielo, y en la tierra paz a los hombres que ama el Señor!»",
-        consideracion: [
-          "La noche ha cerrado del todo en las campiñas de Belén. Desechados por los hombres y viéndose sin abrigo, María y José han salido de la inhospitalaria población, y se han refugiado en una gruta que se encontraba al pie de la colina. Seguía a la Reina de los Ángeles el jumento que le había servido de cabalgadura durante el viaje y en aquella cueva hallaron un manso buey, dejado ahí probablemente por alguno de los caminantes que habían ido a buscar hospedaje en la ciudad.",
-          "El Divino Niño, desconocido por sus criaturas racionales, va a tener que acudir a los irracionales para que calienten con su tibio aliento la atmósfera helada de esa noche de invierno, y le manifiesten con esto y con su humilde actitud el respeto y la adoración que le había negado Belén.",
-          "La rojiza linterna que José tenía en la mano iluminaba tenuemente ese pobrísimo recinto, ese pesebre lleno de paja que es figura profética de las maravillas del altar y de la íntima y prodigiosa unión eucarística que Jesús ha de contraer con los hombres... María está en adoración en medio de la gruta, y así van pasando silenciosamente las horas de esa noche llena de misterios.",
-          "Pero ha llegado la medianoche y de repente vemos dentro de ese pesebre antes vacío, al Divino Niño esperado, vaticinado, deseado durante cuatro mil años con tan inefables anhelos. A sus pies se postra su Santísima Madre en los transportes de una adoración de la cual nada puede dar idea. José también se le acerca y le rinde el homenaje con que inaugura su misterioso e imponderable oficio de padre adoptivo del Redentor de los hombres.",
-          "La multitud de ángeles que descienden del cielo a contemplar esa maravilla sin par, deja estallar su alegría y hace vibrar en los aires las armonías de ese «Gloria in Excelsis», que es el eco de adoración que se produce en torno al trono del Altísimo hecho perceptible por un instante a los oídos de la pobre tierra. ¡Venid, adoremos al Señor!"
+        day: 9, date: "24 de diciembre", image: SCENE_IMAGES.navidad, villancicoInicial: 1,
+        lema: "Hoy nace en nuestra mesa el Dios con nosotros.",
+        signo: "La imagen del Niño Jesús dispuesta para ser colocada en el pesebre y el pan de la cena de Nochebuena sobre la mesa familiar, signo de comunión y gratitud.",
+        scriptureRef: "Lucas 2, 6-7.14",
+        scriptureText: "Mientras estaban allí, le llegó a ella el tiempo del parto y dio a luz a su hijo primogénito, lo envolvió en pañales y lo recostó en un pesebre, porque no tenían sitio en la posada. «¡Gloria a Dios en el cielo, y en la tierra paz a los hombres de buena voluntad!»",
+        meditacion: [
+          "Ha llegado la noche santa en que el cielo toca la tierra. Envuelto en pañales y recostado en un pesebre, el Hijo de Dios entra en nuestra historia con la fragilidad de un recién nacido para enseñarnos que el amor más poderoso es el que se entrega sin reservas. En su rostro tierno brilla la «Magnifica Humanitas» reconciliada con el Padre.",
+          "Al reunirnos hoy en torno al pesebre y a la mesa de Nochebuena, damos gracias por los presentes, recordamos con afecto a quienes ya partieron a la casa del Padre y abrazamos con nuestra oración a las familias que sufren en Colombia y en el mundo. Que al recibir al Niño Dios en nuestro hogar, su paz permanezca entre nosotros todos los días del año nuevo."
         ],
-        reflexionBreve: "Ante el Niño recién nacido, ¿por qué dones recibidos este año damos gracias a Dios y qué le ofrecemos hoy desde el corazón?",
-        dinamicaNinos: "Colocar juntos la figura del Niño Jesús en la cuna del pesebre (Directorio 111) mientras toda la familia canta un villancico.",
-        suplica: "Bendición de la mesa (Directorio 109): «Señor Jesús, que naciste pobre en Belén, bendice estos alimentos y a quienes nos reunimos esta Nochebuena; acuerda nuestra mesa de los pobres y haz que en nuestro hogar reine siempre tu amor. Amén.»",
-        compromiso: "Participar unidos en la Eucaristía de Nochebuena o Navidad y tener un gesto concreto de caridad con quien pasa solo esta noche."
+        gesto: "Colocar juntos la imagen del Niño Jesús en el pesebre dándose un abrazo de paz, y antes de cenar, reunirse de pie alrededor de la mesa para proclamar en familia la Bendición de la mesa de Nochebuena.",
+        dinamicaNinos: "El niño o niña más pequeño de la familia lleva cuidadosamente la imagen del Niño Jesús en procesión cantando un villancico hasta recostarlo en el pesebre.",
+        suplica: "Bendición de la mesa de Nochebuena (Directorio sobre la Piedad Popular y la Liturgia, n. 109): «Bendito seas, Señor, Dios del universo, que en esta Noche Santa nos das a tu Hijo Jesucristo, Pan vivo bajado del cielo. Bendice esta mesa, estos alimentos que vamos a compartir en familia y las manos que los prepararon. Recuerda con misericordia a nuestros seres queridos ausentes y concede pan, abrigo y consuelo a los pobres y a quienes pasan solos esta noche. Que la paz del Niño nacido en Belén habite siempre en nuestro hogar. Por Jesucristo, nuestro Señor. Amén».",
+        consideracion: [
+          "La noche ha cerrado en las campiñas de Belén. María y José se han refugiado en una gruta humilde donde el pesebre lleno de paja es figura profética de las maravillas del altar.",
+          "Ha llegado la medianoche y vemos dentro de ese pesebre antes vacío al Divino Niño esperado durante siglos. A sus pies se postran María y José en silenciosa adoración.",
+          "La multitud de ángeles desciende del cielo y hace vibrar en los aires el «Gloria in Excelsis». ¡Venid, adoremos al Señor!"
+        ]
       }
     ];
+
+    // =========================================================================
+    // VILLANCICOS CON MELODÍAS REALES (FRECUENCIAS EN HZ + DURACIÓN EN BEATS)
+    // =========================================================================
+    const NOTE = {
+      C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, Fs4: 369.99, G4: 392.00, Gs4: 415.30, A4: 440.00, Bb4: 466.16, B4: 493.88,
+      C5: 523.25, Cs5: 554.37, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, R: 0
+    };
+
+    const GOZOS_MELODY = {
+      tempo: 112,
+      notes: [
+        [NOTE.G4, 0.5], [NOTE.C5, 1], [NOTE.C5, 0.5], [NOTE.B4, 0.5], [NOTE.A4, 0.5], [NOTE.G4, 1],
+        [NOTE.A4, 0.5], [NOTE.B4, 0.5], [NOTE.C5, 1], [NOTE.D5, 1], [NOTE.C5, 1.5], [NOTE.R, 0.5],
+        [NOTE.E5, 0.5], [NOTE.D5, 0.5], [NOTE.C5, 1], [NOTE.A4, 0.5], [NOTE.B4, 0.5], [NOTE.C5, 1],
+        [NOTE.G4, 0.5], [NOTE.A4, 0.5], [NOTE.G4, 1], [NOTE.F4, 0.5], [NOTE.E4, 0.5], [NOTE.C4, 1.5], [NOTE.R, 0.5]
+      ]
+    };
 
     const CAROLS = [
       {
         title: "Tutaina",
-        lyrics: `Tutaina tuturuma,
-tutaina tuturumaina,
-tutaina tuturuma, turuma,
-tutaina tuturumaina.
-
-Los pastores de Belén
-vienen a adorar al Niño;
-la Virgen y San José
-los reciben con cariño.
-
-Tutaina tuturuma,
-tutaina tuturumaina,
-tutaina tuturuma, turuma,
-tutaina tuturumaina.
-
-Tres reyes vienen también
-con incienso, mirra y oro,
-a ofrendar a Dios su bien
-como el más grande tesoro.
-
-Tutaina tuturuma,
-tutaina tuturumaina...`
+        tempo: 132,
+        notes: [
+          [NOTE.C5, 0.5], [NOTE.C5, 0.5], [NOTE.E5, 0.5], [NOTE.G5, 1], [NOTE.E5, 0.5], [NOTE.C5, 1],
+          [NOTE.D5, 0.5], [NOTE.D5, 0.5], [NOTE.F5, 0.5], [NOTE.D5, 1], [NOTE.B4, 0.5], [NOTE.G4, 1],
+          [NOTE.C5, 0.5], [NOTE.C5, 0.5], [NOTE.E5, 0.5], [NOTE.G5, 1], [NOTE.F5, 0.5], [NOTE.E5, 0.5], [NOTE.D5, 0.5], [NOTE.C5, 1.5], [NOTE.R, 0.5]
+        ],
+        lyrics: "Tutaina tuturuma,\ntutaina tuturumaina,\ntutaina tuturuma, turuma,\ntutaina tuturumaina.\n\nLos pastores de Belén\nvienen a adorar al Niño;\nla Virgen y San José\nlos reciben con cariño.\n\nTutaina tuturuma,\ntutaina tuturumaina,\ntutaina tuturuma, turuma,\ntutaina tuturumaina.\n\nTres reyes vienen también\ncon incienso, mirra y oro,\na ofrendar a Dios su bien\ncomo el más grande tesoro."
       },
       {
         title: "Campana sobre campana",
-        lyrics: `Campana sobre campana,
-y sobre campana una,
-asómate a la ventana,
-verás al Niño en la cuna.
-
-Belén, campanas de Belén,
-que los ángeles tocan,
-¿qué nueva me traéis?
-
-Recogido tu rebaño,
-¿a dónde vas pastorcito?
-Voy a llevar al portal
-requesón, manteca y vino.
-
-Belén, campanas de Belén,
-que los ángeles tocan,
-¿qué nueva me traéis?
-
-Campana sobre campana,
-y sobre campana dos,
-asómate a esa ventana,
-porque está naciendo Dios.`
+        tempo: 118,
+        notes: [
+          [NOTE.C5, 0.75], [NOTE.C5, 0.25], [NOTE.C5, 0.5], [NOTE.B4, 0.5], [NOTE.C5, 0.5], [NOTE.D5, 0.5], [NOTE.B4, 1],
+          [NOTE.G4, 0.5], [NOTE.B4, 0.5], [NOTE.D5, 0.5], [NOTE.D5, 0.5], [NOTE.C5, 0.5], [NOTE.B4, 0.5], [NOTE.C5, 1.5],
+          [NOTE.E5, 0.5], [NOTE.E5, 0.5], [NOTE.E5, 0.5], [NOTE.F5, 0.5], [NOTE.E5, 0.5], [NOTE.D5, 0.5], [NOTE.C5, 1],
+          [NOTE.D5, 0.5], [NOTE.E5, 0.5], [NOTE.D5, 0.5], [NOTE.C5, 0.5], [NOTE.B4, 0.5], [NOTE.G4, 0.5], [NOTE.C5, 1.5], [NOTE.R, 0.5]
+        ],
+        lyrics: "Campana sobre campana,\ny sobre campana una,\nasómate a la ventana,\nverás al Niño en la cuna.\n\nBelén, campanas de Belén,\nque los ángeles tocan,\n¿qué nueva me traéis?\n\nRecogido tu rebaño,\n¿a dónde vas pastorcito?\nVoy a llevar al portal\nrequesón, manteca y vino.\n\nBelén, campanas de Belén,\nque los ángeles tocan,\n¿qué nueva me traéis?"
       },
       {
         title: "Los peces en el río",
-        lyrics: `La Virgen se está peinando
-entre cortina y cortina;
-los cabellos son de oro
-y el peine de plata fina.
-
-Pero mira cómo beben los peces en el río,
-pero mira cómo beben por ver al Dios nacido.
-Beben y beben y vuelven a beber,
-los peces en el río por ver a Dios nacer.
-
-La Virgen está lavando
-y tendiendo en el romero;
-los pajaritos cantando
-y el romero floreciendo.
-
-Pero mira cómo beben los peces en el río,
-pero mira cómo beben por ver al Dios nacido.
-Beben y beben y vuelven a beber,
-los peces en el río por ver a Dios nacer.`
+        tempo: 126,
+        notes: [
+          [NOTE.A4, 0.5], [NOTE.A4, 0.5], [NOTE.B4, 0.5], [NOTE.C5, 1], [NOTE.B4, 0.5], [NOTE.A4, 0.5], [NOTE.Gs4, 1],
+          [NOTE.E4, 0.5], [NOTE.Gs4, 0.5], [NOTE.B4, 0.5], [NOTE.D5, 1], [NOTE.C5, 0.5], [NOTE.B4, 0.5], [NOTE.A4, 1.5],
+          [NOTE.C5, 0.5], [NOTE.C5, 0.5], [NOTE.D5, 0.5], [NOTE.E5, 1], [NOTE.D5, 0.5], [NOTE.C5, 0.5], [NOTE.B4, 1],
+          [NOTE.B4, 0.5], [NOTE.C5, 0.5], [NOTE.B4, 0.5], [NOTE.A4, 0.5], [NOTE.Gs4, 0.5], [NOTE.E4, 0.5], [NOTE.A4, 1.5], [NOTE.R, 0.5]
+        ],
+        lyrics: "La Virgen se está peinando\nentre cortina y cortina;\nlos cabellos son de oro\ny el peine de plata fina.\n\nPero mira cómo beben los peces en el río,\npero mira cómo beben por ver al Dios nacido.\nBeben y beben y vuelven a beber,\nlos peces en el río por ver a Dios nacer.\n\nLa Virgen está lavando\ny tendiendo en el romero;\nlos pajaritos cantando\ny el romero floreciendo."
       },
       {
         title: "Antón Tiruriruriru",
-        lyrics: `Antón tiruriruriru,
-Antón tirurirurá;
-Antón tiruriruriru,
-Antón tirurirurá.
-Jesús al pesebre vamos a adorar. (Bis)
-
-Duérmete Niño chiquito,
-que la noche viene ya;
-cierra pronto tus ojitos
-que el viento te arrullará.
-
-Antón tiruriruriru,
-Antón tirurirurá;
-Jesús al pesebre vamos a adorar.
-
-Duérmete Niño chiquito
-que tu Madre velará;
-cierra pronto tus ojitos
-porque la entristecerás.`
+        tempo: 116,
+        notes: [
+          [NOTE.G4, 0.5], [NOTE.C5, 1], [NOTE.C5, 0.5], [NOTE.D5, 0.5], [NOTE.E5, 0.5], [NOTE.D5, 0.5], [NOTE.C5, 1],
+          [NOTE.G4, 0.5], [NOTE.B4, 1], [NOTE.B4, 0.5], [NOTE.C5, 0.5], [NOTE.D5, 0.5], [NOTE.C5, 0.5], [NOTE.B4, 1],
+          [NOTE.G4, 0.5], [NOTE.C5, 0.5], [NOTE.D5, 0.5], [NOTE.E5, 1], [NOTE.F5, 0.5], [NOTE.E5, 0.5], [NOTE.D5, 0.5], [NOTE.C5, 1.5], [NOTE.R, 0.5]
+        ],
+        lyrics: "Antón tiruriruriru,\nAntón tirurirurá;\nAntón tiruriruriru,\nAntón tirurirurá.\nJesús al pesebre vamos a adorar. (Bis)\n\nDuérmete Niño chiquito,\nque la noche viene ya;\ncierra pronto tus ojitos\nque el viento te arrullará.\n\nAntón tiruriruriru,\nAntón tirurirurá;\nJesús al pesebre vamos a adorar."
       },
       {
         title: "Mi Burrito Sabanero",
-        lyrics: `Con mi burrito sabanero voy camino de Belén, (Bis)
-si me ven, si me ven, voy camino de Belén. (Bis)
-
-El lucerito mañanero ilumina mi sendero, (Bis)
-si me ven, si me ven, voy camino de Belén. (Bis)
-
-Con mi cuatrico voy cantando, mi burrito va trotando, (Bis)
-si me ven, si me ven, voy camino de Belén. (Bis)
-
-Tuki tuki tuki tuki, tuki tuki tuki ta,
-apúrate mi burrito que ya vamos a llegar.
-Tuki tuki tuki tuki, tuki tuki tuki tu,
-apúrate mi burrito vamos a ver a Jesús.`
+        tempo: 138,
+        notes: [
+          [NOTE.G4, 0.5], [NOTE.C5, 0.5], [NOTE.C5, 0.5], [NOTE.C5, 0.5], [NOTE.C5, 0.5], [NOTE.D5, 0.5], [NOTE.E5, 0.5], [NOTE.C5, 1],
+          [NOTE.A4, 0.5], [NOTE.D5, 0.5], [NOTE.D5, 0.5], [NOTE.D5, 0.5], [NOTE.C5, 0.5], [NOTE.B4, 0.5], [NOTE.A4, 0.5], [NOTE.G4, 1],
+          [NOTE.E5, 0.5], [NOTE.E5, 0.5], [NOTE.D5, 0.5], [NOTE.C5, 1], [NOTE.D5, 0.5], [NOTE.C5, 0.5], [NOTE.B4, 0.5], [NOTE.C5, 1.5], [NOTE.R, 0.5]
+        ],
+        lyrics: "Con mi burrito sabanero voy camino de Belén, (Bis)\nsi me ven, si me ven, voy camino de Belén. (Bis)\n\nEl lucerito mañanero ilumina mi sendero, (Bis)\nsi me ven, si me ven, voy camino de Belén. (Bis)\n\nTuki tuki tuki tuki, tuki tuki tuki ta,\napúrate mi burrito que ya vamos a llegar.\nTuki tuki tuki tuki, tuki tuki tuki tu,\napúrate mi burrito vamos a ver a Jesús."
       }
     ];
 
     const STEPS = [
-      { id: "inicio", label: "1. Oración inicial" },
-      { id: "consideracion", label: "2. Palabra y Consideración" },
+      { id: "inicio", label: "1. Villancico y Oración" },
+      { id: "dia", label: "2. Lema, Signo y Palabra" },
       { id: "virgen", label: "3. Virgen María" },
       { id: "sanjose", label: "4. San José" },
-      { id: "gozos", label: "5. Gozos" },
+      { id: "gozos", label: "5. Gozos (Música)" },
       { id: "nino", label: "6. Niño Jesús" },
-      { id: "compartir", label: "7. Reflexionar y Compartir" },
-      { id: "villancicos", label: "8. Villancicos" }
+      { id: "gesto", label: "7. Gesto y Compartir" },
+      { id: "villancicos", label: "8. Villancicos (Audio)" }
     ];
+
+    // =========================================================================
+    // MOTOR MUSICAL CÁLIDO OFFLINE (WEB AUDIO API: MELODÍA + MARACAS)
+    // =========================================================================
+    const audioEngine = {
+      ctx: null,
+      melodyTimer: null,
+      maracaTimer: null,
+      melodyPlaying: null, // "gozos" | "carol-0" .. "carol-4" | null
+      maracasOn: false,
+      noteIdx: 0,
+      maracaStep: 0,
+      noiseBuffer: null,
+
+      ensureCtx() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AC();
+          const sampleRate = this.ctx.sampleRate;
+          const length = Math.floor(sampleRate * 0.12);
+          const buffer = this.ctx.createBuffer(1, length, sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < length; i++) data[i] = Math.random() * 2 - 1;
+          this.noiseBuffer = buffer;
+        }
+        if (this.ctx.state === "suspended") this.ctx.resume();
+      },
+
+      playWarmNote(freq, durSec) {
+        if (!freq || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc1 = this.ctx.createOscillator();
+        const osc2 = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc1.type = "triangle";
+        osc2.type = "sine";
+        osc1.frequency.setValueAtTime(freq, now);
+        osc2.frequency.setValueAtTime(freq * 2, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.14, now + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.06, now + durSec * 0.55);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + durSec * 0.96);
+
+        const g2 = this.ctx.createGain();
+        g2.gain.value = 0.22;
+        osc1.connect(gain);
+        osc2.connect(g2);
+        g2.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + durSec);
+        osc2.stop(now + durSec);
+      },
+
+      playMaracaHit(accent) {
+        if (!this.ctx || !this.noiseBuffer) return;
+        const now = this.ctx.currentTime;
+        const src = this.ctx.createBufferSource();
+        src.buffer = this.noiseBuffer;
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.value = accent ? 5400 : 4200;
+        filter.Q.value = 1.8;
+
+        const gain = this.ctx.createGain();
+        const peak = accent ? 0.14 : 0.075;
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(peak, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + (accent ? 0.095 : 0.065));
+
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+        src.start(now);
+        src.stop(now + 0.11);
+      },
+
+      startMelody(key, songObj) {
+        this.ensureCtx();
+        this.stopMelody();
+        this.melodyPlaying = key;
+        this.noteIdx = 0;
+        const beatMs = (60 / songObj.tempo) * 1000;
+
+        const tick = () => {
+          if (this.melodyPlaying !== key) return;
+          const [freq, beats] = songObj.notes[this.noteIdx];
+          const durMs = beats * beatMs;
+          this.playWarmNote(freq, durMs / 1000);
+          this.noteIdx = (this.noteIdx + 1) % songObj.notes.length;
+          this.melodyTimer = setTimeout(tick, durMs);
+        };
+        tick();
+        renderReadingCard();
+      },
+
+      stopMelody() {
+        if (this.melodyTimer) clearTimeout(this.melodyTimer);
+        this.melodyTimer = null;
+        this.melodyPlaying = null;
+      },
+
+      toggleMelody(key, songObj) {
+        if (this.melodyPlaying === key) {
+          this.stopMelody();
+          renderReadingCard();
+        } else {
+          this.startMelody(key, songObj);
+        }
+      },
+
+      toggleMaracas() {
+        this.ensureCtx();
+        if (this.maracasOn) {
+          this.stopMaracas();
+        } else {
+          this.maracasOn = true;
+          this.maracaStep = 0;
+          const stepMs = 190; // Ritmo cálido de aguinaldo en 6/8
+          const pattern = [1, 0, 1, 2, 0, 1];
+          const run = () => {
+            if (!this.maracasOn) return;
+            const hit = pattern[this.maracaStep % pattern.length];
+            if (hit > 0) this.playMaracaHit(hit === 2);
+            this.maracaStep++;
+            this.maracaTimer = setTimeout(run, stepMs);
+          };
+          run();
+        }
+        renderReadingCard();
+      },
+
+      stopMaracas() {
+        this.maracasOn = false;
+        if (this.maracaTimer) clearTimeout(this.maracaTimer);
+        this.maracaTimer = null;
+      },
+
+      stopAll() {
+        this.stopMelody();
+        this.stopMaracas();
+        renderReadingCard();
+      }
+    };
 
     // =========================================================================
     // ESTADO DE LA APLICACIÓN
     // =========================================================================
     const state = {
-      day: 1,
-      stepIdx: 0,
-      tvMode: false,
-      tvPage: 0,
-      paperTheme: false,
-      highContrast: false,
-      fontScale: 1,
-      litDays: [],
-      pulseGozos: true,
-      gozoIdx: 0,
-      carolIdx: 0,
+      day: 1, stepIdx: 0, tvMode: false, tvPage: 0, paperTheme: false,
+      highContrast: false, fontScale: 1, litDays: [], pulseGozos: true,
+      gozoIdx: 0, carolIdx: 0,
+      gloriaBeads: [false, false, false],
       virgenBeads: [false, false, false],
       joseBeads: [false, false, false],
-      tempIntentions: [] // Privado: solo en memoria temporal de sesión
+      tempIntentions: []
     };
 
     function loadPrefs() {
       try {
-        const saved = JSON.parse(localStorage.getItem("novena_esperanza_paz_v1") || "{}");
+        const saved = JSON.parse(localStorage.getItem("novena_esperanza_paz_v2") || "{}");
         if (Array.isArray(saved.litDays)) state.litDays = saved.litDays;
         if (typeof saved.paperTheme === "boolean") state.paperTheme = saved.paperTheme;
         if (typeof saved.highContrast === "boolean") state.highContrast = saved.highContrast;
@@ -1228,23 +974,18 @@ apúrate mi burrito vamos a ver a Jesús.`
       } catch (_) {}
 
       const hashMatch = location.hash.match(/^#dia-([1-9])$/);
-      if (hashMatch) {
-        state.day = parseInt(hashMatch[1], 10);
-      } else {
+      if (hashMatch) state.day = parseInt(hashMatch[1], 10);
+      else {
         const now = new Date();
-        if (now.getMonth() === 11 && now.getDate() >= 16 && now.getDate() <= 24) {
-          state.day = now.getDate() - 15;
-        }
+        if (now.getMonth() === 11 && now.getDate() >= 16 && now.getDate() <= 24) state.day = now.getDate() - 15;
       }
     }
 
     function savePrefs() {
       try {
-        localStorage.setItem("novena_esperanza_paz_v1", JSON.stringify({
-          litDays: state.litDays,
-          paperTheme: state.paperTheme,
-          highContrast: state.highContrast,
-          fontScale: state.fontScale
+        localStorage.setItem("novena_esperanza_paz_v2", JSON.stringify({
+          litDays: state.litDays, paperTheme: state.paperTheme,
+          highContrast: state.highContrast, fontScale: state.fontScale
         }));
       } catch (_) {}
     }
@@ -1262,10 +1003,8 @@ apúrate mi burrito vamos a ver a Jesús.`
       canvas.height = window.innerHeight;
       const count = Math.min(90, Math.floor((canvas.width * canvas.height) / 14000));
       stars = Array.from({ length: count }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: Math.random() * 1.6 + 0.4,
-        phase: Math.random() * Math.PI * 2,
+        x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+        r: Math.random() * 1.6 + 0.4, phase: Math.random() * Math.PI * 2,
         speed: 0.008 + Math.random() * 0.018
       }));
     }
@@ -1276,12 +1015,8 @@ apúrate mi burrito vamos a ver a Jesús.`
       for (const s of stars) {
         s.phase += s.speed;
         const alpha = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(s.phase));
-        ctx.fillStyle = state.paperTheme
-          ? `rgba(180, 83, 9, ${alpha * 0.4})`
-          : `rgba(254, 243, 199, ${alpha})`;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillStyle = state.paperTheme ? `rgba(180, 83, 9, ${alpha * 0.4})` : `rgba(254, 243, 199, ${alpha})`;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
       }
       requestAnimationFrame(drawStars);
     }
@@ -1294,7 +1029,6 @@ apúrate mi burrito vamos a ver a Jesús.`
       document.body.classList.toggle("high-contrast", state.highContrast);
       document.body.classList.toggle("tv-mode", state.tvMode);
       document.documentElement.style.setProperty("--font-scale", state.fontScale.toFixed(2));
-
       document.getElementById("btn-theme").textContent = state.paperTheme ? "🌙 Modo Noche" : "☀️ Papel Cálido";
       const modeBtn = document.getElementById("btn-mode");
       modeBtn.textContent = state.tvMode ? "📱 Vista Móvil" : "📺 Modo Sala TV";
@@ -1302,17 +1036,13 @@ apúrate mi burrito vamos a ver a Jesús.`
       document.getElementById("btn-contrast").classList.toggle("btn-active", state.highContrast);
     }
 
-    function renderPesebreAndVelitas() {
-      const currentDayObj = DAYS[state.day - 1];
-      for (let i = 1; i <= 9; i++) {
-        const el = document.getElementById(`layer-${i}`);
-        if (el) el.classList.toggle("visible", i <= state.day);
-      }
-
-      document.getElementById("pesebre-label").textContent =
-        `Día ${currentDayObj.day} (${currentDayObj.date}) · ${currentDayObj.pesebreHint}`;
-      document.getElementById("pesebre-progress").textContent =
-        `${state.litDays.length}/9 velitas encendidas`;
+    function renderHeroAndVelitas() {
+      const d = DAYS[state.day - 1];
+      const img = document.getElementById("scene-img");
+      if (img.getAttribute("src") !== d.image) img.setAttribute("src", d.image);
+      document.getElementById("pesebre-label").textContent = `Día ${d.day} · ${d.date}`;
+      document.getElementById("scene-lema").textContent = `«${d.lema}»`;
+      document.getElementById("pesebre-progress").textContent = `${state.litDays.length}/9 velitas encendidas`;
 
       const isLit = state.litDays.includes(state.day);
       const toggleLitBtn = document.getElementById("btn-toggle-lit");
@@ -1320,27 +1050,22 @@ apúrate mi burrito vamos a ver a Jesús.`
       toggleLitBtn.classList.toggle("btn-primary", !isLit);
 
       const grid = document.getElementById("velitas-grid");
-      grid.innerHTML = DAYS.map((d) => {
-        const lit = state.litDays.includes(d.day);
-        const current = d.day === state.day;
+      grid.innerHTML = DAYS.map((item) => {
+        const lit = state.litDays.includes(item.day);
+        const current = item.day === state.day;
         return `
-          <button class="velita-btn ${lit ? "lit" : ""} ${current ? "current" : ""}"
-                  role="tab" aria-selected="${current}" data-day="${d.day}">
-            <div class="candle-graphic" aria-hidden="true">
-              <div class="candle-flame"></div>
-              <div class="candle-body"></div>
-            </div>
-            <span class="velita-day">Día ${d.day}</span>
-            <span class="velita-date">${15 + d.day} dic</span>
-          </button>
-        `;
+          <button class="velita-btn ${lit ? "lit" : ""} ${current ? "current" : ""}" role="tab" aria-selected="${current}" data-day="${item.day}">
+            <div class="candle-graphic" aria-hidden="true"><div class="candle-flame"></div><div class="candle-body"></div></div>
+            <span class="velita-day">Día ${item.day}</span>
+            <span class="velita-date">${15 + item.day} dic</span>
+          </button>`;
       }).join("");
 
       grid.querySelectorAll(".velita-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.day = parseInt(btn.dataset.day, 10);
-          state.stepIdx = 0;
-          state.tvPage = 0;
+          state.stepIdx = 0; state.tvPage = 0;
+          state.gloriaBeads = [false, false, false];
           state.virgenBeads = [false, false, false];
           state.joseBeads = [false, false, false];
           history.replaceState(null, "", `#dia-${state.day}`);
@@ -1351,18 +1076,11 @@ apúrate mi burrito vamos a ver a Jesús.`
 
     function renderStepsBar() {
       const bar = document.getElementById("steps-bar");
-      bar.innerHTML = STEPS.map((s, idx) => `
-        <button class="step-pill ${idx === state.stepIdx ? "active" : ""}" data-step="${idx}">
-          ${s.label}
-        </button>
-      `).join("");
-
+      bar.innerHTML = STEPS.map((s, idx) => `<button class="step-pill ${idx === state.stepIdx ? "active" : ""}" data-step="${idx}">${s.label}</button>`).join("");
       bar.querySelectorAll(".step-pill").forEach((btn) => {
         btn.addEventListener("click", () => {
-          state.stepIdx = parseInt(btn.dataset.step, 10);
-          state.tvPage = 0;
-          renderReadingCard();
-          renderStepsBar();
+          state.stepIdx = parseInt(btn.dataset.step, 10); state.tvPage = 0;
+          renderReadingCard(); renderStepsBar();
         });
       });
     }
@@ -1377,10 +1095,29 @@ apúrate mi burrito vamos a ver a Jesús.`
             <button class="btn" id="tv-prev" ${safePage === 0 ? "disabled" : ""}>← Párrafo anterior</button>
             <span>Tarjeta ${safePage + 1} de ${paragraphs.length}</span>
             <button class="btn btn-primary" id="tv-next" ${safePage === paragraphs.length - 1 ? "disabled" : ""}>Siguiente párrafo →</button>
-          </div>
-        `;
+          </div>`;
       }
       return `<div class="prayer-text">${paragraphs.map((p) => `<p>${p}</p>`).join("")}</div>`;
+    }
+
+    function renderAudioPlayerBar(melodyKey, melodyLabel) {
+      const playingThis = audioEngine.melodyPlaying === melodyKey;
+      const anyActive = playingThis || audioEngine.maracasOn;
+      return `
+        <div class="audio-bar">
+          <div class="audio-bar-controls">
+            <button class="btn ${playingThis ? "btn-primary" : ""}" id="btn-play-melody" data-mkey="${melodyKey}">
+              ${playingThis ? "⏸ Pausar " + melodyLabel : "🎶 " + melodyLabel}
+            </button>
+            <button class="btn ${audioEngine.maracasOn ? "btn-primary" : ""}" id="btn-toggle-maracas">
+              ${audioEngine.maracasOn ? "🥁 Maracas: Activas" : "🥁 Activar maracas"}
+            </button>
+            ${anyActive ? `<button class="btn" id="btn-stop-audio">⏹ Detener</button>` : ""}
+          </div>
+          <div class="audio-status">
+            ${anyActive ? `<span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span> Sonando en vivo` : "🔇 Audio listo (pulsa para activar)"}
+          </div>
+        </div>`;
     }
 
     function renderReadingCard() {
@@ -1390,203 +1127,152 @@ apúrate mi burrito vamos a ver a Jesús.`
       let bodyHtml = "";
 
       if (step.id === "inicio") {
+        const initCarol = CAROLS[d.villancicoInicial];
+        const mKey = `carol-${d.villancicoInicial}`;
         bodyHtml = `
           <div class="reading-meta">
             <div>
               <div class="step-kicker">Día ${d.day} · ${d.date} · Paso 1 de 8</div>
-              <h2 class="reading-title">Oración para todos los días</h2>
+              <h2 class="reading-title">1. Villancico inicial y Oración para todos los días</h2>
             </div>
             <span class="step-kicker">✝️ En el nombre del Padre, del Hijo y del Espíritu Santo</span>
           </div>
-          <div class="rubric">🕯️ <strong>Inicio ante el pesebre:</strong> Asignen quién leerá cada parte y lean despacio. Tema de hoy: <em>${d.theme}</em>.</div>
+          <div class="rubric">🎵 <strong>1. Villancico inicial del Día ${d.day}:</strong> <em>${initCarol.title}</em></div>
+          ${renderAudioPlayerBar(mKey, `Reproducir «${initCarol.title}»`)}
+          <details class="collapsible" style="margin:0 0 16px;">
+            <summary>📜 Ver letra de «${initCarol.title}» para cantar juntos <span>▾</span></summary>
+            <div class="carol-lyrics" style="margin-top:10px;">${initCarol.lyrics}</div>
+          </details>
+          <h3 style="margin:12px 0 8px; color:var(--gold); font-size:1.05rem;">Oración para todos los días</h3>
           ${renderParagraphs(PRAYERS.todosLosDias)}
-        `;
-      } else if (step.id === "consideracion") {
+          <div class="fixed-prayer-card">
+            <h4>Gloria al Padre (se reza 3 veces)</h4>
+            <p>${FIXED_BASICS.gloria}</p>
+            <div class="beads-row" style="margin-top:10px;">
+              <strong>3 Glorias:</strong>
+              ${state.gloriaBeads.map((done, i) => `<button class="bead ${done ? "done" : ""}" data-gbead="${i}" aria-label="Gloria ${i + 1}">${done ? "✓" : i + 1}</button>`).join("")}
+            </div>
+          </div>`;
+      } else if (step.id === "dia") {
         bodyHtml = `
           <div class="reading-meta">
             <div>
               <div class="step-kicker">Día ${d.day} · ${d.date} · Paso 2 de 8</div>
-              <h2 class="reading-title">Consideración del Día ${d.day}: ${d.theme}</h2>
+              <h2 class="reading-title">Lema, Signo, Palabra de Dios y Meditación</h2>
+            </div>
+          </div>
+          <div class="pastoral-grid" style="margin-top:0; margin-bottom:14px;">
+            <div class="pastoral-box">
+              <h4>✨ 2. Lema del día</h4>
+              <p><strong>«${d.lema}»</strong></p>
+            </div>
+            <div class="pastoral-box">
+              <h4>🕯️ 3. Signo del día</h4>
+              <p>${d.signo}</p>
             </div>
           </div>
           <div class="scripture-box">
-            <div class="scripture-ref">📖 Palabra de Dios · ${d.scriptureRef}</div>
-            <p class="scripture-quote">${d.scriptureText}</p>
+            <div class="scripture-ref">📖 4. Texto bíblico del día · ${d.scriptureRef}</div>
+            <p class="scripture-quote">«${d.scriptureText}»</p>
           </div>
-          ${renderParagraphs(d.consideracion)}
+          <h3 style="margin:14px 0 8px; color:var(--gold); font-size:1.05rem;">💭 5. Meditación del texto bíblico</h3>
+          ${renderParagraphs(d.meditacion)}
           <details class="collapsible">
-            <summary>💬 Pregunta breve opcional para meditar (1 min) <span>▾</span></summary>
-            <p style="margin:10px 0 0; font-size: calc(0.98rem * var(--font-scale));">${d.reflexionBreve}</p>
-            <p style="margin:6px 0 0; font-size: 0.82rem; color: var(--muted);">Sugerencia pastoral: pueden meditarla en silencio ahora y dejar el diálogo familiar y la dinámica para niños en el Paso 7.</p>
-          </details>
-        `;
+            <summary>📜 Leer también la Consideración tradicional del Día ${d.day} <span>▾</span></summary>
+            <div class="prayer-text" style="margin-top:12px;">${d.consideracion.map((p) => `<p>${p}</p>`).join("")}</div>
+          </details>`;
       } else if (step.id === "virgen") {
         bodyHtml = `
-          <div class="reading-meta">
-            <div>
-              <div class="step-kicker">Día ${d.day} · Paso 3 de 8</div>
-              <h2 class="reading-title">Oración a la Santísima Virgen</h2>
-            </div>
-          </div>
+          <div class="reading-meta"><div><div class="step-kicker">Día ${d.day} · Paso 3 de 8</div><h2 class="reading-title">Oración a la Santísima Virgen</h2></div></div>
           ${renderParagraphs(PRAYERS.virgen)}
-          <div class="beads-row">
-            <strong>Rezar 3 Avemarías:</strong>
-            ${state.virgenBeads.map((done, i) => `
-              <button class="bead ${done ? "done" : ""}" data-vbead="${i}" aria-label="Avemaría ${i + 1}">${done ? "✓" : i + 1}</button>
-            `).join("")}
-            <span style="font-size:0.84rem; color:var(--muted);">Toca cada cuenta al terminar</span>
-          </div>
-        `;
+          <div class="fixed-prayer-card">
+            <h4>Avemaría (se reza 3 veces)</h4>
+            <p>${FIXED_BASICS.aveMaria}</p>
+            <div class="beads-row" style="margin-top:10px;">
+              <strong>3 Avemarías:</strong>
+              ${state.virgenBeads.map((done, i) => `<button class="bead ${done ? "done" : ""}" data-vbead="${i}" aria-label="Avemaría ${i + 1}">${done ? "✓" : i + 1}</button>`).join("")}
+            </div>
+          </div>`;
       } else if (step.id === "sanjose") {
         const labels = ["Padre Nuestro", "Avemaría", "Gloria"];
         bodyHtml = `
-          <div class="reading-meta">
-            <div>
-              <div class="step-kicker">Día ${d.day} · Paso 4 de 8</div>
-              <h2 class="reading-title">Oración a San José</h2>
-            </div>
-          </div>
+          <div class="reading-meta"><div><div class="step-kicker">Día ${d.day} · Paso 4 de 8</div><h2 class="reading-title">Oración a San José</h2></div></div>
           ${renderParagraphs(PRAYERS.sanJose)}
-          <div class="beads-row">
-            <strong>Completar con:</strong>
-            ${state.joseBeads.map((done, i) => `
-              <button class="btn ${done ? "btn-primary" : ""}" data-jbead="${i}">${done ? "✓ " : ""}${labels[i]}</button>
-            `).join("")}
+          <div class="fixed-prayer-card">
+            <h4>Padre Nuestro</h4>
+            <p>${FIXED_BASICS.padreNuestro}</p>
           </div>
-        `;
+          <div class="fixed-prayer-card">
+            <h4>Avemaría</h4>
+            <p>${FIXED_BASICS.aveMaria}</p>
+          </div>
+          <div class="fixed-prayer-card">
+            <h4>Gloria</h4>
+            <p>${FIXED_BASICS.gloria}</p>
+          </div>
+          <div class="beads-row"><strong>Completar oraciones:</strong>
+            ${state.joseBeads.map((done, i) => `<button class="btn ${done ? "btn-primary" : ""}" data-jbead="${i}">${done ? "✓ " : ""}${labels[i]}</button>`).join("")}
+          </div>`;
       } else if (step.id === "gozos") {
         const showSingle = state.tvMode;
         const stanzasHtml = showSingle
-          ? `
-            <div class="gozo-stanza">
-              <div class="gozo-num">Estrofa ${state.gozoIdx + 1} de ${PRAYERS.gozos.length}</div>
-              <div class="prayer-text" style="white-space:pre-line;">${PRAYERS.gozos[state.gozoIdx]}</div>
-            </div>
-            <div class="gozo-refrain ${state.pulseGozos ? "pulse-on" : ""}">
-              🎶 ¡Ven a nuestras almas, ven no tardes tanto! 🎶
-            </div>
-            <div class="tv-pager active">
-              <button class="btn" id="gozo-prev" ${state.gozoIdx === 0 ? "disabled" : ""}>← Estrofa anterior</button>
-              <span>Estrofa ${state.gozoIdx + 1} / 12</span>
-              <button class="btn btn-primary" id="gozo-next" ${state.gozoIdx === PRAYERS.gozos.length - 1 ? "disabled" : ""}>Siguiente estrofa →</button>
-            </div>
-          `
-          : `
-            <div class="gozo-refrain ${state.pulseGozos ? "pulse-on" : ""}">
-              🎶 Todos responden tras cada estrofa:<br/>«¡Ven a nuestras almas, ven no tardes tanto!»
-            </div>
-            ${PRAYERS.gozos.map((st, idx) => `
-              <div class="gozo-stanza">
-                <div class="gozo-num">Estrofa ${idx + 1} de 12</div>
-                <div class="prayer-text" style="white-space:pre-line;">${st}</div>
-              </div>
-            `).join("")}
-          `;
-
+          ? `<div class="gozo-stanza"><div class="gozo-num">Estrofa ${state.gozoIdx + 1} de ${PRAYERS.gozos.length}</div><div class="prayer-text" style="white-space:pre-line;">${PRAYERS.gozos[state.gozoIdx]}</div></div>
+             <div class="gozo-refrain ${state.pulseGozos ? "pulse-on" : ""}">🎶 ¡Ven a nuestras almas, ven no tardes tanto! 🎶</div>
+             <div class="tv-pager active"><button class="btn" id="gozo-prev" ${state.gozoIdx === 0 ? "disabled" : ""}>← Estrofa anterior</button><span>Estrofa ${state.gozoIdx + 1} / 12</span><button class="btn btn-primary" id="gozo-next" ${state.gozoIdx === PRAYERS.gozos.length - 1 ? "disabled" : ""}>Siguiente estrofa →</button></div>`
+          : `<div class="gozo-refrain ${state.pulseGozos ? "pulse-on" : ""}">🎶 Todos cantan tras cada estrofa:<br/>«¡Ven a nuestras almas, ven no tardes tanto!»</div>
+             ${PRAYERS.gozos.map((st, idx) => `<div class="gozo-stanza"><div class="gozo-num">Estrofa ${idx + 1} de 12</div><div class="prayer-text" style="white-space:pre-line;">${st}</div></div>`).join("")}`;
         bodyHtml = `
           <div class="reading-meta">
-            <div>
-              <div class="step-kicker">Día ${d.day} · Paso 5 de 8</div>
-              <h2 class="reading-title">Gozos (Antífonas y aspiraciones al Niño Jesús)</h2>
-            </div>
+            <div><div class="step-kicker">Día ${d.day} · Paso 5 de 8</div><h2 class="reading-title">Gozos (Aspiraciones al Niño Jesús)</h2></div>
             <button class="btn ${state.pulseGozos ? "btn-active" : ""}" id="btn-pulse">✨ Pulso visual: ${state.pulseGozos ? "Sí" : "No"}</button>
           </div>
-          <div class="rubric">🥁 <strong>Participación familiar:</strong> Los Gozos recogen las antiguas <em>Antífonas de la «O»</em> de la liturgia de Adviento. ¡Acompañen el estribillo con palmas, maracas o panderetas reales!</div>
-          ${stanzasHtml}
-        `;
+          ${renderAudioPlayerBar("gozos", "Cántico sencillo (Gozos)")}
+          ${stanzasHtml}`;
       } else if (step.id === "nino") {
         bodyHtml = `
-          <div class="reading-meta">
-            <div>
-              <div class="step-kicker">Día ${d.day} · Paso 6 de 8</div>
-              <h2 class="reading-title">Oración al Niño Jesús</h2>
-            </div>
-          </div>
+          <div class="reading-meta"><div><div class="step-kicker">Día ${d.day} · Paso 6 de 8</div><h2 class="reading-title">Oración al Niño Jesús</h2></div></div>
           ${renderParagraphs(PRAYERS.ninoJesus)}
-          <div class="rubric">✝️ <strong>Cierre orante:</strong> En el nombre del Padre, del Hijo y del Espíritu Santo. Amén.</div>
+          <div class="closing-invocation">✨ ${PRAYERS.cierreNinoJesus} ✨</div>
+          <div class="rubric">✝️ <strong>Cierre trinitario:</strong> En el nombre del Padre, del Hijo y del Espíritu Santo. Amén.</div>
           <div class="intentions-box">
-            <strong>🙏 Súplica e intenciones de la familia (privado y temporal):</strong>
-            <p style="margin:6px 0 8px; font-size:0.9rem;">
-              <em>Intención del Papa León XIV (diciembre):</em> Por las familias monoparentales y por pasos concretos de paz en el mundo.<br/>
-              <em>Súplica del día:</em> ${d.suplica}
-            </p>
-            <p style="margin:0 0 8px; font-size:0.82rem; color:var(--muted);">
-              Pueden añadir intenciones en voz alta o anotarlas aquí solo para esta sesión (<strong>no se guardan en el dispositivo</strong> y se borran al cerrar o limpiar).
-            </p>
+            <strong>🙏 Súplica del día e intenciones familiares (privado y temporal):</strong>
+            <p style="margin:6px 0 8px; font-size:0.92rem;"><em>${d.suplica}</em></p>
+            <p style="margin:0 0 8px; font-size:0.82rem; color:var(--muted);">Pueden añadir intenciones en voz alta o anotarlas aquí solo para esta sesión (no se guardan en el dispositivo).</p>
             <div class="intentions-row">
-              <input type="text" id="intention-input" placeholder="Ej. Por la salud de un ser querido, por la paz de Colombia..." maxlength="140" />
+              <input type="text" id="intention-input" placeholder="Ej. Por la salud de un ser querido, por la paz..." maxlength="140" />
               <button class="btn btn-primary" id="btn-add-intention">Agregar</button>
               ${state.tempIntentions.length ? `<button class="btn" id="btn-clear-intentions">Limpiar</button>` : ""}
             </div>
-            ${state.tempIntentions.length ? `
-              <ul class="intentions-list">
-                ${state.tempIntentions.map((item, idx) => `
-                  <li>
-                    <span>🕯️ ${escapeHtml(item)}</span>
-                    <button class="btn" data-del-int="${idx}" style="padding:3px 8px;">✕</button>
-                  </li>
-                `).join("")}
-              </ul>
-            ` : ""}
-          </div>
-        `;
-      } else if (step.id === "compartir") {
+            ${state.tempIntentions.length ? `<ul class="intentions-list">${state.tempIntentions.map((item, idx) => `<li><span>🕯️ ${escapeHtml(item)}</span><button class="btn" data-del-int="${idx}" style="padding:3px 8px;">✕</button></li>`).join("")}</ul>` : ""}
+          </div>`;
+      } else if (step.id === "gesto") {
         const isLit = state.litDays.includes(state.day);
         bodyHtml = `
           <div class="reading-meta">
-            <div>
-              <div class="step-kicker">Día ${d.day} · ${d.date} · Paso 7 de 8</div>
-              <h2 class="reading-title">Reflexionar y Compartir en Familia</h2>
-            </div>
-            <button class="btn ${isLit ? "" : "btn-primary"}" id="btn-finish-day">
-              ${isLit ? "✅ Velita del Día " + d.day + " encendida" : "🕯️ Marcar Día " + d.day + " rezado"}
-            </button>
+            <div><div class="step-kicker">Día ${d.day} · ${d.date} · Paso 7 de 8</div><h2 class="reading-title">6. Gesto del día y Compartir en Familia</h2></div>
+            <button class="btn ${isLit ? "" : "btn-primary"}" id="btn-finish-day">${isLit ? "✅ Velita del Día " + d.day + " encendida" : "🕯️ Marcar Día " + d.day + " rezado"}</button>
           </div>
           <div class="pastoral-grid">
-            <div class="pastoral-box">
-              <h4>💭 Hecho de vida y diálogo (Adultos y Jóvenes)</h4>
-              <p>${d.reflexionBreve}</p>
-            </div>
-            <div class="pastoral-box">
-              <h4>🌟 Dinámica para los Niños</h4>
-              <p>${d.dinamicaNinos}</p>
-            </div>
-            <div class="pastoral-box">
-              <h4>🤝 Acción solidaria concreta</h4>
-              <p>${d.compromiso}</p>
-            </div>
-            <div class="pastoral-box">
-              <h4>🙏 Súplica del día</h4>
-              <p>${d.suplica}</p>
-            </div>
+            <div class="pastoral-box"><h4>🤝 6. Gesto concreto del día</h4><p>${d.gesto}</p></div>
+            <div class="pastoral-box"><h4>🌟 Dinámica para los Niños</h4><p>${d.dinamicaNinos}</p></div>
+            <div class="pastoral-box"><h4>🕯️ Signo contemplado hoy</h4><p>${d.signo}</p></div>
+            <div class="pastoral-box"><h4>✨ Lema para recordar</h4><p><strong>«${d.lema}»</strong></p></div>
           </div>
-          <div class="rubric" style="margin-top:14px;">
-            🍽️ <strong>Compartir fraterno:</strong> Como recuerda la Conferencia Episcopal de Colombia, el encuentro, la música y el compartir (natilla, buñuelos o una mesa sencilla) prolongan la alegría <em>después</em> de la oración, teniendo siempre presente a los más necesitados.
-          </div>
+          <div class="rubric" style="margin-top:14px;">🍽️ <strong>Compartir fraterno:</strong> Como recuerda la Conferencia Episcopal de Colombia, la música y el compartir (natilla, buñuelos o una mesa sencilla) prolongan la alegría <em>después</em> de la oración.</div>
           <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
-            <button class="btn btn-wa" id="btn-wa-card">📲 Compartir reflexión del Día ${d.day} por WhatsApp</button>
+            <button class="btn btn-wa" id="btn-wa-card">📲 Compartir Día ${d.day} por WhatsApp</button>
             <button class="btn" onclick="window.print()">🖨️ Imprimir esta vista</button>
-          </div>
-        `;
+          </div>`;
       } else if (step.id === "villancicos") {
         const carol = CAROLS[state.carolIdx];
+        const mKey = `carol-${state.carolIdx}`;
         bodyHtml = `
-          <div class="reading-meta">
-            <div>
-              <div class="step-kicker">Cierre festivo · Paso 8 de 8</div>
-              <h2 class="reading-title">Cancionero de Villancicos Tradicionales</h2>
-            </div>
-          </div>
-          <div class="carol-tabs">
-            ${CAROLS.map((c, idx) => `
-              <button class="btn ${idx === state.carolIdx ? "btn-primary" : ""}" data-carol="${idx}">🎵 ${c.title}</button>
-            `).join("")}
-          </div>
-          <div class="carol-lyrics">${carol.lyrics}</div>
-        `;
+          <div class="reading-meta"><div><div class="step-kicker">Cierre festivo · Paso 8 de 8</div><h2 class="reading-title">Villancicos Tradicionales con Audio</h2></div></div>
+          <div class="carol-tabs">${CAROLS.map((c, idx) => `<button class="btn ${idx === state.carolIdx ? "btn-primary" : ""}" data-carol="${idx}">🎵 ${c.title}</button>`).join("")}</div>
+          ${renderAudioPlayerBar(mKey, `Reproducir «${carol.title}»`)}
+          <div class="carol-lyrics">${carol.lyrics}</div>`;
       }
 
-      // Footer nav
       const isFirst = state.stepIdx === 0;
       const isLast = state.stepIdx === STEPS.length - 1;
       const footerHtml = `
@@ -1596,8 +1282,7 @@ apúrate mi burrito vamos a ver a Jesús.`
           ${isLast
             ? `<button class="btn btn-primary" id="btn-next-day">${state.day < 9 ? `Ir al Día ${state.day + 1} →` : "✨ ¡Feliz Navidad!"}</button>`
             : `<button class="btn btn-primary" id="btn-next-step">Siguiente paso →</button>`}
-        </div>
-      `;
+        </div>`;
 
       card.innerHTML = bodyHtml + footerHtml;
       bindCardEvents();
@@ -1607,111 +1292,83 @@ apúrate mi burrito vamos a ver a Jesús.`
       const prevBtn = document.getElementById("btn-prev-step");
       const nextBtn = document.getElementById("btn-next-step");
       const nextDayBtn = document.getElementById("btn-next-day");
-
-      if (prevBtn) prevBtn.addEventListener("click", () => {
-        if (state.stepIdx > 0) { state.stepIdx--; state.tvPage = 0; renderStepsBar(); renderReadingCard(); window.scrollTo({ top: 0, behavior: "smooth" }); }
-      });
-      if (nextBtn) nextBtn.addEventListener("click", () => {
-        if (state.stepIdx < STEPS.length - 1) { state.stepIdx++; state.tvPage = 0; renderStepsBar(); renderReadingCard(); window.scrollTo({ top: 0, behavior: "smooth" }); }
-      });
+      if (prevBtn) prevBtn.addEventListener("click", () => { if (state.stepIdx > 0) { state.stepIdx--; state.tvPage = 0; renderStepsBar(); renderReadingCard(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
+      if (nextBtn) nextBtn.addEventListener("click", () => { if (state.stepIdx < STEPS.length - 1) { state.stepIdx++; state.tvPage = 0; renderStepsBar(); renderReadingCard(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
       if (nextDayBtn) nextDayBtn.addEventListener("click", () => {
         if (!state.litDays.includes(state.day)) { state.litDays.push(state.day); savePrefs(); }
-        if (state.day < 9) {
-          state.day++;
-          state.stepIdx = 0;
-          state.tvPage = 0;
-          history.replaceState(null, "", `#dia-${state.day}`);
-          renderAll();
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        } else {
-          renderPesebreAndVelitas();
+        if (state.day < 9) { state.day++; state.stepIdx = 0; state.tvPage = 0; history.replaceState(null, "", `#dia-${state.day}`); renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+        else renderHeroAndVelitas();
+      });
+
+      const playBtn = document.getElementById("btn-play-melody");
+      if (playBtn) playBtn.addEventListener("click", () => {
+        const mkey = playBtn.dataset.mkey;
+        if (mkey === "gozos") audioEngine.toggleMelody("gozos", GOZOS_MELODY);
+        else if (mkey.startsWith("carol-")) {
+          const idx = parseInt(mkey.split("-")[1], 10);
+          audioEngine.toggleMelody(mkey, CAROLS[idx]);
         }
       });
+      const maracasBtn = document.getElementById("btn-toggle-maracas");
+      if (maracasBtn) maracasBtn.addEventListener("click", () => audioEngine.toggleMaracas());
+      const stopAudioBtn = document.getElementById("btn-stop-audio");
+      if (stopAudioBtn) stopAudioBtn.addEventListener("click", () => audioEngine.stopAll());
 
       const tvPrev = document.getElementById("tv-prev");
       const tvNext = document.getElementById("tv-next");
       if (tvPrev) tvPrev.addEventListener("click", () => { if (state.tvPage > 0) { state.tvPage--; renderReadingCard(); } });
       if (tvNext) tvNext.addEventListener("click", () => { state.tvPage++; renderReadingCard(); });
-
       const gozoPrev = document.getElementById("gozo-prev");
       const gozoNext = document.getElementById("gozo-next");
       if (gozoPrev) gozoPrev.addEventListener("click", () => { if (state.gozoIdx > 0) { state.gozoIdx--; renderReadingCard(); } });
       if (gozoNext) gozoNext.addEventListener("click", () => { if (state.gozoIdx < PRAYERS.gozos.length - 1) { state.gozoIdx++; renderReadingCard(); } });
-
       const pulseBtn = document.getElementById("btn-pulse");
       if (pulseBtn) pulseBtn.addEventListener("click", () => { state.pulseGozos = !state.pulseGozos; renderReadingCard(); });
 
-      document.querySelectorAll("[data-vbead]").forEach((b) => {
-        b.addEventListener("click", () => {
-          const i = parseInt(b.dataset.vbead, 10);
-          state.virgenBeads[i] = !state.virgenBeads[i];
-          renderReadingCard();
-        });
-      });
-      document.querySelectorAll("[data-jbead]").forEach((b) => {
-        b.addEventListener("click", () => {
-          const i = parseInt(b.dataset.jbead, 10);
-          state.joseBeads[i] = !state.joseBeads[i];
-          renderReadingCard();
-        });
-      });
+      document.querySelectorAll("[data-gbead]").forEach((b) => b.addEventListener("click", () => { const i = parseInt(b.dataset.gbead, 10); state.gloriaBeads[i] = !state.gloriaBeads[i]; renderReadingCard(); }));
+      document.querySelectorAll("[data-vbead]").forEach((b) => b.addEventListener("click", () => { const i = parseInt(b.dataset.vbead, 10); state.virgenBeads[i] = !state.virgenBeads[i]; renderReadingCard(); }));
+      document.querySelectorAll("[data-jbead]").forEach((b) => b.addEventListener("click", () => { const i = parseInt(b.dataset.jbead, 10); state.joseBeads[i] = !state.joseBeads[i]; renderReadingCard(); }));
 
       const addIntBtn = document.getElementById("btn-add-intention");
       const intInput = document.getElementById("intention-input");
       if (addIntBtn && intInput) {
-        const addFn = () => {
-          const val = intInput.value.trim();
-          if (!val) return;
-          state.tempIntentions.push(val);
-          renderReadingCard();
-        };
+        const addFn = () => { const val = intInput.value.trim(); if (!val) return; state.tempIntentions.push(val); renderReadingCard(); };
         addIntBtn.addEventListener("click", addFn);
         intInput.addEventListener("keydown", (e) => { if (e.key === "Enter") addFn(); });
       }
       const clearIntBtn = document.getElementById("btn-clear-intentions");
       if (clearIntBtn) clearIntBtn.addEventListener("click", () => { state.tempIntentions = []; renderReadingCard(); });
-      document.querySelectorAll("[data-del-int]").forEach((b) => {
-        b.addEventListener("click", () => {
-          state.tempIntentions.splice(parseInt(b.dataset.delInt, 10), 1);
-          renderReadingCard();
-        });
-      });
-
+      document.querySelectorAll("[data-del-int]").forEach((b) => b.addEventListener("click", () => { state.tempIntentions.splice(parseInt(b.dataset.delInt, 10), 1); renderReadingCard(); }));
       const finishDayBtn = document.getElementById("btn-finish-day");
       if (finishDayBtn) finishDayBtn.addEventListener("click", toggleLitDay);
-
       const waCardBtn = document.getElementById("btn-wa-card");
       if (waCardBtn) waCardBtn.addEventListener("click", shareWhatsApp);
 
-      document.querySelectorAll("[data-carol]").forEach((b) => {
-        b.addEventListener("click", () => {
-          state.carolIdx = parseInt(b.dataset.carol, 10);
+      document.querySelectorAll("[data-carol]").forEach((b) => b.addEventListener("click", () => {
+        state.carolIdx = parseInt(b.dataset.carol, 10);
+        if (audioEngine.melodyPlaying && audioEngine.melodyPlaying.startsWith("carol-")) {
+          audioEngine.startMelody(`carol-${state.carolIdx}`, CAROLS[state.carolIdx]);
+        } else {
           renderReadingCard();
-        });
-      });
+        }
+      }));
     }
 
     function toggleLitDay() {
       const idx = state.litDays.indexOf(state.day);
-      if (idx === -1) state.litDays.push(state.day);
-      else state.litDays.splice(idx, 1);
-      savePrefs();
-      renderPesebreAndVelitas();
-      renderReadingCard();
+      if (idx === -1) state.litDays.push(state.day); else state.litDays.splice(idx, 1);
+      savePrefs(); renderHeroAndVelitas(); renderReadingCard();
     }
 
     function shareWhatsApp() {
       const d = DAYS[state.day - 1];
-      const shareUrl = location.href.startsWith("http")
-        ? `${location.origin}${location.pathname}#dia-${d.day}`
-        : "";
+      const shareUrl = location.href.startsWith("http") ? `${location.origin}${location.pathname}#dia-${d.day}` : "";
       const msg = [
         `⭐ *Novena de Aguinaldos — Camino de Esperanza y Paz*`,
-        `🕯️ *Día ${d.day} (${d.date}):* ${d.theme}`,
-        `📖 ${d.scriptureRef}: ${d.scriptureText}`,
-        ``,
-        `💭 *Para reflexionar en familia:* ${d.reflexionBreve}`,
-        `🤝 *Acción solidaria:* ${d.compromiso}`,
+        `🕯️ *Día ${d.day} (${d.date})*`,
+        `✨ *Lema:* ${d.lema}`,
+        `📖 *${d.scriptureRef}:* ${d.scriptureText}`,
+        `🤝 *Gesto de hoy:* ${d.gesto}`,
         shareUrl ? `\n📖 Rezamos juntos aquí:\n${shareUrl}` : ""
       ].filter(Boolean).join("\n");
       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
@@ -1721,41 +1378,13 @@ apúrate mi burrito vamos a ver a Jesús.`
       return str.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
 
-    function renderAll() {
-      applyThemeAndFont();
-      renderPesebreAndVelitas();
-      renderStepsBar();
-      renderReadingCard();
-    }
+    function renderAll() { applyThemeAndFont(); renderHeroAndVelitas(); renderStepsBar(); renderReadingCard(); }
 
-    // =========================================================================
-    // CONTROLES GLOBALES Y TECLADO (SMART TV / COMPUTADOR)
-    // =========================================================================
-    document.getElementById("btn-mode").addEventListener("click", () => {
-      state.tvMode = !state.tvMode;
-      state.tvPage = 0;
-      renderAll();
-    });
-    document.getElementById("btn-theme").addEventListener("click", () => {
-      state.paperTheme = !state.paperTheme;
-      savePrefs();
-      applyThemeAndFont();
-    });
-    document.getElementById("btn-contrast").addEventListener("click", () => {
-      state.highContrast = !state.highContrast;
-      savePrefs();
-      applyThemeAndFont();
-    });
-    document.getElementById("btn-font-inc").addEventListener("click", () => {
-      state.fontScale = Math.min(1.45, +(state.fontScale + 0.1).toFixed(2));
-      savePrefs();
-      applyThemeAndFont();
-    });
-    document.getElementById("btn-font-dec").addEventListener("click", () => {
-      state.fontScale = Math.max(0.85, +(state.fontScale - 0.1).toFixed(2));
-      savePrefs();
-      applyThemeAndFont();
-    });
+    document.getElementById("btn-mode").addEventListener("click", () => { state.tvMode = !state.tvMode; state.tvPage = 0; renderAll(); });
+    document.getElementById("btn-theme").addEventListener("click", () => { state.paperTheme = !state.paperTheme; savePrefs(); applyThemeAndFont(); });
+    document.getElementById("btn-contrast").addEventListener("click", () => { state.highContrast = !state.highContrast; savePrefs(); applyThemeAndFont(); });
+    document.getElementById("btn-font-inc").addEventListener("click", () => { state.fontScale = Math.min(1.45, +(state.fontScale + 0.1).toFixed(2)); savePrefs(); applyThemeAndFont(); });
+    document.getElementById("btn-font-dec").addEventListener("click", () => { state.fontScale = Math.max(0.85, +(state.fontScale - 0.1).toFixed(2)); savePrefs(); applyThemeAndFont(); });
     document.getElementById("btn-toggle-lit").addEventListener("click", toggleLitDay);
     document.getElementById("btn-wa").addEventListener("click", shareWhatsApp);
 
@@ -1771,16 +1400,11 @@ apúrate mi burrito vamos a ver a Jesús.`
     });
 
     window.addEventListener("resize", initStars);
-
-    // Registro opcional de Service Worker para uso offline (PWA en GitHub Pages)
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       navigator.serviceWorker.register("sw.js").catch(() => {});
     }
 
-    loadPrefs();
-    initStars();
-    drawStars();
-    renderAll();
+    loadPrefs(); initStars(); drawStars(); renderAll();
   </script>
 </body>
 </html>

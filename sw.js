@@ -1,5 +1,13 @@
-const CACHE_NAME = "novena-aguinaldos-2026-v1";
-const ASSETS = ["./", "./index.html", "./manifest.json"];
+const CACHE_NAME = "novena-aguinaldos-2026-v2";
+const ASSETS = [
+  "./",
+  "./index.html",
+  "./manifest.json",
+  "./assets/pesebre_espera.jpg",
+  "./assets/camino_belen.jpg",
+  "./assets/sagrada_familia.jpg",
+  "./assets/nino_jesus.jpg"
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
