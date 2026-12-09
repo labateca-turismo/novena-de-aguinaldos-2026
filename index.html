@@ -911,10 +911,10 @@
     const GOZOS_YT_URL = "https://www.youtube.com/results?search_query=Gozos+novena+de+aguinaldos+ven+a+nuestras+almas+cantados";
 
     const STEPS = [
-      { id: "inicio", label: "1. Villancico inicial y Oración", kind: "mixed" },
-      { id: "dia", label: "2. Lema, Signo, Biblia y Meditación", kind: "day" },
-      { id: "virgen", label: "3. Oración a la Virgen (+ 3 Avemarías)", kind: "fixed" },
-      { id: "sanjose", label: "4. Oración a San José (+ Padre Nuestro)", kind: "fixed" },
+      { id: "villancico_ini", label: "1. Villancico inicial", kind: "day" },
+      { id: "oracion_todos", label: "2. Oración para todos los días", kind: "fixed" },
+      { id: "virgen_jose", label: "3. Virgen María y San José", kind: "fixed" },
+      { id: "dia", label: "4. Lema, Signo, Biblia y Meditación", kind: "day" },
       { id: "gozos", label: "5. Gozos (Cántico y Maracas)", kind: "fixed" },
       { id: "nino", label: "6. Oración al Niño Jesús", kind: "fixed" },
       { id: "gesto", label: "7. Gesto del Día y Compartir", kind: "day" },
@@ -1084,7 +1084,7 @@
     const state = {
       day: 1, stepIdx: 0, tvMode: false, tvPage: 0, paperTheme: false,
       highContrast: false, fontScale: 1, litDays: [], pulseGozos: true,
-      gozoIdx: 0, carolIdx: 0, starsOff: false, initCarolOpen: false,
+      gozoIdx: 0, carolIdx: 0, starsOff: false, initCarolOpen: false, customAudioUrls: {},
       gloriaBeads: [false, false, false],
       virgenBeads: [false, false, false],
       joseBeads: [false, false, false],
@@ -1237,21 +1237,34 @@
     function renderAudioPlayerBar(melodyKey, melodyLabel, ytUrl) {
       const playingThis = audioEngine.melodyPlaying === melodyKey;
       const anyActive = playingThis || audioEngine.maracasOn;
+      const customSrc = state.customAudioUrls[melodyKey] || "";
       return `
-        <div class="audio-bar">
-          <div class="audio-bar-controls">
-            <button class="btn ${playingThis ? "btn-primary" : ""}" id="btn-play-melody" data-mkey="${melodyKey}">
-              ${playingThis ? "⏸ Pausar melodía" : "🎶 " + melodyLabel}
-            </button>
-            <button class="btn ${audioEngine.maracasOn ? "btn-primary" : ""}" id="btn-toggle-maracas">
-              ${audioEngine.maracasOn ? "🥁 Maracas: Activas" : "🥁 Activar maracas"}
-            </button>
-            ${ytUrl ? `<a class="btn btn-yt" href="${ytUrl}" target="_blank" rel="noopener">▶️ Versión cantada completa (YouTube)</a>` : ""}
-            ${anyActive ? `<button class="btn" id="btn-stop-audio">⏹ Detener</button>` : ""}
+        <div class="audio-bar" style="flex-direction:column; align-items:stretch;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+            <div class="audio-bar-controls">
+              <button class="btn ${playingThis ? "btn-primary" : ""}" id="btn-play-melody" data-mkey="${melodyKey}">
+                ${playingThis ? "⏸ Pausar melodía" : "🎶 " + melodyLabel}
+              </button>
+              <button class="btn ${audioEngine.maracasOn ? "btn-primary" : ""}" id="btn-toggle-maracas">
+                ${audioEngine.maracasOn ? "🥁 Maracas: Activas" : "🥁 Activar maracas"}
+              </button>
+              <label class="btn" title="Cargar un archivo MP3 o M4A cantado desde tu dispositivo para reproducirlo aquí mismo">
+                📁 Cargar MP3 cantado
+                <input type="file" id="input-custom-audio" data-mkey="${melodyKey}" accept="audio/*" style="display:none;" />
+              </label>
+              ${ytUrl ? `<a class="btn btn-yt" href="${ytUrl}" target="_blank" rel="noopener">▶️ Cantada (YouTube)</a>` : ""}
+              ${anyActive ? `<button class="btn" id="btn-stop-audio">⏹ Detener</button>` : ""}
+            </div>
+            <div class="audio-status">
+              ${anyActive ? `<span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span> Sonando en vivo` : "🔇 Audio listo"}
+            </div>
           </div>
-          <div class="audio-status">
-            ${anyActive ? `<span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span> Sonando en vivo` : "🔇 Melodía offline lista"}
-          </div>
+          ${customSrc ? `
+            <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border);">
+              <div style="font-size:0.78rem; color:var(--gold); margin-bottom:4px;">🎤 Audio cantado cargado en el reproductor:</div>
+              <audio id="native-sung-audio" controls autoplay src="${customSrc}" style="width:100%; height:38px;"></audio>
+            </div>
+          ` : ""}
         </div>`;
     }
 
@@ -1261,24 +1274,31 @@
       const step = STEPS[state.stepIdx];
       let bodyHtml = "";
 
-      if (step.id === "inicio") {
+      if (step.id === "villancico_ini") {
         const initCarol = CAROLS[d.villancicoInicial];
         const mKey = `carol-${d.villancicoInicial}`;
         bodyHtml = `
           <div class="reading-meta">
             <div>
               <div class="step-kicker">Día ${d.day} · ${d.date} · Paso 1 de 8</div>
-              <h2 class="reading-title">1. Villancico inicial y Oración para todos los días</h2>
+              <h2 class="reading-title">1. Villancico inicial: «${initCarol.title}»</h2>
             </div>
             <span class="step-kicker">✝️ En el nombre del Padre, del Hijo y del Espíritu Santo</span>
           </div>
-          <div class="rubric">🎵 <strong>1. Villancico inicial del Día ${d.day}:</strong> <em>${initCarol.title}</em></div>
+          <div class="rubric">🎵 <strong>Inicio festivo del Día ${d.day}:</strong> Cantemos juntos para disponer el corazón ante el pesebre.</div>
           ${renderAudioPlayerBar(mKey, `Melodía «${initCarol.title}»`, SUNG_YT_URLS[d.villancicoInicial])}
-          <details class="collapsible" id="init-carol-details" style="margin:0 0 16px;" ${state.initCarolOpen || audioEngine.melodyPlaying === mKey ? "open" : ""}>
+          <details class="collapsible" id="init-carol-details" style="margin:0;" ${state.initCarolOpen || audioEngine.melodyPlaying === mKey || state.customAudioUrls[mKey] ? "open" : ""}>
             <summary>📜 Letra completa de «${initCarol.title}» (se despliega automáticamente al reproducir) <span>▾</span></summary>
             <div class="carol-lyrics" style="margin-top:10px;">${initCarol.lyrics}</div>
-          </details>
-          <h3 style="margin:12px 0 8px; color:var(--gold); font-size:1.05rem;">Oración para todos los días</h3>
+          </details>`;
+      } else if (step.id === "oracion_todos") {
+        bodyHtml = `
+          <div class="reading-meta">
+            <div>
+              <div class="step-kicker">Oración fija · Paso 2 de 8</div>
+              <h2 class="reading-title">2. Oración para todos los días</h2>
+            </div>
+          </div>
           ${renderParagraphs(PRAYERS.todosLosDias)}
           <div class="fixed-prayer-card">
             <h4>Gloria al Padre (se reza 3 veces)</h4>
@@ -1288,26 +1308,62 @@
               ${state.gloriaBeads.map((done, i) => `<button class="bead ${done ? "done" : ""}" data-gbead="${i}" aria-label="Gloria ${i + 1}">${done ? "✓" : i + 1}</button>`).join("")}
             </div>
           </div>`;
+      } else if (step.id === "virgen_jose") {
+        const labels = ["Padre Nuestro", "Avemaría", "Gloria"];
+        bodyHtml = `
+          <div class="reading-meta">
+            <div>
+              <div class="step-kicker">Oraciones fijas · Paso 3 de 8</div>
+              <h2 class="reading-title">3. Oración a la Santísima Virgen y a San José</h2>
+            </div>
+          </div>
+          <h3 style="margin:0 0 8px; color:var(--gold); font-size:1.08rem;">Oración a la Santísima Virgen</h3>
+          ${renderParagraphs(PRAYERS.virgen)}
+          <div class="fixed-prayer-card">
+            <h4>Avemaría (se reza 3 veces)</h4>
+            <p>${FIXED_BASICS.aveMaria}</p>
+            <div class="beads-row" style="margin-top:10px;">
+              <strong>3 Avemarías:</strong>
+              ${state.virgenBeads.map((done, i) => `<button class="bead ${done ? "done" : ""}" data-vbead="${i}" aria-label="Avemaría ${i + 1}">${done ? "✓" : i + 1}</button>`).join("")}
+            </div>
+          </div>
+          <h3 style="margin:22px 0 8px; color:var(--gold); font-size:1.08rem;">Oración a San José</h3>
+          ${renderParagraphs(PRAYERS.sanJose)}
+          <div class="fixed-prayer-card">
+            <h4>Padre Nuestro</h4>
+            <p>${FIXED_BASICS.padreNuestro}</p>
+          </div>
+          <div class="fixed-prayer-card">
+            <h4>Avemaría</h4>
+            <p>${FIXED_BASICS.aveMaria}</p>
+          </div>
+          <div class="fixed-prayer-card">
+            <h4>Gloria</h4>
+            <p>${FIXED_BASICS.gloria}</p>
+          </div>
+          <div class="beads-row"><strong>Completar oraciones de San José:</strong>
+            ${state.joseBeads.map((done, i) => `<button class="btn ${done ? "btn-primary" : ""}" data-jbead="${i}">${done ? "✓ " : ""}${labels[i]}</button>`).join("")}
+          </div>`;
       } else if (step.id === "dia") {
         bodyHtml = `
           <div class="reading-meta">
             <div>
-              <div class="step-kicker">Día ${d.day} · ${d.date} · Paso 2 de 8</div>
-              <h2 class="reading-title">Lema, Signo, Palabra de Dios y Meditación</h2>
+              <div class="step-kicker">Día ${d.day} · ${d.date} · Paso 4 de 8</div>
+              <h2 class="reading-title">4. Lema, Signo, Palabra de Dios y Meditación</h2>
             </div>
           </div>
           <div class="pastoral-grid" style="margin-top:0; margin-bottom:14px;">
             <div class="pastoral-box">
-              <h4>✨ 2. Lema del día</h4>
+              <h4>✨ Lema del día</h4>
               <p><strong>«${d.lema}»</strong></p>
             </div>
             <div class="pastoral-box">
-              <h4>🕯️ 3. Signo del día</h4>
+              <h4>🕯️ Signo del día</h4>
               <p>${d.signo}</p>
             </div>
           </div>
           <div class="scripture-box">
-            <div class="scripture-ref">📖 4. Texto bíblico del día · ${d.scriptureRef}</div>
+            <div class="scripture-ref">📖 Texto bíblico del día · ${d.scriptureRef}</div>
             <p class="scripture-quote">«${d.scriptureText}»</p>
           </div>
           ${(() => {
@@ -1327,44 +1383,12 @@
                 <p class="cross-explain"><strong>💡 Explicación bíblica integrada:</strong> ${cr.explicacionCruzada}</p>
               </div>`;
           })()}
-          <h3 style="margin:14px 0 8px; color:var(--gold); font-size:1.05rem;">💭 5. Meditación del texto bíblico</h3>
+          <h3 style="margin:14px 0 8px; color:var(--gold); font-size:1.05rem;">💭 Meditación del texto bíblico</h3>
           ${renderParagraphs(d.meditacion)}
           <details class="collapsible">
             <summary>📜 Leer también la Consideración tradicional del Día ${d.day} <span>▾</span></summary>
             <div class="prayer-text" style="margin-top:12px;">${d.consideracion.map((p) => `<p>${p}</p>`).join("")}</div>
           </details>`;
-      } else if (step.id === "virgen") {
-        bodyHtml = `
-          <div class="reading-meta"><div><div class="step-kicker">Día ${d.day} · Paso 3 de 8</div><h2 class="reading-title">Oración a la Santísima Virgen</h2></div></div>
-          ${renderParagraphs(PRAYERS.virgen)}
-          <div class="fixed-prayer-card">
-            <h4>Avemaría (se reza 3 veces)</h4>
-            <p>${FIXED_BASICS.aveMaria}</p>
-            <div class="beads-row" style="margin-top:10px;">
-              <strong>3 Avemarías:</strong>
-              ${state.virgenBeads.map((done, i) => `<button class="bead ${done ? "done" : ""}" data-vbead="${i}" aria-label="Avemaría ${i + 1}">${done ? "✓" : i + 1}</button>`).join("")}
-            </div>
-          </div>`;
-      } else if (step.id === "sanjose") {
-        const labels = ["Padre Nuestro", "Avemaría", "Gloria"];
-        bodyHtml = `
-          <div class="reading-meta"><div><div class="step-kicker">Día ${d.day} · Paso 4 de 8</div><h2 class="reading-title">Oración a San José</h2></div></div>
-          ${renderParagraphs(PRAYERS.sanJose)}
-          <div class="fixed-prayer-card">
-            <h4>Padre Nuestro</h4>
-            <p>${FIXED_BASICS.padreNuestro}</p>
-          </div>
-          <div class="fixed-prayer-card">
-            <h4>Avemaría</h4>
-            <p>${FIXED_BASICS.aveMaria}</p>
-          </div>
-          <div class="fixed-prayer-card">
-            <h4>Gloria</h4>
-            <p>${FIXED_BASICS.gloria}</p>
-          </div>
-          <div class="beads-row"><strong>Completar oraciones:</strong>
-            ${state.joseBeads.map((done, i) => `<button class="btn ${done ? "btn-primary" : ""}" data-jbead="${i}">${done ? "✓ " : ""}${labels[i]}</button>`).join("")}
-          </div>`;
       } else if (step.id === "gozos") {
         const showSingle = state.tvMode;
         const stanzasHtml = showSingle
@@ -1464,6 +1488,16 @@
       });
       const maracasBtn = document.getElementById("btn-toggle-maracas");
       if (maracasBtn) maracasBtn.addEventListener("click", () => audioEngine.toggleMaracas());
+      const customAudioInput = document.getElementById("input-custom-audio");
+      if (customAudioInput) customAudioInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const mkey = customAudioInput.dataset.mkey;
+        audioEngine.stopMelody();
+        state.customAudioUrls[mkey] = URL.createObjectURL(file);
+        state.initCarolOpen = true;
+        renderReadingCard();
+      });
       const stopAudioBtn = document.getElementById("btn-stop-audio");
       if (stopAudioBtn) stopAudioBtn.addEventListener("click", () => audioEngine.stopAll());
 
