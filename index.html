@@ -913,10 +913,10 @@
     const STEPS = [
       { id: "villancico_ini", label: "1. Villancico inicial", kind: "day" },
       { id: "oracion_todos", label: "2. Oración para todos los días", kind: "fixed" },
-      { id: "virgen_jose", label: "3. Virgen María y San José", kind: "fixed" },
-      { id: "dia", label: "4. Lema, Signo, Biblia y Meditación", kind: "day" },
-      { id: "gozos", label: "5. Gozos (Cántico y Maracas)", kind: "fixed" },
-      { id: "nino", label: "6. Oración al Niño Jesús", kind: "fixed" },
+      { id: "virgen_nino", label: "3. Virgen María y Niño Jesús", kind: "fixed" },
+      { id: "sanjose", label: "4. Oración a San José", kind: "fixed" },
+      { id: "dia", label: "5. Lema, Signo, Biblia y Meditación", kind: "day" },
+      { id: "gozos", label: "6. Gozos (Cántico y Maracas)", kind: "fixed" },
       { id: "gesto", label: "7. Gesto del Día y Compartir", kind: "day" },
       { id: "villancicos", label: "8. Cancionero de Villancicos", kind: "fixed" }
     ];
@@ -1308,13 +1308,12 @@
               ${state.gloriaBeads.map((done, i) => `<button class="bead ${done ? "done" : ""}" data-gbead="${i}" aria-label="Gloria ${i + 1}">${done ? "✓" : i + 1}</button>`).join("")}
             </div>
           </div>`;
-      } else if (step.id === "virgen_jose") {
-        const labels = ["Padre Nuestro", "Avemaría", "Gloria"];
+      } else if (step.id === "virgen_nino") {
         bodyHtml = `
           <div class="reading-meta">
             <div>
               <div class="step-kicker">Oraciones fijas · Paso 3 de 8</div>
-              <h2 class="reading-title">3. Oración a la Santísima Virgen y a San José</h2>
+              <h2 class="reading-title">3. Oración a la Santísima Virgen y al Niño Jesús</h2>
             </div>
           </div>
           <h3 style="margin:0 0 8px; color:var(--gold); font-size:1.08rem;">Oración a la Santísima Virgen</h3>
@@ -1327,7 +1326,29 @@
               ${state.virgenBeads.map((done, i) => `<button class="bead ${done ? "done" : ""}" data-vbead="${i}" aria-label="Avemaría ${i + 1}">${done ? "✓" : i + 1}</button>`).join("")}
             </div>
           </div>
-          <h3 style="margin:22px 0 8px; color:var(--gold); font-size:1.08rem;">Oración a San José</h3>
+          <h3 style="margin:22px 0 8px; color:var(--gold); font-size:1.08rem;">Oración al Niño Jesús</h3>
+          ${renderParagraphs(PRAYERS.ninoJesus)}
+          <div class="closing-invocation">✨ ${PRAYERS.cierreNinoJesus} ✨</div>
+          <div class="intentions-box">
+            <strong>🙏 Súplica del día e intenciones familiares (privado y temporal):</strong>
+            <p style="margin:6px 0 8px; font-size:0.92rem;"><em>${d.suplica}</em></p>
+            <p style="margin:0 0 8px; font-size:0.82rem; color:var(--muted);">Pueden añadir intenciones en voz alta o anotarlas aquí solo para esta sesión (no se guardan en el dispositivo).</p>
+            <div class="intentions-row">
+              <input type="text" id="intention-input" placeholder="Ej. Por la salud de un ser querido, por la paz..." maxlength="140" />
+              <button class="btn btn-primary" id="btn-add-intention">Agregar</button>
+              ${state.tempIntentions.length ? `<button class="btn" id="btn-clear-intentions">Limpiar</button>` : ""}
+            </div>
+            ${state.tempIntentions.length ? `<ul class="intentions-list">${state.tempIntentions.map((item, idx) => `<li><span>🕯️ ${escapeHtml(item)}</span><button class="btn" data-del-int="${idx}" style="padding:3px 8px;">✕</button></li>`).join("")}</ul>` : ""}
+          </div>`;
+      } else if (step.id === "sanjose") {
+        const labels = ["Padre Nuestro", "Avemaría", "Gloria"];
+        bodyHtml = `
+          <div class="reading-meta">
+            <div>
+              <div class="step-kicker">Oración fija · Paso 4 de 8</div>
+              <h2 class="reading-title">4. Oración a San José</h2>
+            </div>
+          </div>
           ${renderParagraphs(PRAYERS.sanJose)}
           <div class="fixed-prayer-card">
             <h4>Padre Nuestro</h4>
@@ -1348,8 +1369,8 @@
         bodyHtml = `
           <div class="reading-meta">
             <div>
-              <div class="step-kicker">Día ${d.day} · ${d.date} · Paso 4 de 8</div>
-              <h2 class="reading-title">4. Lema, Signo, Palabra de Dios y Meditación</h2>
+              <div class="step-kicker">Día ${d.day} · ${d.date} · Paso 5 de 8</div>
+              <h2 class="reading-title">5. Lema, Signo, Palabra de Dios y Meditación</h2>
             </div>
           </div>
           <div class="pastoral-grid" style="margin-top:0; margin-bottom:14px;">
@@ -1399,28 +1420,11 @@
              ${PRAYERS.gozos.map((st, idx) => `<div class="gozo-stanza"><div class="gozo-num">Estrofa ${idx + 1} de 12</div><div class="prayer-text" style="white-space:pre-line;">${st}</div></div>`).join("")}`;
         bodyHtml = `
           <div class="reading-meta">
-            <div><div class="step-kicker">Día ${d.day} · Paso 5 de 8</div><h2 class="reading-title">Gozos (Aspiraciones al Niño Jesús)</h2></div>
+            <div><div class="step-kicker">Día ${d.day} · Paso 6 de 8</div><h2 class="reading-title">6. Gozos (Aspiraciones al Niño Jesús)</h2></div>
             <button class="btn ${state.pulseGozos ? "btn-active" : ""}" id="btn-pulse">✨ Pulso visual: ${state.pulseGozos ? "Sí" : "No"}</button>
           </div>
           ${renderAudioPlayerBar("gozos", "Cántico sencillo (Gozos)", GOZOS_YT_URL)}
           ${stanzasHtml}`;
-      } else if (step.id === "nino") {
-        bodyHtml = `
-          <div class="reading-meta"><div><div class="step-kicker">Día ${d.day} · Paso 6 de 8</div><h2 class="reading-title">Oración al Niño Jesús</h2></div></div>
-          ${renderParagraphs(PRAYERS.ninoJesus)}
-          <div class="closing-invocation">✨ ${PRAYERS.cierreNinoJesus} ✨</div>
-          <div class="rubric">✝️ <strong>Cierre trinitario:</strong> En el nombre del Padre, del Hijo y del Espíritu Santo. Amén.</div>
-          <div class="intentions-box">
-            <strong>🙏 Súplica del día e intenciones familiares (privado y temporal):</strong>
-            <p style="margin:6px 0 8px; font-size:0.92rem;"><em>${d.suplica}</em></p>
-            <p style="margin:0 0 8px; font-size:0.82rem; color:var(--muted);">Pueden añadir intenciones en voz alta o anotarlas aquí solo para esta sesión (no se guardan en el dispositivo).</p>
-            <div class="intentions-row">
-              <input type="text" id="intention-input" placeholder="Ej. Por la salud de un ser querido, por la paz..." maxlength="140" />
-              <button class="btn btn-primary" id="btn-add-intention">Agregar</button>
-              ${state.tempIntentions.length ? `<button class="btn" id="btn-clear-intentions">Limpiar</button>` : ""}
-            </div>
-            ${state.tempIntentions.length ? `<ul class="intentions-list">${state.tempIntentions.map((item, idx) => `<li><span>🕯️ ${escapeHtml(item)}</span><button class="btn" data-del-int="${idx}" style="padding:3px 8px;">✕</button></li>`).join("")}</ul>` : ""}
-          </div>`;
       } else if (step.id === "gesto") {
         const isLit = state.litDays.includes(state.day);
         bodyHtml = `
