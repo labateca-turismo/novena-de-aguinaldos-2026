@@ -224,8 +224,8 @@
       box-shadow: 0 0 10px 3px rgba(251, 191, 36, 0.7);
       margin-bottom: 1px; opacity: 0; transform: scale(0.4); transition: opacity 0.3s ease, transform 0.3s ease;
     }
-    .velita-btn.lit .candle-flame, .velita-btn.current .candle-flame { opacity: 1; transform: scale(1); animation: flicker 2.1s ease-in-out infinite alternate; }
-    .velita-btn.current:not(.lit) .candle-flame { opacity: 0.65; }
+    .velita-btn.lit .candle-flame { opacity: 1; transform: scale(1); animation: flicker 2.1s ease-in-out infinite alternate; }
+    body.stars-off #star-canvas { display: none; }
     @keyframes flicker {
       0% { transform: scale(1) rotate(-2deg); }
       50% { transform: scale(1.06, 0.96) rotate(2deg); }
@@ -233,6 +233,103 @@
     }
     .velita-day { font-size: 0.74rem; font-weight: 700; }
     .velita-date { font-size: 0.68rem; color: var(--muted); }
+
+
+    /* Índice ordenado de la Novena */
+    .index-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .index-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .index-header h2 { margin: 0; font-size: 0.94rem; color: var(--gold); }
+    .index-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 7px;
+    }
+    .index-item {
+      text-align: left;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 8px 11px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.18s;
+    }
+    .index-item:hover { border-color: var(--gold); }
+    .index-item.active { background: var(--gold); color: #141008; border-color: var(--gold); }
+    body.theme-paper .index-item.active { color: #ffffff; }
+    .tag-fixed, .tag-day {
+      font-size: 0.68rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-weight: 700;
+    }
+    .tag-fixed { background: rgba(148, 163, 184, 0.22); color: var(--muted); }
+    .tag-day { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--border); }
+    .index-item.active .tag-fixed, .index-item.active .tag-day {
+      background: rgba(0, 0, 0, 0.2);
+      color: inherit;
+      border-color: transparent;
+    }
+    .cross-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 14px 0 16px;
+    }
+    .cross-box h4 { margin: 0 0 10px; color: var(--gold); font-size: 0.95rem; }
+    .cross-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .cross-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 10px 10px 0;
+      padding: 10px 12px;
+      font-size: calc(0.92rem * var(--font-scale));
+    }
+    .cross-item .cref { font-weight: 700; color: var(--gold); font-size: 0.82rem; margin-bottom: 4px; }
+    .cross-item .cquote { font-style: italic; margin: 0 0 5px; }
+    .cross-item .clink { font-size: 0.82rem; color: var(--muted); margin: 0; }
+    .cross-explain {
+      background: var(--gold-soft);
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: calc(0.95rem * var(--font-scale));
+      margin: 0;
+    }
+    .btn-yt {
+      background: #b91c1c;
+      color: #ffffff;
+      border-color: #dc2626;
+      text-decoration: none;
+    }
+    .btn-yt:hover { background: #991b1b; }
 
     /* Stepper / Sections nav */
     .steps-bar { display: flex; gap: 6px; overflow-x: auto; padding: 4px 2px 10px; margin-bottom: 12px; scrollbar-width: thin; }
@@ -466,7 +563,11 @@
 
       <div class="velitas-header">
         <h2>🕯️ Elige el día de la Novena (16 al 24 de diciembre)</h2>
-        <button class="btn" id="btn-toggle-lit">🕯️ Encender velita de este día</button>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button class="btn" id="btn-toggle-lit">🕯️ Encender velita</button>
+          <button class="btn" id="btn-extinguish-all" title="Apagar todas las velitas">💨 Apagar todas</button>
+          <button class="btn" id="btn-toggle-stars" title="Encender o apagar estrellas del fondo">✨ Luces fondo</button>
+        </div>
       </div>
       <div class="velitas-grid" id="velitas-grid" role="tablist" aria-label="Días de la Novena"></div>
 
@@ -480,8 +581,14 @@
       </details>
     </section>
 
-    <!-- STEP NAVIGATION -->
-    <nav class="steps-bar" id="steps-bar" aria-label="Pasos de la Novena"></nav>
+    <!-- ÍNDICE ORDENADO DE LA NOVENA -->
+    <section class="index-card" aria-label="Índice ordenado de la Novena">
+      <div class="index-header">
+        <h2>📑 Índice de la Novena (orden fijo · solo cambia el día elegido)</h2>
+        <span class="pesebre-badge" id="index-day-badge">Día 1 seleccionado</span>
+      </div>
+      <nav class="index-grid" id="steps-bar" aria-label="Pasos de la Novena"></nav>
+    </section>
 
     <!-- MAIN READING CARD -->
     <main class="reading-card" id="reading-card" aria-live="polite"></main>
@@ -792,15 +899,26 @@
       }
     ];
 
+    const CROSS_REFS = [{"day": 1, "citasCruzadas": [{"ref": "Éxodo 40, 34-35", "texto": "La nube cubrió la Tienda del Encuentro, y la gloria del Señor llenó la Morada.", "vinculo": "En el Antiguo Testamento Dios habitaba en la Tienda; en Jesús pone su morada entre nosotros."}, {"ref": "Filipenses 2, 6-7", "texto": "El cual, siendo de condición divina, se despojó de sí mismo tomando la condición de esclavo, haciéndose semejante a los hombres.", "vinculo": "Revela la humildad infinita con la que el Hijo eterno asume nuestra humanidad."}], "explicacionCruzada": "Cuando san Juan dice que la Palabra se hizo carne y habitó entre nosotros, evoca la Tienda del Encuentro del Éxodo donde resplandecía la gloria de Dios. Ahora, esa gloria ya no se queda detrás de un velo ni en un templo lejano, sino que se acerca en la fragilidad de un Niño. Como enseña san Pablo a los Filipenses, Dios se abaja por amor para compartir nuestra vida cotidiana y convertir cada hogar en un lugar donde Él quiere habitar."}, {"day": 2, "citasCruzadas": [{"ref": "Isaías 7, 14", "texto": "Mirad: la virgen está encinta y da a luz un hijo, y le pondrá por nombre Enmanuel, que significa «Dios con nosotros».", "vinculo": "Profecía del Antiguo Testamento que se cumple plenamente en el «sí» de María."}, {"ref": "Gálatas 4, 4-5", "texto": "Cuando llegó la plenitud de los tiempos, envió Dios a su Hijo, nacido de mujer, para rescatar a los que estaban bajo la ley.", "vinculo": "Muestra que la maternidad de María abre la hora definitiva de nuestra salvación."}], "explicacionCruzada": "El anuncio del ángel Gabriel en Nazaret enlaza siglos de espera con el cumplimiento de la promesa de Isaías: el Enmanuel viene al mundo gracias a la disponibilidad de una joven humilde. Al decir «hágase en mí según tu palabra», María inaugura la plenitud de los tiempos de la que habla san Pablo. Su confianza enseña a nuestras familias que Dios sigue haciendo maravillas cuando le abrimos el corazón sin miedo."}, {"day": 3, "citasCruzadas": [{"ref": "2 Samuel 6, 9.14", "texto": "¿Cómo va a entrar en mi casa el arca del Señor? [...] Y David danzaba con todas sus fuerzas ante el Señor.", "vinculo": "Prefigura a María como nueva Arca de la Alianza, ante cuya llegada salta de gozo Juan Bautista."}, {"ref": "Romanos 12, 10.15", "texto": "Amaos cordialmente unos a otros; estimaos en más cada uno a los otros. [...] Alegraos con los que se alegran.", "vinculo": "Refleja el espíritu de servicio y alegría compartida que María lleva a casa de Isabel."}], "explicacionCruzada": "La escena de la Visitación recuerda el día en que el rey David recibió el Arca de la Alianza con saltos de júbilo: ahora María es el Arca viva que lleva al mismo Dios en su seno, y el pequeño Juan salta de alegría al reconocerlo. Al mismo tiempo, su viaje apresurado hacia la montaña encarna el amor servicial que san Pablo pide a los cristianos. Llevar a Jesús en el corazón siempre nos impulsa a visitar, servir y alegrar a los demás."}, {"day": 4, "citasCruzadas": [{"ref": "Génesis 45, 7", "texto": "Dios me envió delante de vosotros para aseguraros la supervivencia en la tierra y conservaros la vida.", "vinculo": "El antiguo José, hombre de sueños y protector de su familia, prefigura a san José, custodio del Salvador."}, {"ref": "Hebreos 11, 8", "texto": "Por la fe, Abrahán, al ser llamado por Dios, obedeció y salió para el lugar que había de recibir en herencia, sin saber a dónde iba.", "vinculo": "Ilumina la fe silenciosa de José, que confía y actúa de inmediato ante la voz de Dios."}], "explicacionCruzada": "San José hereda el espíritu del patriarca José de Egipto, a quien Dios guiaba en sueños para salvar a los suyos, y camina con la misma fe obediente de Abrahán. Aunque no comprende de golpe todo el misterio, despierta y cumple fielmente lo que el ángel le confía, acogiendo a María y al Niño. Su ejemplo habla con fuerza a padres y familias: la verdadera grandeza está en cuidar con ternura y confiar en Dios incluso en la incertidumbre."}, {"day": 5, "citasCruzadas": [{"ref": "1 Samuel 16, 1", "texto": "Llena tu cuerno de aceite y ponte en camino; te envío a casa de Jesé, el de Belén, porque entre sus hijos me he elegido un rey.", "vinculo": "Recuerda que Belén es la ciudad del rey David, de cuya descendencia nace el Mesías."}, {"ref": "Hebreos 13, 14", "texto": "Porque no tenemos aquí una ciudad permanente, sino que andamos buscando la futura.", "vinculo": "Nos invita a caminar con María y José como peregrinos de esperanza hacia el Reino de Dios."}], "explicacionCruzada": "El camino de Nazaret a Belén no es un simple desplazamiento obligado por un censo, sino el cumplimiento silencioso de la historia de la salvación que comenzó en la ciudad de David. En medio del cansancio y la incertidumbre del viaje, María y José nos recuerdan la enseñanza de la carta a los Hebreos: somos peregrinos en busca de la patria definitiva. Cada paso que damos en familia con paciencia y fe nos acerca más al encuentro con Cristo."}, {"day": 6, "citasCruzadas": [{"ref": "Salmo 72 (71), 7-8", "texto": "En sus días florezca la justicia y la paz hasta que falte la luna; domine de mar a mar.", "vinculo": "Oración mesiánica que anuncia un reinado universal fundado en la justicia y la paz."}, {"ref": "Efesios 2, 14", "texto": "Porque él es nuestra paz: el que de los dos pueblos hizo uno, derribando el muro que los separaba, la enemistad.", "vinculo": "Confirma que Jesucristo es en persona el Príncipe de la Paz prometido por Isaías."}], "explicacionCruzada": "El profeta Isaías y el Salmo 72 soñaban con un rey distinto a los poderosos de este mundo, cuyo trono se sostuviera en la justicia y en una paz sin fin. San Pablo nos revela que esa promesa tiene un rostro concreto: Jesús mismo es nuestra paz, capaz de derribar los muros del rencor y la división. En esta Novena, acoger al Príncipe de la Paz significa dejarnos reconciliar y sembrar serenidad en nuestra casa y nuestra comunidad."}, {"day": 7, "citasCruzadas": [{"ref": "1 Samuel 16, 7", "texto": "Dios no ve como los hombres, que ven la apariencia; el Señor ve el corazón.", "vinculo": "Muestra la mirada constante de Dios en la Escritura: valorar la sencillez del corazón."}, {"ref": "1 Corintios 1, 27", "texto": "Ha escogido Dios lo débil del mundo para confundir lo fuerte.", "vinculo": "Confirma que la elección de la pequeña Belén anuncia el estilo humilde del Evangelio."}], "explicacionCruzada": "La profecía de Miqueas sobre Belén, pequeña entre los clanes de Judá, refleja la misma lógica que Dios mostró al elegir al joven pastor David mirando su corazón y que san Pablo celebra en Corinto. El Señor no busca palacios ni apariencias deslumbrantes para manifestar su grandeza, sino corazones sencillos y disponibles. Esta Palabra consuela a cada familia: por humilde o pequeña que parezca nuestra realidad, en ella puede nacer la luz de Dios."}, {"day": 8, "citasCruzadas": [{"ref": "Ezequiel 34, 11-12", "texto": "Yo mismo buscaré a mis ovejas y cuidaré de ellas. Como un pastor cuida de su rebaño, así cuidaré yo de mis ovejas.", "vinculo": "Promesa de Dios como Pastor cercano que hoy se anuncia primero a pastores humildes."}, {"ref": "Juan 10, 11.14", "texto": "Yo soy el buen Pastor. El buen pastor da la vida por las ovejas [...] Yo conozco a las mías, y las mías me conocen.", "vinculo": "Identifica al Niño anunciado en Belén como el Buen Pastor que entrega su vida por nosotros."}], "explicacionCruzada": "No es casualidad que la gran alegría del nacimiento de Jesús sea anunciada en plena noche a unos pastores que cuidaban su rebaño. Con ellos se cumple la promesa de Ezequiel: Dios mismo viene a buscar y cuidar a su pueblo, revelándose en el Niño que un día se llamará el Buen Pastor en el Evangelio de Juan. Quienes velan, trabajan con humildad y mantienen el corazón atento son los primeros en escuchar la Buena Noticia del cielo."}, {"day": 9, "citasCruzadas": [{"ref": "Isaías 1, 3", "texto": "Conoce el buey a su amo, y el asno el pesebre de su dueño; Israel no me conoce, mi pueblo no comprende.", "vinculo": "Da un profundo sentido al pesebre: el Señor se hace cercano para que sepamos reconocerlo."}, {"ref": "2 Corintios 8, 9", "texto": "Conocéis la gracia de nuestro Señor Jesucristo, el cual, siendo rico, se hizo pobre por vosotros para enriqueceros con su pobreza.", "vinculo": "Ilumina el misterio de la Nochebuena: la pobreza del pesebre es la mayor riqueza del amor de Dios."}], "explicacionCruzada": "Al contemplar al Niño envuelto en pañales y acostado en un pesebre, la profecía de Isaías nos invita a reconocer en ese signo humilde a nuestro verdadero Dueño y alimento de vida. San Pablo nos ayuda a comprender el canto de gloria de los ángeles: Dios se hizo pobre en Belén para llenarnos con la riqueza de su gracia y su paz. En esta Nochebuena, el pesebre nos enseña que la verdadera gloria de Dios brilla en el amor sencillo que se entrega sin medida."}];
+
+    const SUNG_YT_URLS = [
+      "https://www.youtube.com/results?search_query=Tutaina+villancico+colombiano+cantado+completo",
+      "https://www.youtube.com/results?search_query=Campana+sobre+campana+villancico+cantado+completo",
+      "https://www.youtube.com/results?search_query=Los+peces+en+el+rio+villancico+cantado+completo",
+      "https://www.youtube.com/results?search_query=Anton+Tiruriruriru+villancico+cantado+completo",
+      "https://www.youtube.com/results?search_query=Mi+Burrito+Sabanero+villancico+cantado+completo"
+    ];
+    const GOZOS_YT_URL = "https://www.youtube.com/results?search_query=Gozos+novena+de+aguinaldos+ven+a+nuestras+almas+cantados";
+
     const STEPS = [
-      { id: "inicio", label: "1. Villancico y Oración" },
-      { id: "dia", label: "2. Lema, Signo y Palabra" },
-      { id: "virgen", label: "3. Virgen María" },
-      { id: "sanjose", label: "4. San José" },
-      { id: "gozos", label: "5. Gozos (Música)" },
-      { id: "nino", label: "6. Niño Jesús" },
-      { id: "gesto", label: "7. Gesto y Compartir" },
-      { id: "villancicos", label: "8. Villancicos (Audio)" }
+      { id: "inicio", label: "1. Villancico inicial y Oración", kind: "mixed" },
+      { id: "dia", label: "2. Lema, Signo, Biblia y Meditación", kind: "day" },
+      { id: "virgen", label: "3. Oración a la Virgen (+ 3 Avemarías)", kind: "fixed" },
+      { id: "sanjose", label: "4. Oración a San José (+ Padre Nuestro)", kind: "fixed" },
+      { id: "gozos", label: "5. Gozos (Cántico y Maracas)", kind: "fixed" },
+      { id: "nino", label: "6. Oración al Niño Jesús", kind: "fixed" },
+      { id: "gesto", label: "7. Gesto del Día y Compartir", kind: "day" },
+      { id: "villancicos", label: "8. Cancionero de Villancicos", kind: "fixed" }
     ];
 
     // =========================================================================
@@ -835,11 +953,14 @@
         const now = this.ctx.currentTime;
         const osc1 = this.ctx.createOscillator();
         const osc2 = this.ctx.createOscillator();
+        const oscBass = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
         osc1.type = "triangle";
         osc2.type = "sine";
         osc1.frequency.setValueAtTime(freq, now);
         osc2.frequency.setValueAtTime(freq * 2, now);
+        oscBass.type = "sine";
+        oscBass.frequency.setValueAtTime(freq * 0.5, now);
 
         gain.gain.setValueAtTime(0.0001, now);
         gain.gain.exponentialRampToValueAtTime(0.14, now + 0.025);
@@ -848,15 +969,21 @@
 
         const g2 = this.ctx.createGain();
         g2.gain.value = 0.22;
+        const gBass = this.ctx.createGain();
+        gBass.gain.value = 0.28;
         osc1.connect(gain);
         osc2.connect(g2);
         g2.connect(gain);
+        oscBass.connect(gBass);
+        gBass.connect(gain);
         gain.connect(this.ctx.destination);
 
         osc1.start(now);
         osc2.start(now);
+        oscBass.start(now);
         osc1.stop(now + durSec);
         osc2.stop(now + durSec);
+        oscBass.stop(now + durSec);
       },
 
       playMaracaHit(accent) {
@@ -957,7 +1084,7 @@
     const state = {
       day: 1, stepIdx: 0, tvMode: false, tvPage: 0, paperTheme: false,
       highContrast: false, fontScale: 1, litDays: [], pulseGozos: true,
-      gozoIdx: 0, carolIdx: 0,
+      gozoIdx: 0, carolIdx: 0, starsOff: false, initCarolOpen: false,
       gloriaBeads: [false, false, false],
       virgenBeads: [false, false, false],
       joseBeads: [false, false, false],
@@ -1028,6 +1155,9 @@
       document.body.classList.toggle("theme-paper", state.paperTheme);
       document.body.classList.toggle("high-contrast", state.highContrast);
       document.body.classList.toggle("tv-mode", state.tvMode);
+      document.body.classList.toggle("stars-off", state.starsOff);
+      const starsBtn = document.getElementById("btn-toggle-stars");
+      if (starsBtn) starsBtn.textContent = state.starsOff ? "✨ Encender estrellas" : "🌑 Apagar estrellas";
       document.documentElement.style.setProperty("--font-scale", state.fontScale.toFixed(2));
       document.getElementById("btn-theme").textContent = state.paperTheme ? "🌙 Modo Noche" : "☀️ Papel Cálido";
       const modeBtn = document.getElementById("btn-mode");
@@ -1046,7 +1176,7 @@
 
       const isLit = state.litDays.includes(state.day);
       const toggleLitBtn = document.getElementById("btn-toggle-lit");
-      toggleLitBtn.textContent = isLit ? "✅ Velita encendida (Día rezado)" : "🕯️ Encender velita de este día";
+      toggleLitBtn.textContent = isLit ? "💨 Apagar velita del Día " + state.day : "🕯️ Encender velita del Día " + state.day;
       toggleLitBtn.classList.toggle("btn-primary", !isLit);
 
       const grid = document.getElementById("velitas-grid");
@@ -1064,10 +1194,7 @@
       grid.querySelectorAll(".velita-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.day = parseInt(btn.dataset.day, 10);
-          state.stepIdx = 0; state.tvPage = 0;
-          state.gloriaBeads = [false, false, false];
-          state.virgenBeads = [false, false, false];
-          state.joseBeads = [false, false, false];
+          state.tvPage = 0;
           history.replaceState(null, "", `#dia-${state.day}`);
           renderAll();
         });
@@ -1075,9 +1202,16 @@
     }
 
     function renderStepsBar() {
+      const badge = document.getElementById("index-day-badge");
+      if (badge) badge.textContent = `Día ${state.day} (${DAYS[state.day - 1].date})`;
       const bar = document.getElementById("steps-bar");
-      bar.innerHTML = STEPS.map((s, idx) => `<button class="step-pill ${idx === state.stepIdx ? "active" : ""}" data-step="${idx}">${s.label}</button>`).join("");
-      bar.querySelectorAll(".step-pill").forEach((btn) => {
+      bar.innerHTML = STEPS.map((s, idx) => {
+        const tag = s.kind === "day"
+          ? `<span class="tag-day">Día ${state.day}</span>`
+          : (s.kind === "mixed" ? `<span class="tag-day">Día ${state.day} + Fija</span>` : `<span class="tag-fixed">Fija</span>`);
+        return `<button class="index-item ${idx === state.stepIdx ? "active" : ""}" data-step="${idx}"><span>${s.label}</span>${tag}</button>`;
+      }).join("");
+      bar.querySelectorAll(".index-item").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.stepIdx = parseInt(btn.dataset.step, 10); state.tvPage = 0;
           renderReadingCard(); renderStepsBar();
@@ -1100,22 +1234,23 @@
       return `<div class="prayer-text">${paragraphs.map((p) => `<p>${p}</p>`).join("")}</div>`;
     }
 
-    function renderAudioPlayerBar(melodyKey, melodyLabel) {
+    function renderAudioPlayerBar(melodyKey, melodyLabel, ytUrl) {
       const playingThis = audioEngine.melodyPlaying === melodyKey;
       const anyActive = playingThis || audioEngine.maracasOn;
       return `
         <div class="audio-bar">
           <div class="audio-bar-controls">
             <button class="btn ${playingThis ? "btn-primary" : ""}" id="btn-play-melody" data-mkey="${melodyKey}">
-              ${playingThis ? "⏸ Pausar " + melodyLabel : "🎶 " + melodyLabel}
+              ${playingThis ? "⏸ Pausar melodía" : "🎶 " + melodyLabel}
             </button>
             <button class="btn ${audioEngine.maracasOn ? "btn-primary" : ""}" id="btn-toggle-maracas">
               ${audioEngine.maracasOn ? "🥁 Maracas: Activas" : "🥁 Activar maracas"}
             </button>
+            ${ytUrl ? `<a class="btn btn-yt" href="${ytUrl}" target="_blank" rel="noopener">▶️ Versión cantada completa (YouTube)</a>` : ""}
             ${anyActive ? `<button class="btn" id="btn-stop-audio">⏹ Detener</button>` : ""}
           </div>
           <div class="audio-status">
-            ${anyActive ? `<span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span> Sonando en vivo` : "🔇 Audio listo (pulsa para activar)"}
+            ${anyActive ? `<span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span> Sonando en vivo` : "🔇 Melodía offline lista"}
           </div>
         </div>`;
     }
@@ -1138,9 +1273,9 @@
             <span class="step-kicker">✝️ En el nombre del Padre, del Hijo y del Espíritu Santo</span>
           </div>
           <div class="rubric">🎵 <strong>1. Villancico inicial del Día ${d.day}:</strong> <em>${initCarol.title}</em></div>
-          ${renderAudioPlayerBar(mKey, `Reproducir «${initCarol.title}»`)}
-          <details class="collapsible" style="margin:0 0 16px;">
-            <summary>📜 Ver letra de «${initCarol.title}» para cantar juntos <span>▾</span></summary>
+          ${renderAudioPlayerBar(mKey, `Melodía «${initCarol.title}»`, SUNG_YT_URLS[d.villancicoInicial])}
+          <details class="collapsible" id="init-carol-details" style="margin:0 0 16px;" ${state.initCarolOpen || audioEngine.melodyPlaying === mKey ? "open" : ""}>
+            <summary>📜 Letra completa de «${initCarol.title}» (se despliega automáticamente al reproducir) <span>▾</span></summary>
             <div class="carol-lyrics" style="margin-top:10px;">${initCarol.lyrics}</div>
           </details>
           <h3 style="margin:12px 0 8px; color:var(--gold); font-size:1.05rem;">Oración para todos los días</h3>
@@ -1175,6 +1310,23 @@
             <div class="scripture-ref">📖 4. Texto bíblico del día · ${d.scriptureRef}</div>
             <p class="scripture-quote">«${d.scriptureText}»</p>
           </div>
+          ${(() => {
+            const cr = CROSS_REFS[state.day - 1];
+            return `
+              <div class="cross-box">
+                <h4>🔗 Cruce bíblico (Antiguo y Nuevo Testamento para profundizar)</h4>
+                <div class="cross-grid">
+                  ${cr.citasCruzadas.map(c => `
+                    <div class="cross-item">
+                      <div class="cref">📖 ${c.ref}</div>
+                      <p class="cquote">«${c.texto}»</p>
+                      <p class="clink">↳ ${c.vinculo}</p>
+                    </div>
+                  `).join("")}
+                </div>
+                <p class="cross-explain"><strong>💡 Explicación bíblica integrada:</strong> ${cr.explicacionCruzada}</p>
+              </div>`;
+          })()}
           <h3 style="margin:14px 0 8px; color:var(--gold); font-size:1.05rem;">💭 5. Meditación del texto bíblico</h3>
           ${renderParagraphs(d.meditacion)}
           <details class="collapsible">
@@ -1226,7 +1378,7 @@
             <div><div class="step-kicker">Día ${d.day} · Paso 5 de 8</div><h2 class="reading-title">Gozos (Aspiraciones al Niño Jesús)</h2></div>
             <button class="btn ${state.pulseGozos ? "btn-active" : ""}" id="btn-pulse">✨ Pulso visual: ${state.pulseGozos ? "Sí" : "No"}</button>
           </div>
-          ${renderAudioPlayerBar("gozos", "Cántico sencillo (Gozos)")}
+          ${renderAudioPlayerBar("gozos", "Cántico sencillo (Gozos)", GOZOS_YT_URL)}
           ${stanzasHtml}`;
       } else if (step.id === "nino") {
         bodyHtml = `
@@ -1269,7 +1421,7 @@
         bodyHtml = `
           <div class="reading-meta"><div><div class="step-kicker">Cierre festivo · Paso 8 de 8</div><h2 class="reading-title">Villancicos Tradicionales con Audio</h2></div></div>
           <div class="carol-tabs">${CAROLS.map((c, idx) => `<button class="btn ${idx === state.carolIdx ? "btn-primary" : ""}" data-carol="${idx}">🎵 ${c.title}</button>`).join("")}</div>
-          ${renderAudioPlayerBar(mKey, `Reproducir «${carol.title}»`)}
+          ${renderAudioPlayerBar(mKey, `Melodía «${carol.title}»`, SUNG_YT_URLS[state.carolIdx])}
           <div class="carol-lyrics">${carol.lyrics}</div>`;
       }
 
@@ -1306,6 +1458,7 @@
         if (mkey === "gozos") audioEngine.toggleMelody("gozos", GOZOS_MELODY);
         else if (mkey.startsWith("carol-")) {
           const idx = parseInt(mkey.split("-")[1], 10);
+          state.initCarolOpen = true;
           audioEngine.toggleMelody(mkey, CAROLS[idx]);
         }
       });
@@ -1386,6 +1539,16 @@
     document.getElementById("btn-font-inc").addEventListener("click", () => { state.fontScale = Math.min(1.45, +(state.fontScale + 0.1).toFixed(2)); savePrefs(); applyThemeAndFont(); });
     document.getElementById("btn-font-dec").addEventListener("click", () => { state.fontScale = Math.max(0.85, +(state.fontScale - 0.1).toFixed(2)); savePrefs(); applyThemeAndFont(); });
     document.getElementById("btn-toggle-lit").addEventListener("click", toggleLitDay);
+    document.getElementById("btn-extinguish-all").addEventListener("click", () => {
+      state.litDays = [];
+      savePrefs();
+      renderHeroAndVelitas();
+      renderReadingCard();
+    });
+    document.getElementById("btn-toggle-stars").addEventListener("click", () => {
+      state.starsOff = !state.starsOff;
+      applyThemeAndFont();
+    });
     document.getElementById("btn-wa").addEventListener("click", shareWhatsApp);
 
     window.addEventListener("keydown", (e) => {
