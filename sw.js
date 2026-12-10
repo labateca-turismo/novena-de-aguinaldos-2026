@@ -1,4 +1,4 @@
-const CACHE_NAME = "novena-aguinaldos-2026-v10";
+const CACHE_NAME = "novena-aguinaldos-2026-v11";
 const ASSETS = [
   "./",
   "./index.html",
