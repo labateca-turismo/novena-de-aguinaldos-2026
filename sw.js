@@ -1,4 +1,4 @@
-const CACHE_NAME = "novena-aguinaldos-2026-v7";
+const CACHE_NAME = "novena-aguinaldos-2026-v8";
 const ASSETS = [
   "./",
   "./index.html",
@@ -14,6 +14,8 @@ const ASSETS = [
   "./assets/sagrada_familia.jpg",
   "./assets/nino_jesus.jpg",
   "./assets/gozos_familia.jpg",
+  "./assets/lema_luz.jpg",
+  "./assets/signo_vela.jpg",
   "./assets/icon-192.png",
   "./assets/icon-512.png"
 ];

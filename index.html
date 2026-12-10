@@ -659,7 +659,41 @@
 
     /* 6-element Pastoral grid */
     .pastoral-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
-    .pastoral-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+    .pastoral-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; overflow: hidden; }
+    .pastoral-box-photo {
+      width: 100%;
+      aspect-ratio: 16 / 8.5;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      display: block;
+    }
+    .encomienda-box {
+      background: var(--surface-2);
+      border: 1px solid var(--gold);
+      border-left: 4px solid var(--gold);
+      border-radius: 0 14px 14px 0;
+      padding: 16px 18px;
+      margin: 16px 0;
+    }
+    .encomienda-box h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      color: var(--gold);
+      font-size: 1.06rem;
+    }
+    .prayer-divider {
+      border: 0;
+      border-top: 1px dashed var(--border);
+      margin: 26px 0 22px;
+    }
+    .prayer-jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
     .pastoral-box h4 { margin: 0 0 6px; font-size: 0.88rem; color: var(--gold); display: flex; align-items: center; gap: 6px; }
     .pastoral-box p { margin: 0; font-size: calc(0.96rem * var(--font-scale)); color: var(--text); }
 
@@ -773,7 +807,7 @@
     <!-- ÍNDICE ORDENADO DE LA NOVENA -->
     <section class="index-card" aria-label="Índice ordenado de la Novena">
       <div class="index-header">
-        <h2>📑 Índice de la Novena (8 pasos)</h2>
+        <h2>📑 Índice de la Novena (6 pasos)</h2>
         <div style="display:flex; align-items:center; gap:8px;">
           <span class="pesebre-badge" id="index-day-badge">Día 1 seleccionado</span>
           <button class="btn" id="btn-toggle-index" style="padding:4px 9px; font-size:0.75rem;">Ocultar</button>
@@ -827,6 +861,10 @@
     };
 
     const PRAYERS = {
+      encomienda: [
+        "Señor y Padre bueno, al comenzar este encuentro de la Novena de Aguinaldos ponemos en tus manos nuestra familia, nuestro hogar y a cada persona que llevamos en el corazón. Te encomendamos de manera especial a los enfermos, a quienes atraviesan dificultades, a nuestros seres queridos ausentes y a todas las familias de nuestra comunidad.",
+        "Envía tu Espíritu Santo para que estos momentos de oración, escucha de tu Palabra y canto nos preparen con humildad, alegría y paz para recibir al Niño Jesús en nuestro corazón. Por Jesucristo, nuestro Señor. Amén."
+      ],
       todosLosDias: [
         "Benignísimo Dios de infinita caridad, que tanto amasteis a los hombres, que les disteis en vuestro Hijo la mejor prenda de vuestro amor, para que hecho hombre en las entrañas de una Virgen naciese en un pesebre para nuestra salud y remedio; yo, en nombre de todos los mortales, os doy infinitas gracias por tan soberano beneficio.",
         "En retorno de él os ofrezco la pobreza, humildad y demás virtudes de vuestro Hijo humanado, suplicándoos por sus divinos méritos, por las incomodidades con que nació y por las tiernas lágrimas que derramó en el pesebre, que dispongáis nuestros corazones con humildad profunda, con amor encendido, con total desprecio de todo lo terreno, para que Jesús recién nacido tenga en ellos su cuna y more eternamente. Amén."
@@ -872,7 +910,9 @@
       pastores: "assets/pastores_noche.jpg",
       familia: "assets/sagrada_familia.jpg",
       navidad: "assets/nino_jesus.jpg",
-      gozos: "assets/gozos_familia.jpg"
+      gozos: "assets/gozos_familia.jpg",
+      lema: "assets/lema_luz.jpg",
+      signo: "assets/signo_vela.jpg"
     };
 
     const DAYS = [
@@ -1143,14 +1183,12 @@
     };
 
     const STEPS = [
-      { id: "villancico_ini", label: "1. Villancico inicial", kind: "day" },
-      { id: "oracion_todos", label: "2. Oración para todos los días", kind: "fixed" },
-      { id: "virgen_nino", label: "3. Virgen María y Niño Jesús", kind: "fixed" },
-      { id: "sanjose", label: "4. Oración a San José", kind: "fixed" },
-      { id: "dia", label: "5. Lema, Signo, Biblia y Meditación", kind: "day" },
-      { id: "gozos", label: "6. Gozos (Cántico y Maracas)", kind: "fixed" },
-      { id: "gesto", label: "7. Gesto del Día y Compartir", kind: "day" },
-      { id: "villancicos", label: "8. Cancionero de Villancicos", kind: "fixed" }
+      { id: "villancico_ini", label: "1. Villancico inicial y Encomienda", kind: "day" },
+      { id: "oraciones_todas", label: "2. Oraciones completas (4 en orden)", kind: "fixed" },
+      { id: "dia", label: "3. Lema, Signo, Biblia y Meditación", kind: "day" },
+      { id: "gozos", label: "4. Gozos (Cántico y Maracas)", kind: "fixed" },
+      { id: "gesto", label: "5. Gesto del Día y Compartir", kind: "day" },
+      { id: "villancicos", label: "6. Cancionero de Villancicos", kind: "fixed" }
     ];
 
     // =========================================================================
@@ -1812,8 +1850,8 @@
         bodyHtml = `
           <div class="reading-meta">
             <div>
-              <div class="step-kicker">Día ${d.day} · ${d.date} · Paso 1 de 8</div>
-              <h2 class="reading-title">1. Villancico inicial: «${initCarol.title}»</h2>
+              <div class="step-kicker">Día ${d.day} · ${d.date} · Paso 1 de 6</div>
+              <h2 class="reading-title">1. Villancico inicial y Encomienda: «${initCarol.title}»</h2>
             </div>
             <span class="step-kicker">✝️ En el nombre del Padre, del Hijo y del Espíritu Santo</span>
           </div>
@@ -1823,100 +1861,117 @@
           <details class="collapsible" id="init-carol-details" style="margin:0;" ${state.initCarolOpen || audioEngine.melodyPlaying === mKey || state.customAudioUrls[mKey] ? "open" : ""}>
             <summary>📜 Letra completa de «${initCarol.title}» (se despliega automáticamente al reproducir) <span>▾</span></summary>
             <div class="carol-lyrics" style="margin-top:10px;">${initCarol.lyrics}</div>
-          </details>`;
-      } else if (step.id === "oracion_todos") {
-        bodyHtml = `
-          <div class="reading-meta">
-            <div>
-              <div class="step-kicker">Oración fija · Paso 2 de 8</div>
-              <h2 class="reading-title">2. Oración para todos los días</h2>
-            </div>
-          </div>
-          ${renderSectionPhoto(SCENE_IMAGES.familia, "Sagrada Familia · Oración para todos los días")}
-          ${renderParagraphs(PRAYERS.todosLosDias)}
-          <div class="fixed-prayer-card">
-            <h4>Gloria al Padre (se reza 3 veces)</h4>
-            <p>${FIXED_BASICS.gloria}</p>
-            <div class="beads-row" style="margin-top:10px;">
-              <strong>3 Glorias:</strong>
-              ${state.gloriaBeads.map((done, i) => `<button class="bead ${done ? "done" : ""}" data-gbead="${i}" aria-label="Gloria ${i + 1}">${done ? "✓" : i + 1}</button>`).join("")}
-            </div>
+          </details>
+          <div class="encomienda-box">
+            <h3>🙏 Oración para encomendar la Novena</h3>
+            <div class="prayer-text">${PRAYERS.encomienda.map((p) => `<p>${p}</p>`).join("")}</div>
           </div>`;
-      } else if (step.id === "virgen_nino") {
-        bodyHtml = `
-          <div class="reading-meta">
-            <div>
-              <div class="step-kicker">Oraciones fijas · Paso 3 de 8</div>
-              <h2 class="reading-title">3. Oración a la Santísima Virgen y al Niño Jesús</h2>
-            </div>
-          </div>
-          <h3 style="margin:0 0 8px; color:var(--gold); font-size:1.08rem;">Oración a la Santísima Virgen</h3>
-          ${renderSectionPhoto(SCENE_IMAGES.anunciacion, "Santísima Virgen María · Madre del Sí confiado")}
-          ${renderParagraphs(PRAYERS.virgen)}
-          <div class="fixed-prayer-card">
-            <h4>Avemaría (se reza 3 veces)</h4>
-            <p>${FIXED_BASICS.aveMaria}</p>
-            <div class="beads-row" style="margin-top:10px;">
-              <strong>3 Avemarías:</strong>
-              ${state.virgenBeads.map((done, i) => `<button class="bead ${done ? "done" : ""}" data-vbead="${i}" aria-label="Avemaría ${i + 1}">${done ? "✓" : i + 1}</button>`).join("")}
-            </div>
-          </div>
-          <h3 style="margin:22px 0 8px; color:var(--gold); font-size:1.08rem;">Oración al Niño Jesús</h3>
-          ${renderSectionPhoto(SCENE_IMAGES.navidad, "Divino Niño Jesús en el pesebre")}
-          ${renderParagraphs(PRAYERS.ninoJesus)}
-          <div class="closing-invocation">✨ ${PRAYERS.cierreNinoJesus} ✨</div>
-          <div class="intentions-box">
-            <strong>🙏 Súplica del día e intenciones familiares (privado y temporal):</strong>
-            <p style="margin:6px 0 8px; font-size:0.92rem;"><em>${d.suplica}</em></p>
-            <p style="margin:0 0 8px; font-size:0.82rem; color:var(--muted);">Pueden añadir intenciones en voz alta o anotarlas aquí solo para esta sesión (no se guardan en el dispositivo).</p>
-            <div class="intentions-row">
-              <input type="text" id="intention-input" placeholder="Ej. Por la salud de un ser querido, por la paz..." maxlength="140" />
-              <button class="btn btn-primary" id="btn-add-intention">Agregar</button>
-              ${state.tempIntentions.length ? `<button class="btn" id="btn-clear-intentions">Limpiar</button>` : ""}
-            </div>
-            ${state.tempIntentions.length ? `<ul class="intentions-list">${state.tempIntentions.map((item, idx) => `<li><span>🕯️ ${escapeHtml(item)}</span><button class="btn" data-del-int="${idx}" style="padding:3px 8px;">✕</button></li>`).join("")}</ul>` : ""}
-          </div>`;
-      } else if (step.id === "sanjose") {
+      } else if (step.id === "oraciones_todas") {
         const labels = ["Padre Nuestro", "Avemaría", "Gloria"];
         bodyHtml = `
           <div class="reading-meta">
             <div>
-              <div class="step-kicker">Oración fija · Paso 4 de 8</div>
-              <h2 class="reading-title">4. Oración a San José</h2>
+              <div class="step-kicker">Oraciones fijas completas · Paso 2 de 6</div>
+              <h2 class="reading-title">2. Oraciones de todos los días</h2>
             </div>
+            <span class="step-kicker">Orden: Todos los días → Virgen → San José → Niño Jesús</span>
           </div>
-          ${renderSectionPhoto(SCENE_IMAGES.sanjose, "San José · Custodio fiel de la Sagrada Familia")}
-          ${renderParagraphs(PRAYERS.sanJose)}
-          <div class="fixed-prayer-card">
-            <h4>Padre Nuestro</h4>
-            <p>${FIXED_BASICS.padreNuestro}</p>
+          <div class="prayer-jump-bar" aria-label="Ir a una oración">
+            <a class="btn" href="#oracion-todos">1. Todos los días</a>
+            <a class="btn" href="#oracion-virgen">2. Virgen María</a>
+            <a class="btn" href="#oracion-sanjose">3. San José</a>
+            <a class="btn" href="#oracion-nino">4. Niño Jesús</a>
           </div>
-          <div class="fixed-prayer-card">
-            <h4>Avemaría</h4>
-            <p>${FIXED_BASICS.aveMaria}</p>
-          </div>
-          <div class="fixed-prayer-card">
-            <h4>Gloria</h4>
-            <p>${FIXED_BASICS.gloria}</p>
-          </div>
-          <div class="beads-row"><strong>Completar oraciones de San José:</strong>
-            ${state.joseBeads.map((done, i) => `<button class="btn ${done ? "btn-primary" : ""}" data-jbead="${i}">${done ? "✓ " : ""}${labels[i]}</button>`).join("")}
-          </div>`;
+
+          <section id="oracion-todos">
+            <h3 style="margin:0 0 8px; font-family:var(--font-serif); color:var(--gold); font-size:1.15rem;">1) Oración para todos los días</h3>
+            ${renderSectionPhoto(SCENE_IMAGES.familia, "Sagrada Familia · Oración para todos los días")}
+            ${renderParagraphs(PRAYERS.todosLosDias)}
+            <div class="fixed-prayer-card">
+              <h4>Gloria al Padre (se reza 3 veces)</h4>
+              <p>${FIXED_BASICS.gloria}</p>
+              <div class="beads-row" style="margin-top:10px;">
+                <strong>3 Glorias:</strong>
+                ${state.gloriaBeads.map((done, i) => `<button class="bead ${done ? "done" : ""}" data-gbead="${i}" aria-label="Gloria ${i + 1}">${done ? "✓" : i + 1}</button>`).join("")}
+              </div>
+            </div>
+          </section>
+
+          <hr class="prayer-divider" />
+
+          <section id="oracion-virgen">
+            <h3 style="margin:0 0 8px; font-family:var(--font-serif); color:var(--gold); font-size:1.15rem;">2) Oración a la Santísima Virgen María</h3>
+            ${renderSectionPhoto(SCENE_IMAGES.anunciacion, "Santísima Virgen María · Madre del Sí confiado")}
+            ${renderParagraphs(PRAYERS.virgen)}
+            <div class="fixed-prayer-card">
+              <h4>Avemaría (se reza 3 veces)</h4>
+              <p>${FIXED_BASICS.aveMaria}</p>
+              <div class="beads-row" style="margin-top:10px;">
+                <strong>3 Avemarías:</strong>
+                ${state.virgenBeads.map((done, i) => `<button class="bead ${done ? "done" : ""}" data-vbead="${i}" aria-label="Avemaría ${i + 1}">${done ? "✓" : i + 1}</button>`).join("")}
+              </div>
+            </div>
+          </section>
+
+          <hr class="prayer-divider" />
+
+          <section id="oracion-sanjose">
+            <h3 style="margin:0 0 8px; font-family:var(--font-serif); color:var(--gold); font-size:1.15rem;">3) Oración a San José</h3>
+            ${renderSectionPhoto(SCENE_IMAGES.sanjose, "San José · Custodio fiel de la Sagrada Familia")}
+            ${renderParagraphs(PRAYERS.sanJose)}
+            <div class="fixed-prayer-card">
+              <h4>Padre Nuestro</h4>
+              <p>${FIXED_BASICS.padreNuestro}</p>
+            </div>
+            <div class="fixed-prayer-card">
+              <h4>Avemaría</h4>
+              <p>${FIXED_BASICS.aveMaria}</p>
+            </div>
+            <div class="fixed-prayer-card">
+              <h4>Gloria</h4>
+              <p>${FIXED_BASICS.gloria}</p>
+            </div>
+            <div class="beads-row"><strong>Completar oraciones de San José:</strong>
+              ${state.joseBeads.map((done, i) => `<button class="btn ${done ? "btn-primary" : ""}" data-jbead="${i}">${done ? "✓ " : ""}${labels[i]}</button>`).join("")}
+            </div>
+          </section>
+
+          <hr class="prayer-divider" />
+
+          <section id="oracion-nino">
+            <h3 style="margin:0 0 8px; font-family:var(--font-serif); color:var(--gold); font-size:1.15rem;">4) Oración al Niño Jesús</h3>
+            ${renderSectionPhoto(SCENE_IMAGES.navidad, "Divino Niño Jesús en el pesebre")}
+            ${renderParagraphs(PRAYERS.ninoJesus)}
+            <div class="closing-invocation">✨ ${PRAYERS.cierreNinoJesus} ✨</div>
+            <div class="intentions-box">
+              <strong>🙏 Súplica del día e intenciones familiares (privado y temporal):</strong>
+              <p style="margin:6px 0 8px; font-size:0.92rem;"><em>${d.suplica}</em></p>
+              <p style="margin:0 0 8px; font-size:0.82rem; color:var(--muted);">Pueden añadir intenciones en voz alta o anotarlas aquí solo para esta sesión (no se guardan en el dispositivo).</p>
+              <div class="intentions-row">
+                <input type="text" id="intention-input" placeholder="Ej. Por la salud de un ser querido, por la paz..." maxlength="140" />
+                <button class="btn btn-primary" id="btn-add-intention">Agregar</button>
+                ${state.tempIntentions.length ? `<button class="btn" id="btn-clear-intentions">Limpiar</button>` : ""}
+              </div>
+              ${state.tempIntentions.length ? `<ul class="intentions-list">${state.tempIntentions.map((item, idx) => `<li><span>🕯️ ${escapeHtml(item)}</span><button class="btn" data-del-int="${idx}" style="padding:3px 8px;">✕</button></li>`).join("")}</ul>` : ""}
+            </div>
+          </section>`;
       } else if (step.id === "dia") {
         bodyHtml = `
           <div class="reading-meta">
             <div>
-              <div class="step-kicker">Día ${d.day} · ${d.date} · Paso 5 de 8</div>
-              <h2 class="reading-title">5. Lema, Signo, Palabra de Dios y Meditación</h2>
+              <div class="step-kicker">Día ${d.day} · ${d.date} · Paso 3 de 6</div>
+              <h2 class="reading-title">3. Lema, Signo, Palabra de Dios y Meditación</h2>
             </div>
           </div>
           ${renderSectionPhoto(d.image, `Día ${d.day} (${d.date}) · ${d.lema}`)}
           <div class="pastoral-grid" style="margin-top:0; margin-bottom:14px;">
             <div class="pastoral-box">
+              <img class="pastoral-box-photo" src="${SCENE_IMAGES.lema}" alt="Ilustración del Lema del día" loading="lazy" />
               <h4>✨ Lema del día</h4>
               <p><strong>«${d.lema}»</strong></p>
             </div>
             <div class="pastoral-box">
+              <img class="pastoral-box-photo" src="${SCENE_IMAGES.signo}" alt="Ilustración del Signo del día" loading="lazy" />
               <h4>🕯️ Signo del día</h4>
               <p>${d.signo}</p>
             </div>
@@ -1958,7 +2013,7 @@
              ${PRAYERS.gozos.map((st, idx) => `<div class="gozo-stanza"><div class="gozo-num">Estrofa ${idx + 1} de 12</div><div class="prayer-text" style="white-space:pre-line;">${st}</div></div>`).join("")}`;
         bodyHtml = `
           <div class="reading-meta">
-            <div><div class="step-kicker">Día ${d.day} · Paso 6 de 8</div><h2 class="reading-title">6. Gozos (Aspiraciones al Niño Jesús)</h2></div>
+            <div><div class="step-kicker">Día ${d.day} · Paso 4 de 6</div><h2 class="reading-title">4. Gozos (Aspiraciones al Niño Jesús)</h2></div>
             <button class="btn ${state.pulseGozos ? "btn-active" : ""}" id="btn-pulse">✨ Pulso visual: ${state.pulseGozos ? "Sí" : "No"}</button>
           </div>
           ${renderSectionPhoto(SCENE_IMAGES.gozos, "Gozos en familia · ¡Ven a nuestras almas, ven no tardes tanto!")}
@@ -1968,15 +2023,21 @@
         const isLit = state.litDays.includes(state.day);
         bodyHtml = `
           <div class="reading-meta">
-            <div><div class="step-kicker">Día ${d.day} · ${d.date} · Paso 7 de 8</div><h2 class="reading-title">7. Gesto del día y Compartir en Familia</h2></div>
+            <div><div class="step-kicker">Día ${d.day} · ${d.date} · Paso 5 de 6</div><h2 class="reading-title">5. Gesto del día y Compartir en Familia</h2></div>
             <button class="btn ${isLit ? "" : "btn-primary"}" id="btn-finish-day">${isLit ? "✅ Velita del Día " + d.day + " encendida" : "🕯️ Marcar Día " + d.day + " rezado"}</button>
           </div>
           ${renderSectionPhoto(d.image, `Gesto y compartir fraterno · Día ${d.day}`)}
           <div class="pastoral-grid">
             <div class="pastoral-box"><h4>🤝 Gesto concreto del día</h4><p>${d.gesto}</p></div>
             <div class="pastoral-box"><h4>🌟 Dinámica para los Niños</h4><p>${d.dinamicaNinos}</p></div>
-            <div class="pastoral-box"><h4>🕯️ Signo contemplado hoy</h4><p>${d.signo}</p></div>
-            <div class="pastoral-box"><h4>✨ Lema para recordar</h4><p><strong>«${d.lema}»</strong></p></div>
+            <div class="pastoral-box">
+              <img class="pastoral-box-photo" src="${SCENE_IMAGES.signo}" alt="Ilustración del Signo del día" loading="lazy" />
+              <h4>🕯️ Signo contemplado hoy</h4><p>${d.signo}</p>
+            </div>
+            <div class="pastoral-box">
+              <img class="pastoral-box-photo" src="${SCENE_IMAGES.lema}" alt="Ilustración del Lema del día" loading="lazy" />
+              <h4>✨ Lema para recordar</h4><p><strong>«${d.lema}»</strong></p>
+            </div>
           </div>
           <div class="rubric" style="margin-top:14px;">🍽️ <strong>Compartir fraterno:</strong> Como recuerda la Conferencia Episcopal de Colombia, la música y el compartir (natilla, buñuelos o una mesa sencilla) prolongan la alegría <em>después</em> de la oración.</div>
           <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
@@ -1987,7 +2048,7 @@
         const carol = CAROLS[state.carolIdx];
         const mKey = `carol-${state.carolIdx}`;
         bodyHtml = `
-          <div class="reading-meta"><div><div class="step-kicker">Cierre festivo · Paso 8 de 8</div><h2 class="reading-title">8. Villancicos Tradicionales con Audio y Video</h2></div></div>
+          <div class="reading-meta"><div><div class="step-kicker">Cierre festivo · Paso 6 de 6</div><h2 class="reading-title">6. Villancicos Tradicionales con Audio y Video</h2></div></div>
           ${renderSectionPhoto(SCENE_IMAGES.gozos, `Cancionero Navideño · «${carol.title}»`)}
           <div class="carol-tabs">${CAROLS.map((c, idx) => `<button class="btn ${idx === state.carolIdx ? "btn-primary" : ""}" data-carol="${idx}">🎵 ${c.title}</button>`).join("")}</div>
           ${renderAudioPlayerBar(mKey, `Melodía «${carol.title}»`, SUNG_YT_VIDEOS[state.carolIdx])}
