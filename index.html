@@ -116,24 +116,33 @@
       padding: 16px 16px 64px;
     }
 
-    /* Top bar */
+    /* Top bar (no sticky: limpio arriba, controles al pie de la página) */
     .topbar {
-      position: sticky;
-      top: 10px;
-      z-index: 30;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       padding: 10px 14px;
-      background: var(--topbar-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+    }
+    .bottom-tools-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px 16px;
+      margin: 18px 0 8px;
+    }
+    .bottom-tools-card h3 {
+      margin: 0 0 10px;
+      font-size: 0.86rem;
+      color: var(--gold);
+      font-weight: 700;
     }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-icon {
@@ -768,7 +777,7 @@
   <canvas id="star-canvas" aria-hidden="true"></canvas>
 
   <div class="app-shell">
-    <!-- TOP BAR -->
+    <!-- TOP BAR (solo título limpio, sin quedar fijo al hacer scroll) -->
     <header class="topbar">
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">⭐</div>
@@ -776,20 +785,6 @@
           <h1>Novena de Aguinaldos</h1>
           <p>Camino de Esperanza y Paz · Pautas CEC y Magisterio del Papa León XIV</p>
         </div>
-      </div>
-
-      <div class="controls" role="toolbar" aria-label="Controles de lectura">
-        <button class="btn" id="btn-mode" title="Alternar entre vista Móvil y Modo Sala TV">📺 Sala TV</button>
-        <button class="btn" id="btn-fullscreen" title="Pantalla completa para TV">⛶ Pantalla completa</button>
-        <button class="btn" id="btn-theme" title="Cambiar entre Noche y Papel Cálido">☀️ Papel</button>
-        <button class="btn" id="btn-contrast" title="Alto contraste para mejor lectura">◐ Contraste</button>
-        <button class="btn" id="btn-wakelock" title="Mantener la pantalla encendida mientras rezan">🔆 Pantalla fija</button>
-        <div class="btn-group" role="group" aria-label="Tamaño de letra">
-          <button class="btn" id="btn-font-dec" aria-label="Reducir letra">A-</button>
-          <button class="btn" id="btn-font-inc" aria-label="Aumentar letra">A+</button>
-        </div>
-        <a class="btn btn-pdf" href="Novena_de_Aguinaldos_2026_Letra_Grande.pdf" download title="Descargar edición PDF en letra grande (14 pt)">📄 PDF</a>
-        <button class="btn btn-wa" id="btn-wa" title="Compartir este día por WhatsApp">📲 WhatsApp</button>
       </div>
     </header>
 
@@ -842,6 +837,24 @@
 
     <!-- MAIN READING CARD -->
     <main class="reading-card" id="reading-card" aria-live="polite"></main>
+
+    <!-- CONTROLES DE LECTURA AL PIE DE LA PÁGINA -->
+    <section class="bottom-tools-card" aria-label="Controles de lectura y descarga">
+      <h3>⚙️ Controles de lectura, PDF y compartir</h3>
+      <div class="controls" role="toolbar" aria-label="Controles de lectura">
+        <button class="btn" id="btn-mode" title="Alternar entre vista Móvil y Modo Sala TV">📺 Sala TV</button>
+        <button class="btn" id="btn-fullscreen" title="Pantalla completa para TV">⛶ Pantalla completa</button>
+        <button class="btn" id="btn-theme" title="Cambiar entre Noche y Papel Cálido">☀️ Papel</button>
+        <button class="btn" id="btn-contrast" title="Alto contraste para mejor lectura">◐ Contraste</button>
+        <button class="btn" id="btn-wakelock" title="Mantener la pantalla encendida mientras rezan">🔆 Pantalla fija</button>
+        <div class="btn-group" role="group" aria-label="Tamaño de letra">
+          <button class="btn" id="btn-font-dec" aria-label="Reducir letra">A-</button>
+          <button class="btn" id="btn-font-inc" aria-label="Aumentar letra">A+</button>
+        </div>
+        <a class="btn btn-pdf" href="Novena_de_Aguinaldos_2026_Letra_Grande.pdf" download title="Descargar edición PDF en letra grande (14 pt)">📄 PDF</a>
+        <button class="btn btn-wa" id="btn-wa" title="Compartir este día por WhatsApp">📲 WhatsApp</button>
+      </div>
+    </section>
 
     <!-- PASTORAL NOTE -->
     <footer class="pastoral-note">
@@ -2509,7 +2522,7 @@
         swReloading = true;
         location.reload();
       });
-      navigator.serviceWorker.register("sw.js?v=11", { updateViaCache: "none" })
+      navigator.serviceWorker.register("sw.js?v=12", { updateViaCache: "none" })
         .then((reg) => { reg.update().catch(() => {}); })
         .catch(() => {});
     }
