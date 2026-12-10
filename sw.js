@@ -1,4 +1,4 @@
-const CACHE_NAME = "novena-aguinaldos-2026-v2";
+const CACHE_NAME = "novena-aguinaldos-2026-v6";
 const ASSETS = [
   "./",
   "./index.html",
@@ -6,7 +6,9 @@ const ASSETS = [
   "./assets/pesebre_espera.jpg",
   "./assets/camino_belen.jpg",
   "./assets/sagrada_familia.jpg",
-  "./assets/nino_jesus.jpg"
+  "./assets/nino_jesus.jpg",
+  "./assets/icon-192.png",
+  "./assets/icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {
@@ -25,11 +27,31 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  const req = event.request;
+  const isNav = req.mode === "navigate" || req.destination === "document" || req.url.endsWith("index.html");
+
+  if (isNav) {
+    event.respondWith(
+      fetch(req)
+        .then((resp) => {
+          if (resp && resp.ok) {
+            const copy = resp.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          }
+          return resp;
+        })
+        .catch(() => caches.match(req).then((c) => c || caches.match("./index.html")))
+    );
+    return;
+  }
+
   event.respondWith(
-    caches.match(event.request).then((cached) =>
-      cached || fetch(event.request).then((resp) => {
-        const copy = resp.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+    caches.match(req).then((cached) =>
+      cached || fetch(req).then((resp) => {
+        if (resp && resp.ok) {
+          const copy = resp.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+        }
         return resp;
       }).catch(() => caches.match("./index.html"))
     )

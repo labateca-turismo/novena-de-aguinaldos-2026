@@ -4,8 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f172a" />
-  <meta name="description" content="Novena de Aguinaldos católica animada (16 al 24 de diciembre) con ilustraciones, audios de villancicos, maracas y cántico de Gozos, fiel a la CEC y al Papa León XIV." />
+  <meta name="description" content="Novena de Aguinaldos católica animada (16 al 24 de diciembre) con ilustraciones, audios de villancicos, maracas, cántico de Gozos y PDF letra grande, fiel a la CEC y al Papa León XIV." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Novena de Aguinaldos 2026 — Camino de Esperanza y Paz" />
+  <meta property="og:description" content="Reza en familia la Novena de Aguinaldos (16 al 24 de diciembre): oraciones completas, 9 velitas animadas, Modo Sala TV, Gozos, villancicos y PDF letra grande." />
+  <meta property="og:image" content="https://labateca-turismo.github.io/novena-de-aguinaldos-2026/assets/sagrada_familia.jpg" />
+  <meta property="og:url" content="https://labateca-turismo.github.io/novena-de-aguinaldos-2026/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
   <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lora:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" />
   <title>Novena de Aguinaldos — Camino de Esperanza y Paz (Colombia)</title>
   <style>
     :root {
@@ -23,6 +34,9 @@
       --shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
       --font-scale: 1;
       --radius: 18px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: "Lora", Georgia, "Times New Roman", serif;
+      --topbar-bg: rgba(19, 30, 51, 0.86);
     }
 
     body.theme-paper {
@@ -38,6 +52,7 @@
       --accent: #9f2d2d;
       --success: #047857;
       --shadow: 0 10px 28px rgba(72, 48, 16, 0.09);
+      --topbar-bg: rgba(255, 255, 255, 0.9);
     }
 
     body.high-contrast {
@@ -73,7 +88,7 @@
       background: var(--bg);
       background-image: var(--bg-grad);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+      font-family: var(--font-sans);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
@@ -100,13 +115,18 @@
 
     /* Top bar */
     .topbar {
+      position: sticky;
+      top: 10px;
+      z-index: 30;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 12px 16px;
-      background: var(--surface);
+      padding: 10px 14px;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
@@ -118,15 +138,18 @@
       background: var(--gold-soft); border: 1px solid var(--border);
       display: grid; place-items: center; font-size: 20px; flex-shrink: 0;
     }
-    .brand h1 { margin: 0; font-size: 1.05rem; line-height: 1.2; color: var(--gold); letter-spacing: 0.2px; }
-    .brand p { margin: 2px 0 0; font-size: 0.78rem; color: var(--muted); }
+    .brand h1 { margin: 0; font-family: var(--font-serif); font-size: 1.1rem; line-height: 1.2; color: var(--gold); letter-spacing: 0.2px; }
+    .brand p { margin: 2px 0 0; font-size: 0.76rem; color: var(--muted); }
 
     .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .btn-group { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface-2); }
+    .btn-group .btn { border: none; border-radius: 0; padding: 7px 9px; }
+    .btn-group .btn + .btn { border-left: 1px solid var(--border); }
     .btn {
       appearance: none; border: 1px solid var(--border); background: var(--surface-2);
       color: var(--text); border-radius: 10px; padding: 7px 11px;
-      font-size: 0.82rem; font-weight: 600; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.8rem; font-weight: 600; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 5px;
       transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
     }
     .btn:hover { border-color: var(--gold); }
@@ -137,6 +160,11 @@
     .btn-active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
     .btn-wa { background: #15803d; color: #ffffff; border-color: #16a34a; }
     .btn-wa:hover { background: #166534; }
+    .btn-pdf { background: var(--gold-soft); color: var(--gold); border-color: var(--gold); }
+    .btn-pdf:hover { background: var(--gold); color: #141008; }
+    body.theme-paper .btn-pdf:hover { color: #ffffff; }
+    #btn-fullscreen { display: none; }
+    body.tv-mode #btn-fullscreen { display: inline-flex; }
 
     /* Hero Illustrated Banner + Velitas */
     .hero-card {
@@ -186,11 +214,24 @@
       gap: 8px;
     }
     .scene-lema {
+      font-family: var(--font-serif);
       color: #fffbeb;
-      font-size: 1rem;
+      font-size: 1.12rem;
       font-weight: 700;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
-      margin: 4px 0 0;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.78);
+      margin: 5px 0 0;
+    }
+    .countdown-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(245, 185, 66, 0.92);
+      color: #141008;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
     }
     .pesebre-badge {
       background: rgba(11, 18, 32, 0.82);
@@ -388,21 +429,42 @@
 
     /* Main reading card */
     .reading-card {
+      position: relative;
+      overflow: hidden;
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      box-shadow: var(--shadow); padding: 24px 22px; margin-bottom: 16px; animation: fadeUp 0.28s ease;
+      box-shadow: var(--shadow); padding: 26px 26px 22px; margin-bottom: 16px; animation: fadeUp 0.28s ease;
+    }
+    .reading-progress-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--gold-soft);
+    }
+    .reading-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), #fbbf24);
+      transition: width 0.3s ease;
     }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
     .reading-meta {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 8px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+      gap: 8px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
     }
-    .step-kicker { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.9px; color: var(--gold); font-weight: 700; }
-    .reading-title { margin: 4px 0 0; font-size: calc(1.38rem * var(--font-scale)); line-height: 1.25; color: var(--text); }
+    .step-kicker { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.9px; color: var(--gold); font-weight: 700; }
+    .reading-title { margin: 4px 0 0; font-family: var(--font-serif); font-size: calc(1.45rem * var(--font-scale)); line-height: 1.25; color: var(--text); }
 
-    .prayer-text { font-size: calc(1.06rem * var(--font-scale)); line-height: 1.8; color: var(--text); }
-    .prayer-text p { margin: 0 0 14px; }
+    .prayer-text { font-family: var(--font-serif); font-size: calc(1.08rem * var(--font-scale)); line-height: 1.85; color: var(--text); max-width: 68ch; }
+    .prayer-text p { margin: 0 0 15px; }
     .prayer-text p:last-child { margin-bottom: 0; }
+    .scripture-quote { font-family: var(--font-serif); }
+    .gozo-refrain { font-family: var(--font-serif); }
+    .carol-lyrics { font-family: var(--font-serif); }
+    .index-grid.collapsed { display: none; }
+    .swipe-hint { display: none; font-size: 0.74rem; color: var(--muted); text-align: center; margin-top: 8px; }
+    @media (max-width: 640px) { .swipe-hint { display: block; } }
 
     .fixed-prayer-card {
       background: var(--surface-2);
@@ -538,11 +600,16 @@
       </div>
 
       <div class="controls" role="toolbar" aria-label="Controles de lectura">
-        <button class="btn" id="btn-mode" title="Alternar entre vista Móvil y Modo Sala TV">📺 Modo Sala TV</button>
-        <button class="btn" id="btn-theme" title="Cambiar entre Noche y Papel Cálido">☀️ Papel Cálido</button>
+        <button class="btn" id="btn-mode" title="Alternar entre vista Móvil y Modo Sala TV">📺 Sala TV</button>
+        <button class="btn" id="btn-fullscreen" title="Pantalla completa para TV">⛶ Pantalla completa</button>
+        <button class="btn" id="btn-theme" title="Cambiar entre Noche y Papel Cálido">☀️ Papel</button>
         <button class="btn" id="btn-contrast" title="Alto contraste para mejor lectura">◐ Contraste</button>
-        <button class="btn" id="btn-font-dec" aria-label="Reducir letra">A-</button>
-        <button class="btn" id="btn-font-inc" aria-label="Aumentar letra">A+</button>
+        <button class="btn" id="btn-wakelock" title="Mantener la pantalla encendida mientras rezan">🔆 Pantalla fija</button>
+        <div class="btn-group" role="group" aria-label="Tamaño de letra">
+          <button class="btn" id="btn-font-dec" aria-label="Reducir letra">A-</button>
+          <button class="btn" id="btn-font-inc" aria-label="Aumentar letra">A+</button>
+        </div>
+        <a class="btn btn-pdf" href="Novena_de_Aguinaldos_2026_Letra_Grande.pdf" download title="Descargar edición PDF en letra grande (14 pt)">📄 PDF</a>
         <button class="btn btn-wa" id="btn-wa" title="Compartir este día por WhatsApp">📲 WhatsApp</button>
       </div>
     </header>
@@ -552,6 +619,7 @@
       <div class="scene-frame">
         <img id="scene-img" class="scene-img" src="assets/pesebre_espera.jpg" alt="Escena navideña de la Novena de Aguinaldos" />
         <div class="scene-vignette"></div>
+        <span class="countdown-badge" id="countdown-badge" style="display:none;"></span>
         <div class="scene-caption">
           <div>
             <span class="pesebre-badge" id="pesebre-label">Día 1 · 16 de diciembre</span>
@@ -584,8 +652,11 @@
     <!-- ÍNDICE ORDENADO DE LA NOVENA -->
     <section class="index-card" aria-label="Índice ordenado de la Novena">
       <div class="index-header">
-        <h2>📑 Índice de la Novena (orden fijo · solo cambia el día elegido)</h2>
-        <span class="pesebre-badge" id="index-day-badge">Día 1 seleccionado</span>
+        <h2>📑 Índice de la Novena (8 pasos)</h2>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="pesebre-badge" id="index-day-badge">Día 1 seleccionado</span>
+          <button class="btn" id="btn-toggle-index" style="padding:4px 9px; font-size:0.75rem;">Ocultar</button>
+        </div>
       </div>
       <nav class="index-grid" id="steps-bar" aria-label="Pasos de la Novena"></nav>
     </section>
@@ -1026,7 +1097,9 @@
           this.melodyTimer = setTimeout(tick, durMs);
         };
         tick();
-        renderReadingCard();
+        updateAudioBarUI();
+        const carolDet = document.getElementById("init-carol-details");
+        if (carolDet) carolDet.open = true;
       },
 
       stopMelody() {
@@ -1038,7 +1111,7 @@
       toggleMelody(key, songObj) {
         if (this.melodyPlaying === key) {
           this.stopMelody();
-          renderReadingCard();
+          updateAudioBarUI();
         } else {
           this.startMelody(key, songObj);
         }
@@ -1062,7 +1135,7 @@
           };
           run();
         }
-        renderReadingCard();
+        updateAudioBarUI();
       },
 
       stopMaracas() {
@@ -1074,9 +1147,41 @@
       stopAll() {
         this.stopMelody();
         this.stopMaracas();
-        renderReadingCard();
+        const nativeAudio = document.getElementById("native-sung-audio");
+        if (nativeAudio && !nativeAudio.paused) nativeAudio.pause();
+        updateAudioBarUI();
       }
     };
+
+    function updateAudioBarUI() {
+      const playBtn = document.getElementById("btn-play-melody");
+      const maracasBtn = document.getElementById("btn-toggle-maracas");
+      const statusEl = document.getElementById("audio-status-box");
+      const stopBtn = document.getElementById("btn-stop-audio");
+      if (!playBtn) return;
+      const mkey = playBtn.dataset.mkey;
+      const label = playBtn.dataset.mlabel || "Melodía";
+      const playingThis = audioEngine.melodyPlaying === mkey;
+      const anyActive = playingThis || audioEngine.maracasOn;
+      playBtn.classList.toggle("btn-primary", playingThis);
+      playBtn.textContent = playingThis ? "⏸ Pausar melodía" : "🎶 " + label;
+      if (maracasBtn) {
+        maracasBtn.classList.toggle("btn-primary", audioEngine.maracasOn);
+        maracasBtn.textContent = audioEngine.maracasOn ? "🥁 Maracas: Activas" : "🥁 Activar maracas";
+      }
+      if (stopBtn) stopBtn.style.display = anyActive ? "inline-flex" : "none";
+      if (statusEl) {
+        statusEl.innerHTML = anyActive
+          ? `<span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span> Sonando en vivo`
+          : "🔇 Audio listo";
+      }
+    }
+
+    function resetDayBeads() {
+      state.gloriaBeads = [false, false, false];
+      state.virgenBeads = [false, false, false];
+      state.joseBeads = [false, false, false];
+    }
 
     // =========================================================================
     // ESTADO DE LA APLICACIÓN
@@ -1088,7 +1193,10 @@
       gloriaBeads: [false, false, false],
       virgenBeads: [false, false, false],
       joseBeads: [false, false, false],
-      tempIntentions: []
+      tempIntentions: [],
+      indexCollapsed: false,
+      wakeLockOn: false,
+      wakeLockSentinel: null
     };
 
     function loadPrefs() {
@@ -1159,11 +1267,43 @@
       const starsBtn = document.getElementById("btn-toggle-stars");
       if (starsBtn) starsBtn.textContent = state.starsOff ? "✨ Encender estrellas" : "🌑 Apagar estrellas";
       document.documentElement.style.setProperty("--font-scale", state.fontScale.toFixed(2));
-      document.getElementById("btn-theme").textContent = state.paperTheme ? "🌙 Modo Noche" : "☀️ Papel Cálido";
+      document.getElementById("btn-theme").textContent = state.paperTheme ? "🌙 Noche" : "☀️ Papel";
       const modeBtn = document.getElementById("btn-mode");
-      modeBtn.textContent = state.tvMode ? "📱 Vista Móvil" : "📺 Modo Sala TV";
+      modeBtn.textContent = state.tvMode ? "📱 Móvil" : "📺 Sala TV";
       modeBtn.classList.toggle("btn-active", state.tvMode);
       document.getElementById("btn-contrast").classList.toggle("btn-active", state.highContrast);
+      const wlBtn = document.getElementById("btn-wakelock");
+      if (wlBtn) {
+        wlBtn.classList.toggle("btn-active", state.wakeLockOn);
+        wlBtn.textContent = state.wakeLockOn ? "🔆 Pantalla fija: Sí" : "🔆 Pantalla fija";
+      }
+      const stepsBar = document.getElementById("steps-bar");
+      const idxBtn = document.getElementById("btn-toggle-index");
+      if (stepsBar && idxBtn) {
+        stepsBar.classList.toggle("collapsed", state.indexCollapsed);
+        idxBtn.textContent = state.indexCollapsed ? "Mostrar índice" : "Ocultar";
+      }
+    }
+
+    function updateCountdownBadge() {
+      const badge = document.getElementById("countdown-badge");
+      if (!badge) return;
+      const now = new Date();
+      const month = now.getMonth();
+      const date = now.getDate();
+      if (month === 11 && date >= 16 && date <= 24) {
+        badge.textContent = `✨ Hoy es Día ${date - 15} de la Novena`;
+        badge.style.display = "inline-block";
+      } else if (month === 11 && date < 16) {
+        const diff = 16 - date;
+        badge.textContent = diff === 1 ? "⏳ Mañana inicia la Novena (16 dic)" : `⏳ Faltan ${diff} días para la Novena`;
+        badge.style.display = "inline-block";
+      } else if (month === 11 && date === 25) {
+        badge.textContent = "🎄 ¡Feliz Navidad!";
+        badge.style.display = "inline-block";
+      } else {
+        badge.style.display = "none";
+      }
     }
 
     function renderHeroAndVelitas() {
@@ -1193,12 +1333,15 @@
 
       grid.querySelectorAll(".velita-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
-          state.day = parseInt(btn.dataset.day, 10);
+          const newDay = parseInt(btn.dataset.day, 10);
+          if (newDay !== state.day) resetDayBeads();
+          state.day = newDay;
           state.tvPage = 0;
           history.replaceState(null, "", `#dia-${state.day}`);
           renderAll();
         });
       });
+      updateCountdownBadge();
     }
 
     function renderStepsBar() {
@@ -1242,7 +1385,7 @@
         <div class="audio-bar" style="flex-direction:column; align-items:stretch;">
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
             <div class="audio-bar-controls">
-              <button class="btn ${playingThis ? "btn-primary" : ""}" id="btn-play-melody" data-mkey="${melodyKey}">
+              <button class="btn ${playingThis ? "btn-primary" : ""}" id="btn-play-melody" data-mkey="${melodyKey}" data-mlabel="${escapeHtml(melodyLabel)}">
                 ${playingThis ? "⏸ Pausar melodía" : "🎶 " + melodyLabel}
               </button>
               <button class="btn ${audioEngine.maracasOn ? "btn-primary" : ""}" id="btn-toggle-maracas">
@@ -1253,9 +1396,9 @@
                 <input type="file" id="input-custom-audio" data-mkey="${melodyKey}" accept="audio/*" style="display:none;" />
               </label>
               ${ytUrl ? `<a class="btn btn-yt" href="${ytUrl}" target="_blank" rel="noopener">▶️ Cantada (YouTube)</a>` : ""}
-              ${anyActive ? `<button class="btn" id="btn-stop-audio">⏹ Detener</button>` : ""}
+              <button class="btn" id="btn-stop-audio" style="display:${anyActive ? "inline-flex" : "none"};">⏹ Detener</button>
             </div>
-            <div class="audio-status">
+            <div class="audio-status" id="audio-status-box">
               ${anyActive ? `<span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span> Sonando en vivo` : "🔇 Audio listo"}
             </div>
           </div>
@@ -1429,11 +1572,11 @@
         const isLit = state.litDays.includes(state.day);
         bodyHtml = `
           <div class="reading-meta">
-            <div><div class="step-kicker">Día ${d.day} · ${d.date} · Paso 7 de 8</div><h2 class="reading-title">6. Gesto del día y Compartir en Familia</h2></div>
+            <div><div class="step-kicker">Día ${d.day} · ${d.date} · Paso 7 de 8</div><h2 class="reading-title">7. Gesto del día y Compartir en Familia</h2></div>
             <button class="btn ${isLit ? "" : "btn-primary"}" id="btn-finish-day">${isLit ? "✅ Velita del Día " + d.day + " encendida" : "🕯️ Marcar Día " + d.day + " rezado"}</button>
           </div>
           <div class="pastoral-grid">
-            <div class="pastoral-box"><h4>🤝 6. Gesto concreto del día</h4><p>${d.gesto}</p></div>
+            <div class="pastoral-box"><h4>🤝 Gesto concreto del día</h4><p>${d.gesto}</p></div>
             <div class="pastoral-box"><h4>🌟 Dinámica para los Niños</h4><p>${d.dinamicaNinos}</p></div>
             <div class="pastoral-box"><h4>🕯️ Signo contemplado hoy</h4><p>${d.signo}</p></div>
             <div class="pastoral-box"><h4>✨ Lema para recordar</h4><p><strong>«${d.lema}»</strong></p></div>
@@ -1455,16 +1598,19 @@
 
       const isFirst = state.stepIdx === 0;
       const isLast = state.stepIdx === STEPS.length - 1;
+      const pct = Math.round(((state.stepIdx + 1) / STEPS.length) * 100);
+      const progressBarHtml = `<div class="reading-progress-track" aria-hidden="true"><div class="reading-progress-fill" style="width:${pct}%;"></div></div>`;
       const footerHtml = `
         <div class="nav-footer">
           <button class="btn" id="btn-prev-step" ${isFirst ? "disabled" : ""}>← Paso anterior</button>
-          <span style="font-size:0.84rem; color:var(--muted);">Día ${d.day} · ${step.label}</span>
+          <span style="font-size:0.84rem; color:var(--muted);">Día ${d.day} · Paso ${state.stepIdx + 1}/${STEPS.length}</span>
           ${isLast
             ? `<button class="btn btn-primary" id="btn-next-day">${state.day < 9 ? `Ir al Día ${state.day + 1} →` : "✨ ¡Feliz Navidad!"}</button>`
             : `<button class="btn btn-primary" id="btn-next-step">Siguiente paso →</button>`}
-        </div>`;
+        </div>
+        <div class="swipe-hint">👆 Desliza a izquierda o derecha para cambiar de paso</div>`;
 
-      card.innerHTML = bodyHtml + footerHtml;
+      card.innerHTML = progressBarHtml + bodyHtml + footerHtml;
       bindCardEvents();
     }
 
@@ -1476,7 +1622,7 @@
       if (nextBtn) nextBtn.addEventListener("click", () => { if (state.stepIdx < STEPS.length - 1) { state.stepIdx++; state.tvPage = 0; renderStepsBar(); renderReadingCard(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
       if (nextDayBtn) nextDayBtn.addEventListener("click", () => {
         if (!state.litDays.includes(state.day)) { state.litDays.push(state.day); savePrefs(); }
-        if (state.day < 9) { state.day++; state.stepIdx = 0; state.tvPage = 0; history.replaceState(null, "", `#dia-${state.day}`); renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+        if (state.day < 9) { resetDayBeads(); state.day++; state.stepIdx = 0; state.tvPage = 0; history.replaceState(null, "", `#dia-${state.day}`); renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); }
         else renderHeroAndVelitas();
       });
 
@@ -1588,6 +1734,74 @@
       applyThemeAndFont();
     });
     document.getElementById("btn-wa").addEventListener("click", shareWhatsApp);
+
+    document.getElementById("btn-toggle-index").addEventListener("click", () => {
+      state.indexCollapsed = !state.indexCollapsed;
+      applyThemeAndFont();
+    });
+
+    document.getElementById("btn-fullscreen").addEventListener("click", async () => {
+      try {
+        if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
+        else await document.exitFullscreen();
+      } catch (_) {}
+    });
+
+    async function toggleWakeLock() {
+      if (!("wakeLock" in navigator)) {
+        alert("Tu navegador no soporta mantener la pantalla fija automáticamente.");
+        return;
+      }
+      try {
+        if (state.wakeLockOn && state.wakeLockSentinel) {
+          await state.wakeLockSentinel.release();
+          state.wakeLockSentinel = null;
+          state.wakeLockOn = false;
+        } else {
+          state.wakeLockSentinel = await navigator.wakeLock.request("screen");
+          state.wakeLockOn = true;
+          state.wakeLockSentinel.addEventListener("release", () => {
+            state.wakeLockSentinel = null;
+            if (document.visibilityState === "visible") {
+              state.wakeLockOn = false;
+              applyThemeAndFont();
+            }
+          });
+        }
+      } catch (_) {
+        state.wakeLockOn = false;
+      }
+      applyThemeAndFont();
+    }
+    document.getElementById("btn-wakelock").addEventListener("click", toggleWakeLock);
+    document.addEventListener("visibilitychange", async () => {
+      if (state.wakeLockOn && document.visibilityState === "visible" && "wakeLock" in navigator) {
+        try { state.wakeLockSentinel = await navigator.wakeLock.request("screen"); } catch (_) {}
+      }
+    });
+
+    // Navegación por deslizamiento (swipe) en móvil sobre la tarjeta de lectura
+    let touchStartX = 0, touchStartY = 0;
+    const readingCardEl = document.getElementById("reading-card");
+    readingCardEl.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    readingCardEl.addEventListener("touchend", (e) => {
+      if (!e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 75 && Math.abs(dy) < 55) {
+        if (dx < 0) {
+          const nextP = document.getElementById("tv-next") || document.getElementById("gozo-next") || document.getElementById("btn-next-step");
+          if (nextP && !nextP.disabled) nextP.click();
+        } else {
+          const prevP = document.getElementById("tv-prev") || document.getElementById("gozo-prev") || document.getElementById("btn-prev-step");
+          if (prevP && !prevP.disabled) prevP.click();
+        }
+      }
+    }, { passive: true });
 
     window.addEventListener("keydown", (e) => {
       if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
