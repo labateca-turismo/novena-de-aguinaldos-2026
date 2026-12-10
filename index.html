@@ -466,6 +466,127 @@
     .swipe-hint { display: none; font-size: 0.74rem; color: var(--muted); text-align: center; margin-top: 8px; }
     @media (max-width: 640px) { .swipe-hint { display: block; } }
 
+    /* Ilustración por sección dentro de la tarjeta de lectura */
+    .section-photo-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin: 0 0 16px;
+      aspect-ratio: 16 / 5.4;
+      min-height: 145px;
+      max-height: 245px;
+      background: #0b1630;
+    }
+    .section-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .section-photo-caption {
+      position: absolute;
+      left: 10px;
+      bottom: 8px;
+      background: rgba(11, 18, 32, 0.78);
+      color: #fef3c7;
+      border: 1px solid rgba(245, 185, 66, 0.45);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Reproductor de video YouTube incrustado */
+    .yt-embed-wrap {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .yt-embed-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #000;
+      margin-top: 8px;
+    }
+    .yt-embed-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Panel flotante de percusión (Maracas + Pandereta) */
+    .floating-perc-dock {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 60;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+      padding: 10px 12px;
+      max-width: calc(100vw - 32px);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .floating-perc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .floating-perc-dock.minimized .floating-perc-head { margin-bottom: 0; }
+    .floating-perc-dock.minimized .floating-perc-body { display: none; }
+    .floating-perc-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .floating-perc-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .floating-perc-vol {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .floating-perc-vol input[type="range"] {
+      flex: 1;
+      accent-color: var(--gold);
+      min-width: 100px;
+    }
+    .btn-hit-flash {
+      animation: hitPop 0.16s ease;
+    }
+    @keyframes hitPop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); box-shadow: 0 0 14px rgba(245, 185, 66, 0.7); }
+      100% { transform: scale(1); }
+    }
+    @media print {
+      .floating-perc-dock, .yt-embed-wrap { display: none !important; }
+    }
+
     .fixed-prayer-card {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -667,9 +788,33 @@
     <!-- PASTORAL NOTE -->
     <footer class="pastoral-note">
       🕊️ <strong>Criterio pastoral (Conferencia Episcopal de Colombia):</strong> <em>«La corona, la Novena, el pesebre y el árbol están al servicio de la contemplación. Vividos así, no nos alejan del altar: nos llevan a él.»</em><br/>
-      <strong>Audio 100% offline:</strong> las melodías de los villancicos, el cántico de los Gozos y las maracas se generan en vivo desde la propia app sin consumir datos.
+      <strong>Audio 100% offline + video incrustado:</strong> melodías polifónicas descargadas en la app, maracas clásicas, maracas reales, pandereta y videos cantados de YouTube integrados.
     </footer>
   </div>
+
+  <!-- PANEL FLOTANTE DE PERCUSIÓN NAVIDEÑA (SIEMPRE ACCESIBLE EN GOZOS Y VILLANCICOS) -->
+  <aside class="floating-perc-dock" id="floating-perc-dock" aria-label="Panel flotante de maracas y pandereta">
+    <div class="floating-perc-head">
+      <span class="floating-perc-title">🪇 Percusión navideña</span>
+      <div style="display:flex; gap:5px; align-items:center;">
+        <button class="btn" id="float-btn-stop" style="padding:3px 7px; font-size:0.72rem; display:none;" title="Silenciar percusión">⏹</button>
+        <button class="btn" id="float-btn-min" style="padding:3px 8px; font-size:0.72rem;" title="Plegar o expandir panel">▾</button>
+      </div>
+    </div>
+    <div class="floating-perc-body">
+      <div class="floating-perc-btns">
+        <button class="btn" id="float-btn-maracas" title="Maracas clásicas con mayor volumen">🥁 Maracas</button>
+        <button class="btn" id="float-btn-maracas-real" title="Maracas artesanales realistas (semillas en totumo)">🪇 Maracas reales</button>
+        <button class="btn" id="float-btn-pandereta" title="Pandereta realista con cascabeles y parche">🪘 Pandereta</button>
+        <button class="btn btn-primary" id="float-btn-tap" title="Toca este botón al ritmo de los Gozos">✋ ¡Golpe!</button>
+      </div>
+      <div class="floating-perc-vol">
+        <span>🔊 Volumen</span>
+        <input type="range" id="float-vol-slider" min="40" max="180" value="130" aria-label="Volumen de percusión" />
+        <span id="float-vol-val">130%</span>
+      </div>
+    </div>
+  </aside>
 
   <script>
     // =========================================================================
@@ -718,9 +863,16 @@
 
     const SCENE_IMAGES = {
       espera: "assets/pesebre_espera.jpg",
+      anunciacion: "assets/anunciacion_maria.jpg",
+      visitacion: "assets/visitacion_isabel.jpg",
+      sanjose: "assets/san_jose_sueno.jpg",
       camino: "assets/camino_belen.jpg",
+      paz: "assets/paz_belen.jpg",
+      humildad: "assets/humildad_belen.jpg",
+      pastores: "assets/pastores_noche.jpg",
       familia: "assets/sagrada_familia.jpg",
-      navidad: "assets/nino_jesus.jpg"
+      navidad: "assets/nino_jesus.jpg",
+      gozos: "assets/gozos_familia.jpg"
     };
 
     const DAYS = [
@@ -744,7 +896,7 @@
         ]
       },
       {
-        day: 2, date: "17 de diciembre", image: SCENE_IMAGES.espera, villancicoInicial: 2,
+        day: 2, date: "17 de diciembre", image: SCENE_IMAGES.anunciacion, villancicoInicial: 2,
         lema: "Con María decimos sí a la paz de Dios.",
         signo: "Una flor fresca o una ramita verde colocada junto a la imagen de la Virgen María, símbolo de su corazón disponible y fecundo ante la Palabra.",
         scriptureRef: "Lucas 1, 30-31.38",
@@ -763,7 +915,7 @@
         ]
       },
       {
-        day: 3, date: "18 de diciembre", image: SCENE_IMAGES.espera, villancicoInicial: 3,
+        day: 3, date: "18 de diciembre", image: SCENE_IMAGES.visitacion, villancicoInicial: 3,
         lema: "Quien lleva a Jesús se pone en camino.",
         signo: "Un pequeño canasto o una tela extendida al pie del pesebre, donde la familia deposita hoy un alimento no perecedero o un detalle para compartir con quien lo necesite.",
         scriptureRef: "Lucas 1, 39-42",
@@ -782,7 +934,7 @@
         ]
       },
       {
-        day: 4, date: "19 de diciembre", image: SCENE_IMAGES.camino, villancicoInicial: 1,
+        day: 4, date: "19 de diciembre", image: SCENE_IMAGES.sanjose, villancicoInicial: 1,
         lema: "Dios sostiene con ternura a cada hogar.",
         signo: "Unas llaves de la casa colocadas frente a la imagen de San José, confiándole el cuidado, el trabajo honesto y la protección de todas las familias.",
         scriptureRef: "Mateo 1, 20-21.24",
@@ -820,7 +972,7 @@
         ]
       },
       {
-        day: 6, date: "21 de diciembre", image: SCENE_IMAGES.camino, villancicoInicial: 0,
+        day: 6, date: "21 de diciembre", image: SCENE_IMAGES.paz, villancicoInicial: 0,
         lema: "Abre tu casa al Príncipe de la Paz.",
         signo: "Una cinta blanca o una pequeña paloma de papel colocada en el centro del pesebre, símbolo del compromiso familiar por desarmar las palabras y construir paz.",
         scriptureRef: "Isaías 9, 5-6",
@@ -839,7 +991,7 @@
         ]
       },
       {
-        day: 7, date: "22 de diciembre", image: SCENE_IMAGES.camino, villancicoInicial: 3,
+        day: 7, date: "22 de diciembre", image: SCENE_IMAGES.humildad, villancicoInicial: 3,
         lema: "En la humildad brilla la grandeza humana.",
         signo: "Un puñado de paja, heno o un pequeño cuenco con agua limpia junto al pesebre, recordando la sencillez de la creación y la humildad que Dios elige para nacer.",
         scriptureRef: "Miqueas 5, 1.3-4",
@@ -858,7 +1010,7 @@
         ]
       },
       {
-        day: 8, date: "23 de diciembre", image: SCENE_IMAGES.familia, villancicoInicial: 4,
+        day: 8, date: "23 de diciembre", image: SCENE_IMAGES.pastores, villancicoInicial: 4,
         lema: "Despiertos en la noche para anunciar la alegría.",
         signo: "Unas pequeñas campanas, maracas o instrumentos caseros junto al pesebre, signo del gozo compartido que los pastores llevaron por toda la región.",
         scriptureRef: "Lucas 2, 8-11",
@@ -972,14 +1124,23 @@
 
     const CROSS_REFS = [{"day": 1, "citasCruzadas": [{"ref": "Éxodo 40, 34-35", "texto": "La nube cubrió la Tienda del Encuentro, y la gloria del Señor llenó la Morada.", "vinculo": "En el Antiguo Testamento Dios habitaba en la Tienda; en Jesús pone su morada entre nosotros."}, {"ref": "Filipenses 2, 6-7", "texto": "El cual, siendo de condición divina, se despojó de sí mismo tomando la condición de esclavo, haciéndose semejante a los hombres.", "vinculo": "Revela la humildad infinita con la que el Hijo eterno asume nuestra humanidad."}], "explicacionCruzada": "Cuando san Juan dice que la Palabra se hizo carne y habitó entre nosotros, evoca la Tienda del Encuentro del Éxodo donde resplandecía la gloria de Dios. Ahora, esa gloria ya no se queda detrás de un velo ni en un templo lejano, sino que se acerca en la fragilidad de un Niño. Como enseña san Pablo a los Filipenses, Dios se abaja por amor para compartir nuestra vida cotidiana y convertir cada hogar en un lugar donde Él quiere habitar."}, {"day": 2, "citasCruzadas": [{"ref": "Isaías 7, 14", "texto": "Mirad: la virgen está encinta y da a luz un hijo, y le pondrá por nombre Enmanuel, que significa «Dios con nosotros».", "vinculo": "Profecía del Antiguo Testamento que se cumple plenamente en el «sí» de María."}, {"ref": "Gálatas 4, 4-5", "texto": "Cuando llegó la plenitud de los tiempos, envió Dios a su Hijo, nacido de mujer, para rescatar a los que estaban bajo la ley.", "vinculo": "Muestra que la maternidad de María abre la hora definitiva de nuestra salvación."}], "explicacionCruzada": "El anuncio del ángel Gabriel en Nazaret enlaza siglos de espera con el cumplimiento de la promesa de Isaías: el Enmanuel viene al mundo gracias a la disponibilidad de una joven humilde. Al decir «hágase en mí según tu palabra», María inaugura la plenitud de los tiempos de la que habla san Pablo. Su confianza enseña a nuestras familias que Dios sigue haciendo maravillas cuando le abrimos el corazón sin miedo."}, {"day": 3, "citasCruzadas": [{"ref": "2 Samuel 6, 9.14", "texto": "¿Cómo va a entrar en mi casa el arca del Señor? [...] Y David danzaba con todas sus fuerzas ante el Señor.", "vinculo": "Prefigura a María como nueva Arca de la Alianza, ante cuya llegada salta de gozo Juan Bautista."}, {"ref": "Romanos 12, 10.15", "texto": "Amaos cordialmente unos a otros; estimaos en más cada uno a los otros. [...] Alegraos con los que se alegran.", "vinculo": "Refleja el espíritu de servicio y alegría compartida que María lleva a casa de Isabel."}], "explicacionCruzada": "La escena de la Visitación recuerda el día en que el rey David recibió el Arca de la Alianza con saltos de júbilo: ahora María es el Arca viva que lleva al mismo Dios en su seno, y el pequeño Juan salta de alegría al reconocerlo. Al mismo tiempo, su viaje apresurado hacia la montaña encarna el amor servicial que san Pablo pide a los cristianos. Llevar a Jesús en el corazón siempre nos impulsa a visitar, servir y alegrar a los demás."}, {"day": 4, "citasCruzadas": [{"ref": "Génesis 45, 7", "texto": "Dios me envió delante de vosotros para aseguraros la supervivencia en la tierra y conservaros la vida.", "vinculo": "El antiguo José, hombre de sueños y protector de su familia, prefigura a san José, custodio del Salvador."}, {"ref": "Hebreos 11, 8", "texto": "Por la fe, Abrahán, al ser llamado por Dios, obedeció y salió para el lugar que había de recibir en herencia, sin saber a dónde iba.", "vinculo": "Ilumina la fe silenciosa de José, que confía y actúa de inmediato ante la voz de Dios."}], "explicacionCruzada": "San José hereda el espíritu del patriarca José de Egipto, a quien Dios guiaba en sueños para salvar a los suyos, y camina con la misma fe obediente de Abrahán. Aunque no comprende de golpe todo el misterio, despierta y cumple fielmente lo que el ángel le confía, acogiendo a María y al Niño. Su ejemplo habla con fuerza a padres y familias: la verdadera grandeza está en cuidar con ternura y confiar en Dios incluso en la incertidumbre."}, {"day": 5, "citasCruzadas": [{"ref": "1 Samuel 16, 1", "texto": "Llena tu cuerno de aceite y ponte en camino; te envío a casa de Jesé, el de Belén, porque entre sus hijos me he elegido un rey.", "vinculo": "Recuerda que Belén es la ciudad del rey David, de cuya descendencia nace el Mesías."}, {"ref": "Hebreos 13, 14", "texto": "Porque no tenemos aquí una ciudad permanente, sino que andamos buscando la futura.", "vinculo": "Nos invita a caminar con María y José como peregrinos de esperanza hacia el Reino de Dios."}], "explicacionCruzada": "El camino de Nazaret a Belén no es un simple desplazamiento obligado por un censo, sino el cumplimiento silencioso de la historia de la salvación que comenzó en la ciudad de David. En medio del cansancio y la incertidumbre del viaje, María y José nos recuerdan la enseñanza de la carta a los Hebreos: somos peregrinos en busca de la patria definitiva. Cada paso que damos en familia con paciencia y fe nos acerca más al encuentro con Cristo."}, {"day": 6, "citasCruzadas": [{"ref": "Salmo 72 (71), 7-8", "texto": "En sus días florezca la justicia y la paz hasta que falte la luna; domine de mar a mar.", "vinculo": "Oración mesiánica que anuncia un reinado universal fundado en la justicia y la paz."}, {"ref": "Efesios 2, 14", "texto": "Porque él es nuestra paz: el que de los dos pueblos hizo uno, derribando el muro que los separaba, la enemistad.", "vinculo": "Confirma que Jesucristo es en persona el Príncipe de la Paz prometido por Isaías."}], "explicacionCruzada": "El profeta Isaías y el Salmo 72 soñaban con un rey distinto a los poderosos de este mundo, cuyo trono se sostuviera en la justicia y en una paz sin fin. San Pablo nos revela que esa promesa tiene un rostro concreto: Jesús mismo es nuestra paz, capaz de derribar los muros del rencor y la división. En esta Novena, acoger al Príncipe de la Paz significa dejarnos reconciliar y sembrar serenidad en nuestra casa y nuestra comunidad."}, {"day": 7, "citasCruzadas": [{"ref": "1 Samuel 16, 7", "texto": "Dios no ve como los hombres, que ven la apariencia; el Señor ve el corazón.", "vinculo": "Muestra la mirada constante de Dios en la Escritura: valorar la sencillez del corazón."}, {"ref": "1 Corintios 1, 27", "texto": "Ha escogido Dios lo débil del mundo para confundir lo fuerte.", "vinculo": "Confirma que la elección de la pequeña Belén anuncia el estilo humilde del Evangelio."}], "explicacionCruzada": "La profecía de Miqueas sobre Belén, pequeña entre los clanes de Judá, refleja la misma lógica que Dios mostró al elegir al joven pastor David mirando su corazón y que san Pablo celebra en Corinto. El Señor no busca palacios ni apariencias deslumbrantes para manifestar su grandeza, sino corazones sencillos y disponibles. Esta Palabra consuela a cada familia: por humilde o pequeña que parezca nuestra realidad, en ella puede nacer la luz de Dios."}, {"day": 8, "citasCruzadas": [{"ref": "Ezequiel 34, 11-12", "texto": "Yo mismo buscaré a mis ovejas y cuidaré de ellas. Como un pastor cuida de su rebaño, así cuidaré yo de mis ovejas.", "vinculo": "Promesa de Dios como Pastor cercano que hoy se anuncia primero a pastores humildes."}, {"ref": "Juan 10, 11.14", "texto": "Yo soy el buen Pastor. El buen pastor da la vida por las ovejas [...] Yo conozco a las mías, y las mías me conocen.", "vinculo": "Identifica al Niño anunciado en Belén como el Buen Pastor que entrega su vida por nosotros."}], "explicacionCruzada": "No es casualidad que la gran alegría del nacimiento de Jesús sea anunciada en plena noche a unos pastores que cuidaban su rebaño. Con ellos se cumple la promesa de Ezequiel: Dios mismo viene a buscar y cuidar a su pueblo, revelándose en el Niño que un día se llamará el Buen Pastor en el Evangelio de Juan. Quienes velan, trabajan con humildad y mantienen el corazón atento son los primeros en escuchar la Buena Noticia del cielo."}, {"day": 9, "citasCruzadas": [{"ref": "Isaías 1, 3", "texto": "Conoce el buey a su amo, y el asno el pesebre de su dueño; Israel no me conoce, mi pueblo no comprende.", "vinculo": "Da un profundo sentido al pesebre: el Señor se hace cercano para que sepamos reconocerlo."}, {"ref": "2 Corintios 8, 9", "texto": "Conocéis la gracia de nuestro Señor Jesucristo, el cual, siendo rico, se hizo pobre por vosotros para enriqueceros con su pobreza.", "vinculo": "Ilumina el misterio de la Nochebuena: la pobreza del pesebre es la mayor riqueza del amor de Dios."}], "explicacionCruzada": "Al contemplar al Niño envuelto en pañales y acostado en un pesebre, la profecía de Isaías nos invita a reconocer en ese signo humilde a nuestro verdadero Dueño y alimento de vida. San Pablo nos ayuda a comprender el canto de gloria de los ángeles: Dios se hizo pobre en Belén para llenarnos con la riqueza de su gracia y su paz. En esta Nochebuena, el pesebre nos enseña que la verdadera gloria de Dios brilla en el amor sencillo que se entrega sin medida."}];
 
-    const SUNG_YT_URLS = [
-      "https://www.youtube.com/results?search_query=Tutaina+villancico+colombiano+cantado+completo",
-      "https://www.youtube.com/results?search_query=Campana+sobre+campana+villancico+cantado+completo",
-      "https://www.youtube.com/results?search_query=Los+peces+en+el+rio+villancico+cantado+completo",
-      "https://www.youtube.com/results?search_query=Anton+Tiruriruriru+villancico+cantado+completo",
-      "https://www.youtube.com/results?search_query=Mi+Burrito+Sabanero+villancico+cantado+completo"
+    const SUNG_YT_VIDEOS = [
+      { id: "WI2-bvd0mxM", title: "Tutaina (Cantado)", url: "https://www.youtube.com/watch?v=WI2-bvd0mxM" },
+      { id: "XfwOm-EP0Qs", title: "Campana sobre campana (Cantado)", url: "https://www.youtube.com/watch?v=XfwOm-EP0Qs" },
+      { id: "Vzim9SJI3jY", title: "Los peces en el río (Cantado)", url: "https://www.youtube.com/watch?v=Vzim9SJI3jY" },
+      { id: "hvFgLesxdTg", title: "Antón Tiruriruriru (Cantado)", url: "https://www.youtube.com/watch?v=hvFgLesxdTg" },
+      { id: "lJawRaON8h0", title: "Mi Burrito Sabanero (Cantado)", url: "https://www.youtube.com/watch?v=lJawRaON8h0" }
     ];
-    const GOZOS_YT_URL = "https://www.youtube.com/results?search_query=Gozos+novena+de+aguinaldos+ven+a+nuestras+almas+cantados";
+    const GOZOS_YT_VIDEO = { id: "FYFqpn3qUPg", title: "Gozos de la Novena (TeleVID)", url: "https://www.youtube.com/watch?v=FYFqpn3qUPg" };
+
+    const AUDIO_TRACKS = {
+      "gozos": "assets/audio/gozos.wav",
+      "carol-0": "assets/audio/tutaina.wav",
+      "carol-1": "assets/audio/campana.wav",
+      "carol-2": "assets/audio/peces.wav",
+      "carol-3": "assets/audio/anton.wav",
+      "carol-4": "assets/audio/burrito.wav"
+    };
 
     const STEPS = [
       { id: "villancico_ini", label: "1. Villancico inicial", kind: "day" },
@@ -993,28 +1154,40 @@
     ];
 
     // =========================================================================
-    // MOTOR MUSICAL CÁLIDO OFFLINE (WEB AUDIO API: MELODÍA + MARACAS)
+    // MOTOR MUSICAL CÁLIDO OFFLINE (MELODÍA + MARACAS + MARACAS REALES + PANDERETA)
     // =========================================================================
     const audioEngine = {
       ctx: null,
       melodyTimer: null,
       maracaTimer: null,
-      melodyPlaying: null, // "gozos" | "carol-0" .. "carol-4" | null
+      realMaracaTimer: null,
+      panderetaTimer: null,
+      melodyPlaying: null,
       maracasOn: false,
+      realMaracasOn: false,
+      panderetaOn: false,
+      percVolume: 1.3,
       noteIdx: 0,
       maracaStep: 0,
+      realMaracaStep: 0,
+      panderetaStep: 0,
       noiseBuffer: null,
+      longNoiseBuffer: null,
 
       ensureCtx() {
         if (!this.ctx) {
           const AC = window.AudioContext || window.webkitAudioContext;
           this.ctx = new AC();
-          const sampleRate = this.ctx.sampleRate;
-          const length = Math.floor(sampleRate * 0.12);
-          const buffer = this.ctx.createBuffer(1, length, sampleRate);
-          const data = buffer.getChannelData(0);
-          for (let i = 0; i < length; i++) data[i] = Math.random() * 2 - 1;
-          this.noiseBuffer = buffer;
+          const sr = this.ctx.sampleRate;
+          const makeNoise = (sec) => {
+            const len = Math.floor(sr * sec);
+            const buf = this.ctx.createBuffer(1, len, sr);
+            const d = buf.getChannelData(0);
+            for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+            return buf;
+          };
+          this.noiseBuffer = makeNoise(0.14);
+          this.longNoiseBuffer = makeNoise(0.32);
         }
         if (this.ctx.state === "suspended") this.ctx.resume();
       },
@@ -1034,14 +1207,14 @@
         oscBass.frequency.setValueAtTime(freq * 0.5, now);
 
         gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(0.14, now + 0.025);
-        gain.gain.exponentialRampToValueAtTime(0.06, now + durSec * 0.55);
+        gain.gain.exponentialRampToValueAtTime(0.24, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.10, now + durSec * 0.55);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + durSec * 0.96);
 
         const g2 = this.ctx.createGain();
-        g2.gain.value = 0.22;
+        g2.gain.value = 0.24;
         const gBass = this.ctx.createGain();
-        gBass.gain.value = 0.28;
+        gBass.gain.value = 0.30;
         osc1.connect(gain);
         osc2.connect(g2);
         g2.connect(gain);
@@ -1049,14 +1222,11 @@
         gBass.connect(gain);
         gain.connect(this.ctx.destination);
 
-        osc1.start(now);
-        osc2.start(now);
-        oscBass.start(now);
-        osc1.stop(now + durSec);
-        osc2.stop(now + durSec);
-        oscBass.stop(now + durSec);
+        osc1.start(now); osc2.start(now); oscBass.start(now);
+        osc1.stop(now + durSec); osc2.stop(now + durSec); oscBass.stop(now + durSec);
       },
 
+      // Maracas clásicas (volumen reforzado)
       playMaracaHit(accent) {
         if (!this.ctx || !this.noiseBuffer) return;
         const now = this.ctx.currentTime;
@@ -1066,19 +1236,119 @@
         const filter = this.ctx.createBiquadFilter();
         filter.type = "bandpass";
         filter.frequency.value = accent ? 5400 : 4200;
-        filter.Q.value = 1.8;
+        filter.Q.value = 1.6;
 
         const gain = this.ctx.createGain();
-        const peak = accent ? 0.14 : 0.075;
+        const peak = (accent ? 0.52 : 0.30) * this.percVolume;
         gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(peak, now + 0.012);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + (accent ? 0.095 : 0.065));
+        gain.gain.exponentialRampToValueAtTime(Math.min(1.0, peak), now + 0.010);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + (accent ? 0.10 : 0.07));
 
-        src.connect(filter);
-        filter.connect(gain);
-        gain.connect(this.ctx.destination);
-        src.start(now);
-        src.stop(now + 0.11);
+        src.connect(filter); filter.connect(gain); gain.connect(this.ctx.destination);
+        src.start(now); src.stop(now + 0.12);
+      },
+
+      // Maracas artesanales realistas (semillas en totumo: doble capa granulado + cuerpo hueco)
+      playRealisticMaracaHit(accent) {
+        if (!this.ctx || !this.noiseBuffer) return;
+        const now = this.ctx.currentTime;
+        const vol = this.percVolume;
+
+        // Capa 1: semillas finas (rattle agudo con ataque progresivo natural)
+        const s1 = this.ctx.createBufferSource();
+        s1.buffer = this.noiseBuffer;
+        const hp = this.ctx.createBiquadFilter();
+        hp.type = "highpass";
+        hp.frequency.value = accent ? 5800 : 4800;
+        const bp = this.ctx.createBiquadFilter();
+        bp.type = "bandpass";
+        bp.frequency.value = accent ? 7600 : 6400;
+        bp.Q.value = 1.2;
+        const g1 = this.ctx.createGain();
+        const peak1 = Math.min(1.0, (accent ? 0.62 : 0.36) * vol);
+        g1.gain.setValueAtTime(0.001, now);
+        g1.gain.exponentialRampToValueAtTime(peak1 * 0.45, now + 0.012);
+        g1.gain.exponentialRampToValueAtTime(peak1, now + 0.026);
+        g1.gain.exponentialRampToValueAtTime(0.0001, now + (accent ? 0.115 : 0.08));
+        s1.connect(hp); hp.connect(bp); bp.connect(g1); g1.connect(this.ctx.destination);
+        s1.start(now); s1.stop(now + 0.13);
+
+        // Capa 2: resonancia de totumo/madera (cuerpo cálido)
+        const s2 = this.ctx.createBufferSource();
+        s2.buffer = this.noiseBuffer;
+        const gourd = this.ctx.createBiquadFilter();
+        gourd.type = "bandpass";
+        gourd.frequency.value = accent ? 1650 : 1350;
+        gourd.Q.value = 3.2;
+        const g2 = this.ctx.createGain();
+        const peak2 = Math.min(0.85, (accent ? 0.34 : 0.18) * vol);
+        g2.gain.setValueAtTime(0.001, now);
+        g2.gain.exponentialRampToValueAtTime(peak2, now + 0.018);
+        g2.gain.exponentialRampToValueAtTime(0.0001, now + 0.075);
+        s2.connect(gourd); gourd.connect(g2); g2.connect(this.ctx.destination);
+        s2.start(now); s2.stop(now + 0.09);
+      },
+
+      // Pandereta realista (parche cálido en acento + cascabeles metálicos brillantes)
+      playPanderetaHit(accent) {
+        if (!this.ctx || !this.longNoiseBuffer) return;
+        const now = this.ctx.currentTime;
+        const vol = this.percVolume;
+
+        // 1) Golpe de mano sobre el parche (solo en acentos fuertes)
+        if (accent) {
+          const osc = this.ctx.createOscillator();
+          const gDrum = this.ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(165, now);
+          osc.frequency.exponentialRampToValueAtTime(78, now + 0.09);
+          gDrum.gain.setValueAtTime(0.001, now);
+          gDrum.gain.exponentialRampToValueAtTime(Math.min(0.95, 0.55 * vol), now + 0.006);
+          gDrum.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
+          osc.connect(gDrum); gDrum.connect(this.ctx.destination);
+          osc.start(now); osc.stop(now + 0.13);
+        }
+
+        // 2) Sonajas / cascabeles metálicos (ruido filtrado + parciales metálicos inarmónicos)
+        const jSrc = this.ctx.createBufferSource();
+        jSrc.buffer = this.longNoiseBuffer;
+        const jHp = this.ctx.createBiquadFilter();
+        jHp.type = "highpass";
+        jHp.frequency.value = 6200;
+        const jPeak = this.ctx.createBiquadFilter();
+        jPeak.type = "peaking";
+        jPeak.frequency.value = 9200;
+        jPeak.gain.value = 8;
+        const gJingle = this.ctx.createGain();
+        const dur = accent ? 0.24 : 0.13;
+        const pJ = Math.min(1.0, (accent ? 0.56 : 0.30) * vol);
+        gJingle.gain.setValueAtTime(0.001, now);
+        gJingle.gain.exponentialRampToValueAtTime(pJ, now + 0.008);
+        gJingle.gain.exponentialRampToValueAtTime(pJ * 0.45, now + 0.045);
+        gJingle.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        jSrc.connect(jHp); jHp.connect(jPeak); jPeak.connect(gJingle); gJingle.connect(this.ctx.destination);
+        jSrc.start(now); jSrc.stop(now + dur + 0.02);
+
+        // 3) Brillo metálico resonante de las chapas de la pandereta
+        const metalFreqs = accent ? [5780, 7640, 10250] : [6420, 8910];
+        metalFreqs.forEach((mf, idx) => {
+          const mOsc = this.ctx.createOscillator();
+          const mGain = this.ctx.createGain();
+          mOsc.type = "triangle";
+          mOsc.frequency.setValueAtTime(mf + (Math.random() * 60 - 30), now);
+          const mp = Math.min(0.35, (accent ? 0.11 : 0.06) * vol / (idx + 1));
+          mGain.gain.setValueAtTime(0.0001, now);
+          mGain.gain.exponentialRampToValueAtTime(mp, now + 0.005);
+          mGain.gain.exponentialRampToValueAtTime(0.0001, now + (accent ? 0.19 : 0.09));
+          mOsc.connect(mGain); mGain.connect(this.ctx.destination);
+          mOsc.start(now); mOsc.stop(now + 0.21);
+        });
+      },
+
+      playManualHit() {
+        this.ensureCtx();
+        this.playPanderetaHit(true);
+        this.playRealisticMaracaHit(true);
       },
 
       startMelody(key, songObj) {
@@ -1124,7 +1394,7 @@
         } else {
           this.maracasOn = true;
           this.maracaStep = 0;
-          const stepMs = 190; // Ritmo cálido de aguinaldo en 6/8
+          const stepMs = 190;
           const pattern = [1, 0, 1, 2, 0, 1];
           const run = () => {
             if (!this.maracasOn) return;
@@ -1144,9 +1414,76 @@
         this.maracaTimer = null;
       },
 
+      toggleRealMaracas() {
+        this.ensureCtx();
+        if (this.realMaracasOn) {
+          this.stopRealMaracas();
+        } else {
+          this.realMaracasOn = true;
+          this.realMaracaStep = 0;
+          const stepMs = 185;
+          const pattern = [2, 1, 1, 2, 0, 1];
+          const run = () => {
+            if (!this.realMaracasOn) return;
+            const hit = pattern[this.realMaracaStep % pattern.length];
+            if (hit > 0) this.playRealisticMaracaHit(hit === 2);
+            this.realMaracaStep++;
+            this.realMaracaTimer = setTimeout(run, stepMs);
+          };
+          run();
+        }
+        updateAudioBarUI();
+      },
+
+      stopRealMaracas() {
+        this.realMaracasOn = false;
+        if (this.realMaracaTimer) clearTimeout(this.realMaracaTimer);
+        this.realMaracaTimer = null;
+      },
+
+      togglePandereta() {
+        this.ensureCtx();
+        if (this.panderetaOn) {
+          this.stopPandereta();
+        } else {
+          this.panderetaOn = true;
+          this.panderetaStep = 0;
+          const stepMs = 190;
+          const pattern = [2, 0, 1, 1, 2, 1];
+          const run = () => {
+            if (!this.panderetaOn) return;
+            const hit = pattern[this.panderetaStep % pattern.length];
+            if (hit > 0) this.playPanderetaHit(hit === 2);
+            this.panderetaStep++;
+            this.panderetaTimer = setTimeout(run, stepMs);
+          };
+          run();
+        }
+        updateAudioBarUI();
+      },
+
+      stopPandereta() {
+        this.panderetaOn = false;
+        if (this.panderetaTimer) clearTimeout(this.panderetaTimer);
+        this.panderetaTimer = null;
+      },
+
+      anyPercActive() {
+        return this.maracasOn || this.realMaracasOn || this.panderetaOn;
+      },
+
+      stopPercussion() {
+        this.stopMaracas();
+        this.stopRealMaracas();
+        this.stopPandereta();
+        updateAudioBarUI();
+      },
+
       stopAll() {
         this.stopMelody();
         this.stopMaracas();
+        this.stopRealMaracas();
+        this.stopPandereta();
         const nativeAudio = document.getElementById("native-sung-audio");
         if (nativeAudio && !nativeAudio.paused) nativeAudio.pause();
         updateAudioBarUI();
@@ -1154,27 +1491,50 @@
     };
 
     function updateAudioBarUI() {
+      const anyPerc = audioEngine.anyPercActive();
       const playBtn = document.getElementById("btn-play-melody");
       const maracasBtn = document.getElementById("btn-toggle-maracas");
+      const realMaracasBtn = document.getElementById("btn-toggle-real-maracas");
+      const panderetaBtn = document.getElementById("btn-toggle-pandereta");
       const statusEl = document.getElementById("audio-status-box");
       const stopBtn = document.getElementById("btn-stop-audio");
-      if (!playBtn) return;
-      const mkey = playBtn.dataset.mkey;
-      const label = playBtn.dataset.mlabel || "Melodía";
-      const playingThis = audioEngine.melodyPlaying === mkey;
-      const anyActive = playingThis || audioEngine.maracasOn;
-      playBtn.classList.toggle("btn-primary", playingThis);
-      playBtn.textContent = playingThis ? "⏸ Pausar melodía" : "🎶 " + label;
-      if (maracasBtn) {
-        maracasBtn.classList.toggle("btn-primary", audioEngine.maracasOn);
-        maracasBtn.textContent = audioEngine.maracasOn ? "🥁 Maracas: Activas" : "🥁 Activar maracas";
+
+      if (playBtn) {
+        const mkey = playBtn.dataset.mkey;
+        const label = playBtn.dataset.mlabel || "Melodía";
+        const playingThis = audioEngine.melodyPlaying === mkey;
+        const anyActive = playingThis || anyPerc;
+        playBtn.classList.toggle("btn-primary", playingThis);
+        playBtn.textContent = playingThis ? "⏸ Pausar sintetizador" : "🎹 " + label;
+        if (maracasBtn) {
+          maracasBtn.classList.toggle("btn-primary", audioEngine.maracasOn);
+          maracasBtn.textContent = audioEngine.maracasOn ? "🥁 Maracas: Sí" : "🥁 Maracas";
+        }
+        if (realMaracasBtn) {
+          realMaracasBtn.classList.toggle("btn-primary", audioEngine.realMaracasOn);
+          realMaracasBtn.textContent = audioEngine.realMaracasOn ? "🪇 M. Reales: Sí" : "🪇 M. Reales";
+        }
+        if (panderetaBtn) {
+          panderetaBtn.classList.toggle("btn-primary", audioEngine.panderetaOn);
+          panderetaBtn.textContent = audioEngine.panderetaOn ? "🪘 Pandereta: Sí" : "🪘 Pandereta";
+        }
+        if (stopBtn) stopBtn.style.display = anyActive ? "inline-flex" : "none";
+        if (statusEl) {
+          statusEl.innerHTML = anyActive
+            ? `<span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span> Sonando en vivo`
+            : "🔇 Audio listo";
+        }
       }
-      if (stopBtn) stopBtn.style.display = anyActive ? "inline-flex" : "none";
-      if (statusEl) {
-        statusEl.innerHTML = anyActive
-          ? `<span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span> Sonando en vivo`
-          : "🔇 Audio listo";
-      }
+
+      // Sincronizar panel flotante de percusión
+      const fM = document.getElementById("float-btn-maracas");
+      const fR = document.getElementById("float-btn-maracas-real");
+      const fP = document.getElementById("float-btn-pandereta");
+      const fS = document.getElementById("float-btn-stop");
+      if (fM) fM.classList.toggle("btn-primary", audioEngine.maracasOn);
+      if (fR) fR.classList.toggle("btn-primary", audioEngine.realMaracasOn);
+      if (fP) fP.classList.toggle("btn-primary", audioEngine.panderetaOn);
+      if (fS) fS.style.display = anyPerc ? "inline-flex" : "none";
     }
 
     function resetDayBeads() {
@@ -1196,7 +1556,8 @@
       tempIntentions: [],
       indexCollapsed: false,
       wakeLockOn: false,
-      wakeLockSentinel: null
+      wakeLockSentinel: null,
+      ytEmbedOpen: {}
     };
 
     function loadPrefs() {
@@ -1377,35 +1738,63 @@
       return `<div class="prayer-text">${paragraphs.map((p) => `<p>${p}</p>`).join("")}</div>`;
     }
 
-    function renderAudioPlayerBar(melodyKey, melodyLabel, ytUrl) {
+    function renderSectionPhoto(src, caption) {
+      return `
+        <figure class="section-photo-wrap">
+          <img src="${src}" alt="${escapeHtml(caption)}" loading="lazy" />
+          <figcaption class="section-photo-caption">${escapeHtml(caption)}</figcaption>
+        </figure>`;
+    }
+
+    function renderAudioPlayerBar(melodyKey, melodyLabel, ytVideoObj) {
       const playingThis = audioEngine.melodyPlaying === melodyKey;
-      const anyActive = playingThis || audioEngine.maracasOn;
+      const anyActive = playingThis || audioEngine.anyPercActive();
       const customSrc = state.customAudioUrls[melodyKey] || "";
+      const builtInSrc = AUDIO_TRACKS[melodyKey] || "";
+      const activeAudioSrc = customSrc || builtInSrc;
+      const videoOpen = !!state.ytEmbedOpen[melodyKey];
       return `
         <div class="audio-bar" style="flex-direction:column; align-items:stretch;">
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
             <div class="audio-bar-controls">
               <button class="btn ${playingThis ? "btn-primary" : ""}" id="btn-play-melody" data-mkey="${melodyKey}" data-mlabel="${escapeHtml(melodyLabel)}">
-                ${playingThis ? "⏸ Pausar melodía" : "🎶 " + melodyLabel}
+                ${playingThis ? "⏸ Pausar sintetizador" : "🎹 " + melodyLabel}
               </button>
               <button class="btn ${audioEngine.maracasOn ? "btn-primary" : ""}" id="btn-toggle-maracas">
-                ${audioEngine.maracasOn ? "🥁 Maracas: Activas" : "🥁 Activar maracas"}
+                ${audioEngine.maracasOn ? "🥁 Maracas: Sí" : "🥁 Maracas"}
               </button>
-              <label class="btn" title="Cargar un archivo MP3 o M4A cantado desde tu dispositivo para reproducirlo aquí mismo">
-                📁 Cargar MP3 cantado
+              <button class="btn ${audioEngine.realMaracasOn ? "btn-primary" : ""}" id="btn-toggle-real-maracas">
+                ${audioEngine.realMaracasOn ? "🪇 M. Reales: Sí" : "🪇 M. Reales"}
+              </button>
+              <button class="btn ${audioEngine.panderetaOn ? "btn-primary" : ""}" id="btn-toggle-pandereta">
+                ${audioEngine.panderetaOn ? "🪘 Pandereta: Sí" : "🪘 Pandereta"}
+              </button>
+              <label class="btn" title="Reemplazar por un MP3/M4A cantado desde tu dispositivo">
+                📁 Otro MP3
                 <input type="file" id="input-custom-audio" data-mkey="${melodyKey}" accept="audio/*" style="display:none;" />
               </label>
-              ${ytUrl ? `<a class="btn btn-yt" href="${ytUrl}" target="_blank" rel="noopener">▶️ Cantada (YouTube)</a>` : ""}
+              ${ytVideoObj ? `<button class="btn btn-yt" id="btn-toggle-yt" data-mkey="${melodyKey}">${videoOpen ? "🔽 Ocultar video" : "🎬 Ver video cantado"}</button>` : ""}
               <button class="btn" id="btn-stop-audio" style="display:${anyActive ? "inline-flex" : "none"};">⏹ Detener</button>
             </div>
             <div class="audio-status" id="audio-status-box">
               ${anyActive ? `<span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span> Sonando en vivo` : "🔇 Audio listo"}
             </div>
           </div>
-          ${customSrc ? `
+          ${activeAudioSrc ? `
             <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border);">
-              <div style="font-size:0.78rem; color:var(--gold); margin-bottom:4px;">🎤 Audio cantado cargado en el reproductor:</div>
-              <audio id="native-sung-audio" controls autoplay src="${customSrc}" style="width:100%; height:38px;"></audio>
+              <div style="font-size:0.78rem; color:var(--gold); margin-bottom:4px;">${customSrc ? "🎤 Tu MP3 cantado cargado:" : "🎵 Melodía instrumental descargada (100% offline):"}</div>
+              <audio id="native-sung-audio" controls loop ${customSrc ? "autoplay" : ""} src="${activeAudioSrc}" style="width:100%; height:38px;"></audio>
+            </div>
+          ` : ""}
+          ${ytVideoObj && videoOpen ? `
+            <div class="yt-embed-wrap">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; font-size:0.8rem; color:var(--gold);">
+                <span>🎬 <strong>Video incrustado:</strong> ${escapeHtml(ytVideoObj.title)}</span>
+                <a href="${ytVideoObj.url}" target="_blank" rel="noopener" style="color:var(--muted); font-size:0.76rem;">Abrir en YouTube ↗</a>
+              </div>
+              <div class="yt-embed-frame">
+                <iframe src="https://www.youtube-nocookie.com/embed/${ytVideoObj.id}?rel=0" title="${escapeHtml(ytVideoObj.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+              </div>
             </div>
           ` : ""}
         </div>`;
@@ -1428,8 +1817,9 @@
             </div>
             <span class="step-kicker">✝️ En el nombre del Padre, del Hijo y del Espíritu Santo</span>
           </div>
+          ${renderSectionPhoto(SCENE_IMAGES.gozos, `Villancico inicial · «${initCarol.title}»`)}
           <div class="rubric">🎵 <strong>Inicio festivo del Día ${d.day}:</strong> Cantemos juntos para disponer el corazón ante el pesebre.</div>
-          ${renderAudioPlayerBar(mKey, `Melodía «${initCarol.title}»`, SUNG_YT_URLS[d.villancicoInicial])}
+          ${renderAudioPlayerBar(mKey, `Melodía «${initCarol.title}»`, SUNG_YT_VIDEOS[d.villancicoInicial])}
           <details class="collapsible" id="init-carol-details" style="margin:0;" ${state.initCarolOpen || audioEngine.melodyPlaying === mKey || state.customAudioUrls[mKey] ? "open" : ""}>
             <summary>📜 Letra completa de «${initCarol.title}» (se despliega automáticamente al reproducir) <span>▾</span></summary>
             <div class="carol-lyrics" style="margin-top:10px;">${initCarol.lyrics}</div>
@@ -1442,6 +1832,7 @@
               <h2 class="reading-title">2. Oración para todos los días</h2>
             </div>
           </div>
+          ${renderSectionPhoto(SCENE_IMAGES.familia, "Sagrada Familia · Oración para todos los días")}
           ${renderParagraphs(PRAYERS.todosLosDias)}
           <div class="fixed-prayer-card">
             <h4>Gloria al Padre (se reza 3 veces)</h4>
@@ -1460,6 +1851,7 @@
             </div>
           </div>
           <h3 style="margin:0 0 8px; color:var(--gold); font-size:1.08rem;">Oración a la Santísima Virgen</h3>
+          ${renderSectionPhoto(SCENE_IMAGES.anunciacion, "Santísima Virgen María · Madre del Sí confiado")}
           ${renderParagraphs(PRAYERS.virgen)}
           <div class="fixed-prayer-card">
             <h4>Avemaría (se reza 3 veces)</h4>
@@ -1470,6 +1862,7 @@
             </div>
           </div>
           <h3 style="margin:22px 0 8px; color:var(--gold); font-size:1.08rem;">Oración al Niño Jesús</h3>
+          ${renderSectionPhoto(SCENE_IMAGES.navidad, "Divino Niño Jesús en el pesebre")}
           ${renderParagraphs(PRAYERS.ninoJesus)}
           <div class="closing-invocation">✨ ${PRAYERS.cierreNinoJesus} ✨</div>
           <div class="intentions-box">
@@ -1492,6 +1885,7 @@
               <h2 class="reading-title">4. Oración a San José</h2>
             </div>
           </div>
+          ${renderSectionPhoto(SCENE_IMAGES.sanjose, "San José · Custodio fiel de la Sagrada Familia")}
           ${renderParagraphs(PRAYERS.sanJose)}
           <div class="fixed-prayer-card">
             <h4>Padre Nuestro</h4>
@@ -1516,6 +1910,7 @@
               <h2 class="reading-title">5. Lema, Signo, Palabra de Dios y Meditación</h2>
             </div>
           </div>
+          ${renderSectionPhoto(d.image, `Día ${d.day} (${d.date}) · ${d.lema}`)}
           <div class="pastoral-grid" style="margin-top:0; margin-bottom:14px;">
             <div class="pastoral-box">
               <h4>✨ Lema del día</h4>
@@ -1566,7 +1961,8 @@
             <div><div class="step-kicker">Día ${d.day} · Paso 6 de 8</div><h2 class="reading-title">6. Gozos (Aspiraciones al Niño Jesús)</h2></div>
             <button class="btn ${state.pulseGozos ? "btn-active" : ""}" id="btn-pulse">✨ Pulso visual: ${state.pulseGozos ? "Sí" : "No"}</button>
           </div>
-          ${renderAudioPlayerBar("gozos", "Cántico sencillo (Gozos)", GOZOS_YT_URL)}
+          ${renderSectionPhoto(SCENE_IMAGES.gozos, "Gozos en familia · ¡Ven a nuestras almas, ven no tardes tanto!")}
+          ${renderAudioPlayerBar("gozos", "Cántico sencillo (Gozos)", GOZOS_YT_VIDEO)}
           ${stanzasHtml}`;
       } else if (step.id === "gesto") {
         const isLit = state.litDays.includes(state.day);
@@ -1575,6 +1971,7 @@
             <div><div class="step-kicker">Día ${d.day} · ${d.date} · Paso 7 de 8</div><h2 class="reading-title">7. Gesto del día y Compartir en Familia</h2></div>
             <button class="btn ${isLit ? "" : "btn-primary"}" id="btn-finish-day">${isLit ? "✅ Velita del Día " + d.day + " encendida" : "🕯️ Marcar Día " + d.day + " rezado"}</button>
           </div>
+          ${renderSectionPhoto(d.image, `Gesto y compartir fraterno · Día ${d.day}`)}
           <div class="pastoral-grid">
             <div class="pastoral-box"><h4>🤝 Gesto concreto del día</h4><p>${d.gesto}</p></div>
             <div class="pastoral-box"><h4>🌟 Dinámica para los Niños</h4><p>${d.dinamicaNinos}</p></div>
@@ -1590,9 +1987,10 @@
         const carol = CAROLS[state.carolIdx];
         const mKey = `carol-${state.carolIdx}`;
         bodyHtml = `
-          <div class="reading-meta"><div><div class="step-kicker">Cierre festivo · Paso 8 de 8</div><h2 class="reading-title">Villancicos Tradicionales con Audio</h2></div></div>
+          <div class="reading-meta"><div><div class="step-kicker">Cierre festivo · Paso 8 de 8</div><h2 class="reading-title">8. Villancicos Tradicionales con Audio y Video</h2></div></div>
+          ${renderSectionPhoto(SCENE_IMAGES.gozos, `Cancionero Navideño · «${carol.title}»`)}
           <div class="carol-tabs">${CAROLS.map((c, idx) => `<button class="btn ${idx === state.carolIdx ? "btn-primary" : ""}" data-carol="${idx}">🎵 ${c.title}</button>`).join("")}</div>
-          ${renderAudioPlayerBar(mKey, `Melodía «${carol.title}»`, SUNG_YT_URLS[state.carolIdx])}
+          ${renderAudioPlayerBar(mKey, `Melodía «${carol.title}»`, SUNG_YT_VIDEOS[state.carolIdx])}
           <div class="carol-lyrics">${carol.lyrics}</div>`;
       }
 
@@ -1638,6 +2036,16 @@
       });
       const maracasBtn = document.getElementById("btn-toggle-maracas");
       if (maracasBtn) maracasBtn.addEventListener("click", () => audioEngine.toggleMaracas());
+      const realMaracasBtn = document.getElementById("btn-toggle-real-maracas");
+      if (realMaracasBtn) realMaracasBtn.addEventListener("click", () => audioEngine.toggleRealMaracas());
+      const panderetaBtn = document.getElementById("btn-toggle-pandereta");
+      if (panderetaBtn) panderetaBtn.addEventListener("click", () => audioEngine.togglePandereta());
+      const ytBtn = document.getElementById("btn-toggle-yt");
+      if (ytBtn) ytBtn.addEventListener("click", () => {
+        const mkey = ytBtn.dataset.mkey;
+        state.ytEmbedOpen[mkey] = !state.ytEmbedOpen[mkey];
+        renderReadingCard();
+      });
       const customAudioInput = document.getElementById("input-custom-audio");
       if (customAudioInput) customAudioInput.addEventListener("change", (e) => {
         const file = e.target.files && e.target.files[0];
@@ -1819,7 +2227,33 @@
       navigator.serviceWorker.register("sw.js").catch(() => {});
     }
 
-    loadPrefs(); initStars(); drawStars(); renderAll();
+    // Panel flotante de percusión (siempre activo en pantalla)
+    document.getElementById("float-btn-maracas").addEventListener("click", () => audioEngine.toggleMaracas());
+    document.getElementById("float-btn-maracas-real").addEventListener("click", () => audioEngine.toggleRealMaracas());
+    document.getElementById("float-btn-pandereta").addEventListener("click", () => audioEngine.togglePandereta());
+    document.getElementById("float-btn-stop").addEventListener("click", () => audioEngine.stopPercussion());
+    const floatTapBtn = document.getElementById("float-btn-tap");
+    floatTapBtn.addEventListener("click", () => {
+      audioEngine.playManualHit();
+      floatTapBtn.classList.remove("btn-hit-flash");
+      void floatTapBtn.offsetWidth;
+      floatTapBtn.classList.add("btn-hit-flash");
+    });
+    const floatVolSlider = document.getElementById("float-vol-slider");
+    const floatVolVal = document.getElementById("float-vol-val");
+    floatVolSlider.addEventListener("input", () => {
+      const pct = parseInt(floatVolSlider.value, 10);
+      audioEngine.percVolume = pct / 100;
+      floatVolVal.textContent = `${pct}%`;
+    });
+    const floatDock = document.getElementById("floating-perc-dock");
+    const floatMinBtn = document.getElementById("float-btn-min");
+    floatMinBtn.addEventListener("click", () => {
+      const min = floatDock.classList.toggle("minimized");
+      floatMinBtn.textContent = min ? "▴" : "▾";
+    });
+
+    loadPrefs(); initStars(); drawStars(); renderAll(); updateAudioBarUI();
   </script>
 </body>
 </html>

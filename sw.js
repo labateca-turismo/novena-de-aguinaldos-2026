@@ -1,12 +1,19 @@
-const CACHE_NAME = "novena-aguinaldos-2026-v6";
+const CACHE_NAME = "novena-aguinaldos-2026-v7";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
   "./assets/pesebre_espera.jpg",
+  "./assets/anunciacion_maria.jpg",
+  "./assets/visitacion_isabel.jpg",
+  "./assets/san_jose_sueno.jpg",
   "./assets/camino_belen.jpg",
+  "./assets/paz_belen.jpg",
+  "./assets/humildad_belen.jpg",
+  "./assets/pastores_noche.jpg",
   "./assets/sagrada_familia.jpg",
   "./assets/nino_jesus.jpg",
+  "./assets/gozos_familia.jpg",
   "./assets/icon-192.png",
   "./assets/icon-512.png"
 ];
