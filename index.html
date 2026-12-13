@@ -256,36 +256,172 @@
       backdrop-filter: blur(4px);
     }
 
-    /* 9 Velitas selector */
+    /* 9 Velitas selector + rail móvil pulido + velas SVG */
     .velitas-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-    .velitas-header h2 { margin: 0; font-size: 0.95rem; color: var(--gold); }
-    .velitas-grid { display: grid; grid-template-columns: repeat(9, minmax(56px, 1fr)); gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+    .velitas-header h2 { margin: 0; font-size: 0.95rem; color: var(--gold); display: inline-flex; align-items: center; gap: 6px; }
+    .velitas-rail-wrap { position: relative; display: flex; align-items: center; gap: 4px; }
+    .velitas-scroll-btn {
+      display: none; flex-shrink: 0; width: 28px; height: 64px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--gold);
+      font-size: 1.1rem; font-weight: 700; cursor: pointer; align-items: center; justify-content: center;
+    }
+    .velitas-scroll-btn:hover { border-color: var(--gold); background: var(--gold-soft); }
+    .velitas-grid {
+      flex: 1; display: grid; grid-template-columns: repeat(9, minmax(60px, 1fr)); gap: 6px;
+      overflow-x: auto; padding: 2px 1px 4px; scroll-behavior: smooth;
+      scrollbar-width: none; -ms-overflow-style: none;
+    }
+    .velitas-grid::-webkit-scrollbar { display: none; }
+    @media (max-width: 720px) { .velitas-scroll-btn { display: inline-flex; } }
     .velita-btn {
       background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
-      padding: 8px 4px 6px; cursor: pointer; color: var(--text);
-      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      padding: 7px 4px 6px; cursor: pointer; color: var(--text);
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
       transition: border-color 0.2s, transform 0.15s, background 0.2s;
     }
-    .velita-btn:hover { border-color: var(--gold); }
+    .velita-btn:hover { border-color: var(--gold); transform: translateY(-1px); }
     .velita-btn.current { border-color: var(--gold); background: var(--gold-soft); box-shadow: 0 0 0 1px var(--gold); }
-    .candle-graphic { position: relative; width: 14px; height: 30px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
-    .candle-body { width: 12px; height: 18px; border-radius: 3px 3px 2px 2px; background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 100%); border: 1px solid rgba(0, 0, 0, 0.15); }
-    .velita-btn.lit .candle-body { background: linear-gradient(180deg, #fffbeb 0%, #fde68a 100%); }
-    .candle-flame {
-      width: 8px; height: 11px; border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
-      background: radial-gradient(circle at 50% 70%, #ffffff 0%, #fde047 45%, #f97316 100%);
-      box-shadow: 0 0 10px 3px rgba(251, 191, 36, 0.7);
-      margin-bottom: 1px; opacity: 0; transform: scale(0.4); transition: opacity 0.3s ease, transform 0.3s ease;
-    }
-    .velita-btn.lit .candle-flame { opacity: 1; transform: scale(1); animation: flicker 2.1s ease-in-out infinite alternate; }
+    .candle-svg { width: 22px; height: 32px; display: block; overflow: visible; }
+    .candle-svg .svg-flame { opacity: 0; transform-origin: 11px 11px; transform: scale(0.3); transition: opacity 0.3s ease, transform 0.3s ease; }
+    .candle-svg .svg-glow { opacity: 0; transition: opacity 0.35s ease; }
+    .velita-btn.lit .candle-svg .svg-flame { opacity: 1; transform: scale(1); animation: flicker 2.1s ease-in-out infinite alternate; }
+    .velita-btn.lit .candle-svg .svg-glow { opacity: 0.9; }
+    .velita-btn.lit .candle-svg .svg-wax { fill: #fef3c7; }
     body.stars-off #star-canvas { display: none; }
     @keyframes flicker {
-      0% { transform: scale(1) rotate(-2deg); }
-      50% { transform: scale(1.06, 0.96) rotate(2deg); }
-      100% { transform: scale(0.97, 1.05) rotate(-1deg); }
+      0% { transform: scale(1) rotate(-3deg); }
+      50% { transform: scale(1.08, 0.95) rotate(3deg); }
+      100% { transform: scale(0.96, 1.06) rotate(-1deg); }
     }
     .velita-day { font-size: 0.74rem; font-weight: 700; }
-    .velita-date { font-size: 0.68rem; color: var(--muted); }
+    .velita-date { font-size: 0.67rem; color: var(--muted); }
+    .velita-steps-dots { display: inline-flex; gap: 2px; margin-top: 1px; }
+    .velita-steps-dots i { width: 4px; height: 4px; border-radius: 50%; background: rgba(148, 163, 184, 0.32); display: block; }
+    .velita-steps-dots i.done { background: var(--gold); }
+
+    /* Pesebre interactivo progresivo de 9 días */
+    .pesebre-interactive-card {
+      margin-top: 12px; padding: 12px 14px; border-radius: 14px;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .pesebre-interactive-head {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;
+    }
+    .pesebre-interactive-head h3 { margin: 0; font-size: 0.88rem; color: var(--gold); }
+    .pesebre-svg-wrap {
+      position: relative; width: 100%; border-radius: 12px; overflow: hidden;
+      background: linear-gradient(180deg, #0b1428 0%, #162444 65%, #241c18 100%);
+      border: 1px solid var(--border);
+    }
+    .pesebre-svg { width: 100%; height: auto; display: block; max-height: 210px; }
+    .pesebre-layer {
+      opacity: 0.16; filter: saturate(0.15); transition: opacity 0.45s ease, filter 0.45s ease; cursor: pointer;
+    }
+    .pesebre-layer.lit { opacity: 1; filter: drop-shadow(0 0 8px rgba(245, 185, 66, 0.55)); }
+    .pesebre-layer.current-day { opacity: 0.72; }
+    .pesebre-layer.lit.current-day { opacity: 1; filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.85)); }
+    .pesebre-legend {
+      display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px;
+    }
+    .pesebre-chip {
+      font-size: 0.7rem; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); cursor: pointer; transition: all 0.2s;
+    }
+    .pesebre-chip.lit { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); font-weight: 700; }
+    .pesebre-chip.current { box-shadow: 0 0 0 1px var(--gold); }
+
+    /* Controles rápidos desplegables arriba (sin barra fija) */
+    .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .quick-tools-drawer {
+      display: none; background: var(--surface); border: 1px solid var(--gold);
+      border-radius: 14px; padding: 10px 12px; margin: -6px 0 14px;
+      box-shadow: var(--shadow); animation: fadeUp 0.18s ease;
+    }
+    .quick-tools-drawer.open { display: block; }
+
+    /* Turnos en familia (modal + insignias) */
+    .turn-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: var(--gold-soft); border: 1px solid var(--gold); color: var(--gold);
+      border-radius: 999px; padding: 3px 10px; font-size: 0.76rem; font-weight: 700;
+      margin: 0 0 8px;
+    }
+    .family-modal-backdrop {
+      position: fixed; inset: 0; z-index: 120; background: rgba(6, 10, 20, 0.72);
+      backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .family-modal-backdrop.open { display: flex; }
+    .family-modal {
+      width: min(560px, 100%); max-height: 88vh; overflow-y: auto;
+      background: var(--surface); border: 1.5px solid var(--gold); border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55); padding: 18px 20px;
+    }
+    .family-modal h3 { margin: 0 0 6px; font-family: var(--font-serif); color: var(--gold); font-size: 1.15rem; }
+    .family-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+    .family-member-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--gold-soft); border: 1px solid var(--gold); color: var(--text);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+    }
+    .family-member-pill button {
+      border: none; background: transparent; color: var(--gold); cursor: pointer; font-weight: 700; padding: 0 2px;
+    }
+    .turns-preview {
+      margin-top: 12px; background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 12px; font-size: 0.82rem;
+    }
+    .turns-preview-row {
+      display: flex; justify-content: space-between; gap: 8px; padding: 4px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .turns-preview-row:last-child { border-bottom: none; }
+
+    /* Narrador en voz alta (TTS) */
+    .tts-inline-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+      margin: 8px 0 12px; padding: 7px 10px; border-radius: 11px;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .tts-inline-bar .tts-label { font-size: 0.76rem; color: var(--muted); margin-right: auto; }
+    .tts-reading {
+      box-shadow: 0 0 0 2px var(--gold) inset; border-radius: 12px; transition: box-shadow 0.25s ease;
+    }
+
+    /* Compromiso familiar persistente */
+    .commitment-card {
+      margin-top: 14px; padding: 14px 16px; border-radius: 14px;
+      background: var(--surface-2); border: 1.5px solid var(--gold);
+    }
+    .commitment-card h4 { margin: 0 0 6px; color: var(--gold); font-size: 0.94rem; }
+    .commitment-card textarea {
+      width: 100%; min-height: 72px; resize: vertical; padding: 10px 12px;
+      border-radius: 10px; border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); font-family: var(--font-sans); font-size: 0.92rem; line-height: 1.5;
+    }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
+    .chip-btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      border-radius: 999px; padding: 4px 10px; font-size: 0.75rem; cursor: pointer;
+    }
+    .chip-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Chispas doradas al agitar/tocar percusión */
+    #sparkle-layer {
+      position: fixed; inset: 0; pointer-events: none; z-index: 95; overflow: hidden;
+    }
+    .gold-spark {
+      position: absolute; font-size: 18px; pointer-events: none;
+      animation: sparkleFloat 0.85s ease-out forwards;
+    }
+    @keyframes sparkleFloat {
+      0% { opacity: 1; transform: translate(0, 0) scale(0.7); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.35) rotate(35deg); }
+    }
+    .step-done-mark {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 17px; height: 17px; border-radius: 50%; background: var(--success); color: #052e16;
+      font-size: 0.68rem; font-weight: 800; margin-right: 5px; flex-shrink: 0;
+    }
 
 
     /* Índice ordenado de la Novena */
@@ -511,16 +647,21 @@
       backdrop-filter: blur(4px);
     }
 
-    /* Reproductor de video YouTube incrustado */
+    /* Reproductor de video YouTube incrustado (sin desbordamiento en flexbox) */
     .yt-embed-wrap {
+      display: block;
+      width: 100%;
+      flex: 0 0 auto;
       margin-top: 10px;
       padding-top: 10px;
       border-top: 1px solid var(--border);
     }
     .yt-embed-frame {
       position: relative;
+      display: block;
       width: 100%;
-      aspect-ratio: 16 / 9;
+      height: 0;
+      padding-bottom: 56.25%;
       border-radius: 12px;
       overflow: hidden;
       border: 1px solid var(--border);
@@ -529,17 +670,22 @@
     }
     .yt-embed-frame iframe {
       position: absolute;
-      inset: 0;
+      top: 0;
+      left: 0;
       width: 100%;
       height: 100%;
       border: 0;
+      display: block;
     }
 
-    /* Panel flotante de percusión (Maracas + Pandereta) */
+    /* Panel contextual de percusión (solo en pasos musicales o cuando suena, nunca tapa contenido) */
+    body.perc-visible .app-shell { padding-bottom: 158px; }
+    body.perc-visible.perc-minimized .app-shell { padding-bottom: 86px; }
     .floating-perc-dock {
       position: fixed;
-      right: 16px;
-      bottom: 16px;
+      left: 50%;
+      bottom: 10px;
+      transform: translateX(-50%);
       z-index: 60;
       background: var(--topbar-bg);
       backdrop-filter: blur(14px);
@@ -547,10 +693,13 @@
       border: 1.5px solid var(--gold);
       border-radius: 16px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
-      padding: 10px 12px;
-      max-width: calc(100vw - 32px);
+      padding: 9px 12px;
+      width: min(680px, calc(100vw - 24px));
+      display: none;
       transition: transform 0.2s ease, opacity 0.2s ease;
     }
+    body.perc-visible .floating-perc-dock { display: block; }
+    .floating-perc-dock.minimized { width: auto; left: auto; right: 14px; transform: none; padding: 7px 11px; }
     .floating-perc-head {
       display: flex;
       align-items: center;
@@ -596,7 +745,7 @@
       100% { transform: scale(1); }
     }
     @media print {
-      .floating-perc-dock, .yt-embed-wrap { display: none !important; }
+      .floating-perc-dock, .yt-embed-wrap, .quick-tools-drawer, .family-modal-backdrop, .tts-inline-bar, #sparkle-layer { display: none !important; }
     }
 
     .fixed-prayer-card {
@@ -775,9 +924,10 @@
 </head>
 <body>
   <canvas id="star-canvas" aria-hidden="true"></canvas>
+  <div id="sparkle-layer" aria-hidden="true"></div>
 
   <div class="app-shell">
-    <!-- TOP BAR (solo título limpio, sin quedar fijo al hacer scroll) -->
+    <!-- TOP BAR (no sticky: título limpio + accesos discretos a Turnos y Lectura) -->
     <header class="topbar">
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">⭐</div>
@@ -786,7 +936,27 @@
           <p>Camino de Esperanza y Paz · Pautas CEC y Magisterio del Papa León XIV</p>
         </div>
       </div>
+      <div class="topbar-actions">
+        <button class="btn" id="btn-open-family" title="Repartir turnos de lectura en familia">👨‍👩‍👧‍👦 Turnos</button>
+        <button class="btn" id="btn-quick-tools" aria-expanded="false" title="Abrir controles rápidos de lectura">⚙️ Lectura ▾</button>
+      </div>
     </header>
+
+    <!-- CAJÓN RÁPIDO DE LECTURA (desplegable, 1 toque desde arriba) -->
+    <section class="quick-tools-drawer" id="quick-tools-drawer" aria-label="Controles rápidos de lectura">
+      <div class="controls">
+        <button class="btn" data-proxy-click="btn-mode" id="q-btn-mode">📺 Sala TV</button>
+        <button class="btn" data-proxy-click="btn-theme" id="q-btn-theme">☀️ Papel</button>
+        <button class="btn" data-proxy-click="btn-contrast" id="q-btn-contrast">◐ Contraste</button>
+        <button class="btn" data-proxy-click="btn-wakelock" id="q-btn-wakelock">🔆 Pantalla fija</button>
+        <div class="btn-group" role="group" aria-label="Tamaño de letra rápido">
+          <button class="btn" data-proxy-click="btn-font-dec" aria-label="Reducir letra">A-</button>
+          <button class="btn" data-proxy-click="btn-font-inc" aria-label="Aumentar letra">A+</button>
+        </div>
+        <a class="btn btn-pdf" href="Novena_de_Aguinaldos_2026_Letra_Grande.pdf" download>📄 PDF</a>
+        <button class="btn btn-wa" data-proxy-click="btn-wa">📲 WhatsApp</button>
+      </div>
+    </section>
 
     <!-- ILLUSTRATED SCENE + 9 VELITAS -->
     <section class="hero-card" aria-label="Ilustración del día y selector de los 9 días">
@@ -804,14 +974,35 @@
       </div>
 
       <div class="velitas-header">
-        <h2>🕯️ Elige el día de la Novena (16 al 24 de diciembre)</h2>
+        <h2>
+          <svg width="16" height="20" viewBox="0 0 22 32" aria-hidden="true"><path d="M11 2 C13 6 15 8.5 11 12.5 C7 8.5 9 6 11 2 Z" fill="#f59e0b"/><rect x="7" y="14" width="8" height="15" rx="2" fill="#fde68a"/></svg>
+          Elige el día de la Novena (16 al 24 de diciembre)
+        </h2>
         <div style="display:flex; flex-wrap:wrap; gap:6px;">
           <button class="btn" id="btn-toggle-lit">🕯️ Encender velita</button>
           <button class="btn" id="btn-extinguish-all" title="Apagar todas las velitas">💨 Apagar todas</button>
           <button class="btn" id="btn-toggle-stars" title="Encender o apagar estrellas del fondo">✨ Luces fondo</button>
         </div>
       </div>
-      <div class="velitas-grid" id="velitas-grid" role="tablist" aria-label="Días de la Novena"></div>
+      <div class="velitas-rail-wrap">
+        <button class="velitas-scroll-btn" id="btn-velitas-left" aria-label="Ver días anteriores">‹</button>
+        <div class="velitas-grid" id="velitas-grid" role="tablist" aria-label="Días de la Novena"></div>
+        <button class="velitas-scroll-btn" id="btn-velitas-right" aria-label="Ver días siguientes">›</button>
+      </div>
+
+      <!-- PESEBRE INTERACTIVO DE 9 DÍAS -->
+      <details class="pesebre-interactive-card" id="pesebre-interactive-details" open>
+        <summary style="cursor:pointer; list-style:none;">
+          <div class="pesebre-interactive-head" style="margin-bottom:0;">
+            <h3>🌟 Pesebre interactivo del camino (se ilumina cada día rezado)</h3>
+            <span class="pesebre-badge" id="pesebre-figures-count">0/9 figuras iluminadas · ▾</span>
+          </div>
+        </summary>
+        <div style="margin-top:10px;">
+          <div class="pesebre-svg-wrap" id="pesebre-svg-wrap" aria-label="Pesebre interactivo de 9 días"></div>
+          <div class="pesebre-legend" id="pesebre-legend"></div>
+        </div>
+      </details>
 
       <details class="collapsible" style="margin-top:12px;">
         <summary>⛪ Orientaciones pastorales (Conferencia Episcopal de Colombia y Papa León XIV, 2026) <span>▾</span></summary>
@@ -863,13 +1054,13 @@
     </footer>
   </div>
 
-  <!-- PANEL FLOTANTE DE PERCUSIÓN NAVIDEÑA (SIEMPRE ACCESIBLE EN GOZOS Y VILLANCICOS) -->
-  <aside class="floating-perc-dock" id="floating-perc-dock" aria-label="Panel flotante de maracas y pandereta">
+  <!-- PANEL CONTEXTUAL DE PERCUSIÓN NAVIDEÑA (INICIA COMPACTO EN PASOS MUSICALES) -->
+  <aside class="floating-perc-dock minimized" id="floating-perc-dock" aria-label="Panel de maracas y pandereta">
     <div class="floating-perc-head">
       <span class="floating-perc-title">🪇 Percusión navideña</span>
       <div style="display:flex; gap:5px; align-items:center;">
         <button class="btn" id="float-btn-stop" style="padding:3px 7px; font-size:0.72rem; display:none;" title="Silenciar percusión">⏹</button>
-        <button class="btn" id="float-btn-min" style="padding:3px 8px; font-size:0.72rem;" title="Plegar o expandir panel">▾</button>
+        <button class="btn" id="float-btn-min" style="padding:3px 8px; font-size:0.72rem;" title="Plegar o expandir panel">▴</button>
       </div>
     </div>
     <div class="floating-perc-body">
@@ -878,6 +1069,7 @@
         <button class="btn" id="float-btn-maracas-real" title="Maracas artesanales realistas (semillas en totumo)">🪇 Maracas reales</button>
         <button class="btn" id="float-btn-pandereta" title="Pandereta realista con cascabeles y parche">🪘 Pandereta</button>
         <button class="btn btn-primary" id="float-btn-tap" title="Toca este botón al ritmo de los Gozos">✋ ¡Golpe!</button>
+        <button class="btn" id="float-btn-shake" title="Agita tu celular como maraca o pandereta">📱 Agitar</button>
       </div>
       <div class="floating-perc-vol">
         <span>🔊 Volumen</span>
@@ -886,6 +1078,35 @@
       </div>
     </div>
   </aside>
+
+  <!-- MODAL: MODO REZO EN FAMILIA (REPARTO AUTOMÁTICO DE TURNOS) -->
+  <div class="family-modal-backdrop" id="family-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="family-modal-title">
+    <div class="family-modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <h3 id="family-modal-title">👨‍👩‍👧‍👦 Modo Rezo en Familia — Turnos de lectura</h3>
+        <button class="btn" id="btn-close-family" aria-label="Cerrar">✕</button>
+      </div>
+      <p style="margin:0 0 10px; font-size:0.84rem; color:var(--muted);">
+        Escribe los nombres de quienes rezan hoy y la Novena repartirá automáticamente cada lectura y oración.
+      </p>
+      <div class="intentions-row" style="margin-top:0;">
+        <input type="text" id="family-member-input" placeholder="Ej. Abuela, Papá, Mamá, Sofía..." maxlength="32" />
+        <button class="btn btn-primary" id="btn-add-family-member">Agregar</button>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;">
+        <button class="chip-btn" id="btn-family-preset">⚡ Plantilla: Guía, Lector 1, Lector 2, Niños</button>
+        <button class="chip-btn" id="btn-family-clear">🗑️ Limpiar lista</button>
+        <label style="display:inline-flex; align-items:center; gap:5px; font-size:0.78rem; color:var(--muted); margin-left:auto; cursor:pointer;">
+          <input type="checkbox" id="chk-family-rotate" checked /> Rotar turnos cada día
+        </label>
+      </div>
+      <div class="family-chips" id="family-members-list"></div>
+      <div class="turns-preview" id="family-turns-preview"></div>
+      <div style="display:flex; justify-content:flex-end; margin-top:12px;">
+        <button class="btn btn-primary" id="btn-done-family">✓ Listo, aplicar a la Novena</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     // =========================================================================
@@ -1288,12 +1509,46 @@
       "carol-8": "assets/audio/nochedepaz.wav"
     };
 
+    // Soporta tanto video MP4 local ({ src, vtt, title, transcript }) como YouTube ({ youtubeId, title, transcript })
     const DAY_VIDEOS = {
       1: {
         src: "assets/videos/dia1.mp4",
-        title: "Reflexión bíblica animada · Día 1 (Juan 1, 14)"
+        vtt: "assets/videos/dia1.vtt",
+        title: "Reflexión bíblica animada · Día 1 (Juan 1, 14)",
+        transcript: [
+          "Día 1 · Juan 1, 14: «Y la Palabra se hizo carne, y puso su morada entre nosotros.»",
+          "La gloria de Dios, que habitaba en la Tienda del Encuentro, ya no queda lejos: se acerca en la ternura y humildad de un Niño.",
+          "Al hacerse uno de nosotros, Cristo ilumina la grandeza sagrada de cada persona, desde el abuelo hasta el niño más pequeño.",
+          "Al encender hoy la vela blanca en familia, hagamos de nuestro hogar una casa luminosa donde nadie sea descartado.",
+          "Dios se hace humano para dignificar nuestra vida. ¡Ven a nuestras almas, ven no tardes tanto!"
+        ]
       }
     };
+
+    const PESEBRE_FIGURES = [
+      { day: 1, icon: "⭐", label: "Día 1 · Estrella" },
+      { day: 2, icon: "👼", label: "Día 2 · Ángel" },
+      { day: 3, icon: "💙", label: "Día 3 · María" },
+      { day: 4, icon: "🏮", label: "Día 4 · San José" },
+      { day: 5, icon: "🫏", label: "Día 5 · Burrito" },
+      { day: 6, icon: "🕊️", label: "Día 6 · Paz" },
+      { day: 7, icon: "🐂", label: "Día 7 · Buey y paja" },
+      { day: 8, icon: "🐑", label: "Día 8 · Pastores" },
+      { day: 9, icon: "✨", label: "Día 9 · Niño Jesús" }
+    ];
+
+    const TURN_SLOTS = [
+      { id: "encomienda", label: "1. Oración de Encomienda" },
+      { id: "todos", label: "2a. Oración para todos los días" },
+      { id: "virgen", label: "2b. Oración a la Virgen María" },
+      { id: "sanjose", label: "2c. Oración a San José" },
+      { id: "nino", label: "2d. Oración al Niño Jesús" },
+      { id: "biblia", label: "3a. Lema, Signo y Texto bíblico" },
+      { id: "salmo", label: "3b. Salmo Responsorial (Lector)" },
+      { id: "meditacion", label: "3c. Meditación del día" },
+      { id: "gozos", label: "4. Estrofas de los Gozos" },
+      { id: "gesto", label: "5. Gesto y Dinámica familiar" }
+    ];
 
     const DAILY_PSALMS = [
       {
@@ -1755,6 +2010,7 @@
       if (fR) fR.classList.toggle("btn-primary", audioEngine.realMaracasOn);
       if (fP) fP.classList.toggle("btn-primary", audioEngine.panderetaOn);
       if (fS) fS.style.display = anyPerc ? "inline-flex" : "none";
+      if (typeof updatePercussionVisibility === "function") updatePercussionVisibility();
     }
 
     function resetDayBeads() {
@@ -1764,12 +2020,161 @@
     }
 
     // =========================================================================
+    // PERSISTENCIA DE MP3 PROPIOS (IndexedDB) + NARRADOR DE VOZ (Web Speech API)
+    // =========================================================================
+    const novenaAudioDB = {
+      dbName: "novena_aguinaldos_audio_v1",
+      storeName: "tracks",
+      open() {
+        return new Promise((resolve, reject) => {
+          if (!("indexedDB" in window)) return reject(new Error("Sin IndexedDB"));
+          const req = indexedDB.open(this.dbName, 1);
+          req.onupgradeneeded = () => {
+            if (!req.result.objectStoreNames.contains(this.storeName)) {
+              req.result.createObjectStore(this.storeName, { keyPath: "key" });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      },
+      async save(key, name, blob) {
+        try {
+          const db = await this.open();
+          return await new Promise((resolve, reject) => {
+            const tx = db.transaction(this.storeName, "readwrite");
+            tx.objectStore(this.storeName).put({ key, name, blob });
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => reject(tx.error);
+          });
+        } catch (_) { return false; }
+      },
+      async remove(key) {
+        try {
+          const db = await this.open();
+          return await new Promise((resolve, reject) => {
+            const tx = db.transaction(this.storeName, "readwrite");
+            tx.objectStore(this.storeName).delete(key);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => reject(tx.error);
+          });
+        } catch (_) { return false; }
+      },
+      async loadAll() {
+        try {
+          const db = await this.open();
+          return await new Promise((resolve, reject) => {
+            const tx = db.transaction(this.storeName, "readonly");
+            const req = tx.objectStore(this.storeName).getAll();
+            req.onsuccess = () => resolve(req.result || []);
+            req.onerror = () => reject(req.error);
+          });
+        } catch (_) { return []; }
+      }
+    };
+
+    const speechReader = {
+      activeKey: null,
+      paused: false,
+      supported: "speechSynthesis" in window,
+      pickVoice() {
+        if (!this.supported) return null;
+        const voices = window.speechSynthesis.getVoices() || [];
+        return voices.find((v) => /es[-_]CO/i.test(v.lang))
+          || voices.find((v) => /es[-_](419|MX|PE|AR|VE|CL)/i.test(v.lang))
+          || voices.find((v) => /^es/i.test(v.lang))
+          || null;
+      },
+      stop() {
+        if (this.supported) window.speechSynthesis.cancel();
+        this.activeKey = null;
+        this.paused = false;
+        this.syncUI();
+      },
+      toggle(key, text, targetElId) {
+        if (!this.supported) {
+          alert("Tu navegador no soporta lectura en voz alta automática.");
+          return;
+        }
+        if (this.activeKey === key) {
+          if (this.paused) {
+            window.speechSynthesis.resume();
+            this.paused = false;
+          } else {
+            window.speechSynthesis.pause();
+            this.paused = true;
+          }
+          this.syncUI();
+          return;
+        }
+        this.stop();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "es-CO";
+        utter.rate = state.ttsRate || 0.95;
+        const v = this.pickVoice();
+        if (v) utter.voice = v;
+        this.activeKey = key;
+        this.paused = false;
+        this.targetElId = targetElId || null;
+        utter.onend = () => { this.activeKey = null; this.paused = false; this.syncUI(); };
+        utter.onerror = () => { this.activeKey = null; this.paused = false; this.syncUI(); };
+        window.speechSynthesis.speak(utter);
+        this.syncUI();
+      },
+      syncUI() {
+        document.querySelectorAll(".tts-reading").forEach((el) => el.classList.remove("tts-reading"));
+        document.querySelectorAll("[data-tts-btn]").forEach((btn) => {
+          const k = btn.dataset.ttsBtn;
+          const isThis = this.activeKey === k;
+          btn.classList.toggle("btn-primary", isThis);
+          btn.textContent = isThis ? (this.paused ? "▶ Reanudar voz" : "⏸ Pausar voz") : "🔊 Escuchar";
+        });
+        document.querySelectorAll("[data-tts-stop]").forEach((btn) => {
+          btn.style.display = this.activeKey === btn.dataset.ttsStop ? "inline-flex" : "none";
+        });
+        if (this.activeKey && this.targetElId) {
+          const el = document.getElementById(this.targetElId);
+          if (el) el.classList.add("tts-reading");
+        }
+      }
+    };
+
+    function pauseActiveMedia() {
+      speechReader.stop();
+      document.querySelectorAll("#reading-card audio, #reading-card video").forEach((m) => {
+        try { if (!m.paused) m.pause(); } catch (_) {}
+      });
+    }
+
+    function spawnSparkles(count) {
+      if (prefersReduced) return;
+      const layer = document.getElementById("sparkle-layer");
+      if (!layer) return;
+      const n = count || 8;
+      const cx = window.innerWidth * 0.5;
+      const cy = window.innerHeight * 0.72;
+      const glyphs = ["✨", "⭐", "🎵", "🌟"];
+      for (let i = 0; i < n; i++) {
+        const sp = document.createElement("span");
+        sp.className = "gold-spark";
+        sp.textContent = glyphs[i % glyphs.length];
+        sp.style.left = `${cx + (Math.random() * 140 - 70)}px`;
+        sp.style.top = `${cy + (Math.random() * 40 - 20)}px`;
+        sp.style.setProperty("--dx", `${(Math.random() * 180 - 90).toFixed(0)}px`);
+        sp.style.setProperty("--dy", `${(-70 - Math.random() * 110).toFixed(0)}px`);
+        layer.appendChild(sp);
+        setTimeout(() => sp.remove(), 900);
+      }
+    }
+
+    // =========================================================================
     // ESTADO DE LA APLICACIÓN
     // =========================================================================
     const state = {
       day: 1, stepIdx: 0, tvMode: false, tvPage: 0, paperTheme: false,
       highContrast: false, fontScale: 1, litDays: [], pulseGozos: true,
-      gozoIdx: 0, carolIdx: 0, starsOff: false, initCarolOpen: false, customAudioUrls: {},
+      gozoIdx: 0, carolIdx: 0, starsOff: false, initCarolOpen: false,
+      customAudioUrls: {}, customAudioNames: {},
       gloriaBeads: [false, false, false],
       virgenBeads: [false, false, false],
       joseBeads: [false, false, false],
@@ -1777,7 +2182,13 @@
       indexCollapsed: false,
       wakeLockOn: false,
       wakeLockSentinel: null,
-      ytEmbedOpen: {}
+      ytEmbedOpen: {},
+      completedSteps: {},
+      familyMembers: [],
+      familyRotate: true,
+      familyCommitments: {},
+      shakeEnabled: false,
+      ttsRate: 0.95
     };
 
     function loadPrefs() {
@@ -1787,6 +2198,11 @@
         if (typeof saved.paperTheme === "boolean") state.paperTheme = saved.paperTheme;
         if (typeof saved.highContrast === "boolean") state.highContrast = saved.highContrast;
         if (typeof saved.fontScale === "number") state.fontScale = Math.min(1.45, Math.max(0.85, saved.fontScale));
+        if (saved.completedSteps && typeof saved.completedSteps === "object") state.completedSteps = saved.completedSteps;
+        if (Array.isArray(saved.familyMembers)) state.familyMembers = saved.familyMembers;
+        if (typeof saved.familyRotate === "boolean") state.familyRotate = saved.familyRotate;
+        if (saved.familyCommitments && typeof saved.familyCommitments === "object") state.familyCommitments = saved.familyCommitments;
+        if (typeof saved.ttsRate === "number") state.ttsRate = saved.ttsRate;
       } catch (_) {}
 
       const hashMatch = location.hash.match(/^#dia-([1-9])$/);
@@ -1801,9 +2217,56 @@
       try {
         localStorage.setItem("novena_esperanza_paz_v2", JSON.stringify({
           litDays: state.litDays, paperTheme: state.paperTheme,
-          highContrast: state.highContrast, fontScale: state.fontScale
+          highContrast: state.highContrast, fontScale: state.fontScale,
+          completedSteps: state.completedSteps,
+          familyMembers: state.familyMembers,
+          familyRotate: state.familyRotate,
+          familyCommitments: state.familyCommitments,
+          ttsRate: state.ttsRate
         }));
       } catch (_) {}
+    }
+
+    function markStepDone(dayNum, stepIndex) {
+      const k = String(dayNum);
+      if (!Array.isArray(state.completedSteps[k])) state.completedSteps[k] = [];
+      if (!state.completedSteps[k].includes(stepIndex)) {
+        state.completedSteps[k].push(stepIndex);
+        savePrefs();
+      }
+    }
+
+    function isStepDone(dayNum, stepIndex) {
+      const arr = state.completedSteps[String(dayNum)];
+      return Array.isArray(arr) && arr.includes(stepIndex);
+    }
+
+    function getTurnName(slotId) {
+      if (!state.familyMembers.length) return "";
+      const slotIdx = TURN_SLOTS.findIndex((s) => s.id === slotId);
+      if (slotIdx < 0) return "";
+      const offset = state.familyRotate ? (state.day - 1) : 0;
+      return state.familyMembers[(slotIdx + offset) % state.familyMembers.length];
+    }
+
+    function renderTurnBadge(slotId) {
+      const name = getTurnName(slotId);
+      if (!name) return "";
+      return `<div class="turn-badge">🎙️ Turno de lectura: ${escapeHtml(name)}</div>`;
+    }
+
+    function renderTtsBar(ttsKey, labelText) {
+      if (!speechReader.supported) return "";
+      const rates = [0.85, 0.95, 1.15];
+      return `
+        <div class="tts-inline-bar">
+          <span class="tts-label">🗣️ ${escapeHtml(labelText)}</span>
+          <button class="btn" data-tts-btn="${ttsKey}">🔊 Escuchar</button>
+          <button class="btn" data-tts-stop="${ttsKey}" style="display:none;">⏹ Detener</button>
+          <div class="btn-group" role="group" aria-label="Velocidad de lectura">
+            ${rates.map((r) => `<button class="btn ${Math.abs(state.ttsRate - r) < 0.03 ? "btn-active" : ""}" data-tts-rate="${r}" style="padding:5px 7px; font-size:0.72rem;">${r === 0.95 ? "1×" : r + "×"}</button>`).join("")}
+          </div>
+        </div>`;
     }
 
     // =========================================================================
@@ -1858,12 +2321,157 @@
         wlBtn.classList.toggle("btn-active", state.wakeLockOn);
         wlBtn.textContent = state.wakeLockOn ? "🔆 Pantalla fija: Sí" : "🔆 Pantalla fija";
       }
+      // Sincronizar cajón rápido superior
+      const qMode = document.getElementById("q-btn-mode");
+      const qTheme = document.getElementById("q-btn-theme");
+      const qContrast = document.getElementById("q-btn-contrast");
+      const qWl = document.getElementById("q-btn-wakelock");
+      if (qMode) { qMode.textContent = state.tvMode ? "📱 Móvil" : "📺 Sala TV"; qMode.classList.toggle("btn-active", state.tvMode); }
+      if (qTheme) qTheme.textContent = state.paperTheme ? "🌙 Noche" : "☀️ Papel";
+      if (qContrast) qContrast.classList.toggle("btn-active", state.highContrast);
+      if (qWl) { qWl.classList.toggle("btn-active", state.wakeLockOn); qWl.textContent = state.wakeLockOn ? "🔆 Pantalla fija: Sí" : "🔆 Pantalla fija"; }
+      const famBtn = document.getElementById("btn-open-family");
+      if (famBtn) {
+        famBtn.classList.toggle("btn-active", state.familyMembers.length > 0);
+        famBtn.textContent = state.familyMembers.length > 0 ? `👨‍👩‍👧‍👦 Turnos (${state.familyMembers.length})` : "👨‍👩‍👧‍👦 Turnos";
+      }
       const stepsBar = document.getElementById("steps-bar");
       const idxBtn = document.getElementById("btn-toggle-index");
       if (stepsBar && idxBtn) {
         stepsBar.classList.toggle("collapsed", state.indexCollapsed);
         idxBtn.textContent = state.indexCollapsed ? "Mostrar índice" : "Ocultar";
       }
+      updatePercussionVisibility();
+    }
+
+    function updatePercussionVisibility() {
+      const stepId = STEPS[state.stepIdx] ? STEPS[state.stepIdx].id : "";
+      const isMusicStep = stepId === "villancico_ini" || stepId === "gozos" || stepId === "villancicos";
+      const show = isMusicStep || audioEngine.anyPercActive();
+      document.body.classList.toggle("perc-visible", show);
+      const dock = document.getElementById("floating-perc-dock");
+      document.body.classList.toggle("perc-minimized", !!(dock && dock.classList.contains("minimized")));
+    }
+
+    function renderPesebreInteractive() {
+      const wrap = document.getElementById("pesebre-svg-wrap");
+      const legend = document.getElementById("pesebre-legend");
+      const counter = document.getElementById("pesebre-figures-count");
+      if (!wrap || !legend) return;
+      const cls = (dayNum) => {
+        const lit = state.litDays.includes(dayNum) ? "lit" : "";
+        const cur = state.day === dayNum ? "current-day" : "";
+        return `pesebre-layer ${lit} ${cur}`.trim();
+      };
+      if (counter) counter.textContent = `${state.litDays.length}/9 figuras iluminadas · ▾`;
+      wrap.innerHTML = `
+        <svg class="pesebre-svg" viewBox="0 0 640 205" role="img" aria-label="Pesebre interactivo de los 9 días">
+          <defs>
+            <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95"/>
+              <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="portalWood" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#78350f"/>
+              <stop offset="100%" stop-color="#451a03"/>
+            </linearGradient>
+          </defs>
+          <!-- Colinas y portal base -->
+          <path d="M0 175 Q140 135 320 155 T640 165 L640 205 L0 205 Z" fill="#1e293b"/>
+          <path d="M185 170 L185 95 L320 55 L455 95 L455 170" fill="rgba(69,26,3,0.45)" stroke="url(#portalWood)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Día 1: Estrella de Belén -->
+          <g class="${cls(1)}" data-pday="1">
+            <title>Día 1 · Estrella de Belén</title>
+            <circle cx="320" cy="28" r="28" fill="url(#starGlow)"/>
+            <polygon points="320,6 325,21 340,26 325,31 320,46 315,31 300,26 315,21" fill="#fde047"/>
+            <line x1="320" y1="42" x2="320" y2="122" stroke="#fde047" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
+          </g>
+          <!-- Día 2: Ángel Anunciador -->
+          <g class="${cls(2)}" data-pday="2">
+            <title>Día 2 · Ángel de la Anunciación</title>
+            <path d="M112 52 Q92 38 78 52 Q96 60 112 56 Z" fill="#fef3c7"/>
+            <path d="M128 52 Q148 38 162 52 Q144 60 128 56 Z" fill="#fef3c7"/>
+            <circle cx="120" cy="44" r="8" fill="#fde68a"/>
+            <ellipse cx="120" cy="34" rx="9" ry="2.5" fill="none" stroke="#fbbf24" stroke-width="2"/>
+            <path d="M111 54 L129 54 L135 82 L105 82 Z" fill="#e0f2fe"/>
+          </g>
+          <!-- Día 3: Virgen María -->
+          <g class="${cls(3)}" data-pday="3">
+            <title>Día 3 · Virgen María</title>
+            <circle cx="268" cy="116" r="10" fill="#fde68a"/>
+            <path d="M254 128 Q268 118 282 128 L289 170 L247 170 Z" fill="#2563eb"/>
+            <path d="M258 110 Q268 100 278 110 L284 146 L252 146 Z" fill="#60a5fa" opacity="0.72"/>
+          </g>
+          <!-- Día 4: San José con farol -->
+          <g class="${cls(4)}" data-pday="4">
+            <title>Día 4 · San José con farol</title>
+            <circle cx="374" cy="108" r="10.5" fill="#fde68a"/>
+            <path d="M358 120 Q374 112 390 120 L396 170 L352 170 Z" fill="#92400e"/>
+            <line x1="398" y1="106" x2="398" y2="170" stroke="#d97706" stroke-width="3"/>
+            <circle cx="406" cy="122" r="7" fill="#fef08a"/>
+            <circle cx="406" cy="122" r="14" fill="url(#starGlow)"/>
+          </g>
+          <!-- Día 5: Camino dorado y burrito -->
+          <g class="${cls(5)}" data-pday="5">
+            <title>Día 5 · Camino y Burrito peregrino</title>
+            <path d="M24 195 Q115 178 215 174" fill="none" stroke="#f59e0b" stroke-width="4" stroke-dasharray="6 5" opacity="0.75"/>
+            <ellipse cx="122" cy="162" rx="22" ry="13" fill="#94a3b8"/>
+            <circle cx="145" cy="152" r="9" fill="#cbd5e1"/>
+            <path d="M142 144 L138 131 L146 141 Z M149 144 L154 131 L153 142 Z" fill="#94a3b8"/>
+            <line x1="108" y1="172" x2="108" y2="188" stroke="#64748b" stroke-width="3.5"/>
+            <line x1="134" y1="172" x2="134" y2="188" stroke="#64748b" stroke-width="3.5"/>
+          </g>
+          <!-- Día 6: Paloma y luz de paz -->
+          <g class="${cls(6)}" data-pday="6">
+            <title>Día 6 · Paloma y Príncipe de la Paz</title>
+            <circle cx="320" cy="88" r="24" fill="url(#starGlow)" opacity="0.65"/>
+            <path d="M306 86 Q320 75 335 84 Q324 94 312 92 Z" fill="#ffffff"/>
+            <path d="M316 84 Q324 68 334 74 Q326 83 320 85 Z" fill="#f8fafc"/>
+          </g>
+          <!-- Día 7: Buey y pesebre humilde -->
+          <g class="${cls(7)}" data-pday="7">
+            <title>Día 7 · Buey humilde y paja del pesebre</title>
+            <ellipse cx="478" cy="162" rx="26" ry="15" fill="#b45309"/>
+            <circle cx="452" cy="154" r="10" fill="#d97706"/>
+            <path d="M446 146 Q438 137 444 134 M456 146 Q463 137 458 134" fill="none" stroke="#fef3c7" stroke-width="2.5"/>
+            <path d="M294 170 L346 170 L338 156 L302 156 Z" fill="#a16207" stroke="#fde047" stroke-width="1.5"/>
+          </g>
+          <!-- Día 8: Pastores y ovejas -->
+          <g class="${cls(8)}" data-pday="8">
+            <title>Día 8 · Pastores y ovejas en la noche</title>
+            <circle cx="545" cy="134" r="8" fill="#fde68a"/>
+            <path d="M534 144 L556 144 L560 176 L530 176 Z" fill="#0f766e"/>
+            <path d="M565 130 Q571 124 571 134 L571 176" fill="none" stroke="#fcd34d" stroke-width="2.5"/>
+            <ellipse cx="596" cy="168" rx="14" ry="9" fill="#f8fafc"/>
+            <circle cx="583" cy="165" r="5" fill="#e2e8f0"/>
+          </g>
+          <!-- Día 9: Divino Niño Jesús en el pesebre -->
+          <g class="${cls(9)}" data-pday="9">
+            <title>Día 9 · Nacimiento del Niño Jesús (24 dic)</title>
+            <circle cx="320" cy="150" r="30" fill="url(#starGlow)"/>
+            <ellipse cx="320" cy="154" rx="16" ry="8" fill="#fffbeb"/>
+            <circle cx="320" cy="147" r="7" fill="#fde68a"/>
+            <circle cx="320" cy="147" r="11" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="2 2"/>
+          </g>
+        </svg>`;
+
+      legend.innerHTML = PESEBRE_FIGURES.map((f) => {
+        const lit = state.litDays.includes(f.day);
+        const cur = state.day === f.day;
+        return `<button class="pesebre-chip ${lit ? "lit" : ""} ${cur ? "current" : ""}" data-pday="${f.day}">${f.icon} ${f.label}${lit ? " ✓" : ""}</button>`;
+      }).join("");
+
+      const jumpDay = (el) => {
+        const nd = parseInt(el.dataset.pday, 10);
+        if (!nd) return;
+        pauseActiveMedia();
+        if (nd !== state.day) resetDayBeads();
+        state.day = nd; state.tvPage = 0;
+        history.replaceState(null, "", `#dia-${state.day}`);
+        renderAll();
+      };
+      wrap.querySelectorAll("[data-pday]").forEach((g) => g.addEventListener("click", () => jumpDay(g)));
+      legend.querySelectorAll("[data-pday]").forEach((b) => b.addEventListener("click", () => jumpDay(b)));
     }
 
     function updateCountdownBadge() {
@@ -1904,17 +2512,26 @@
       grid.innerHTML = DAYS.map((item) => {
         const lit = state.litDays.includes(item.day);
         const current = item.day === state.day;
+        const dotsHtml = STEPS.map((_, sIdx) => `<i class="${isStepDone(item.day, sIdx) ? "done" : ""}"></i>`).join("");
         return `
           <button class="velita-btn ${lit ? "lit" : ""} ${current ? "current" : ""}" role="tab" aria-selected="${current}" data-day="${item.day}">
-            <div class="candle-graphic" aria-hidden="true"><div class="candle-flame"></div><div class="candle-body"></div></div>
+            <svg class="candle-svg" viewBox="0 0 22 32" aria-hidden="true">
+              <circle class="svg-glow" cx="11" cy="9" r="9" fill="rgba(251,191,36,0.36)"/>
+              <path class="svg-flame" d="M11 2 C13.5 6.2 15.2 8.6 11 12.6 C6.8 8.6 8.5 6.2 11 2 Z" fill="#f59e0b"/>
+              <path class="svg-flame" d="M11 5.5 C12.4 7.8 13 9.5 11 11.4 C9 9.5 9.6 7.8 11 5.5 Z" fill="#fef9c3"/>
+              <line x1="11" y1="12.5" x2="11" y2="14.5" stroke="#475569" stroke-width="1.3"/>
+              <rect class="svg-wax" x="6.5" y="14.5" width="9" height="15.5" rx="2.5" fill="#cbd5e1" stroke="rgba(15,23,42,0.22)" stroke-width="0.8"/>
+            </svg>
             <span class="velita-day">Día ${item.day}</span>
             <span class="velita-date">${15 + item.day} dic</span>
+            <span class="velita-steps-dots" title="Avance de los 6 pasos">${dotsHtml}</span>
           </button>`;
       }).join("");
 
       grid.querySelectorAll(".velita-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           const newDay = parseInt(btn.dataset.day, 10);
+          pauseActiveMedia();
           if (newDay !== state.day) resetDayBeads();
           state.day = newDay;
           state.tvPage = 0;
@@ -1922,23 +2539,29 @@
           renderAll();
         });
       });
+      renderPesebreInteractive();
       updateCountdownBadge();
     }
 
     function renderStepsBar() {
       const badge = document.getElementById("index-day-badge");
-      if (badge) badge.textContent = `Día ${state.day} (${DAYS[state.day - 1].date})`;
+      if (badge) {
+        const doneCount = (state.completedSteps[String(state.day)] || []).length;
+        badge.textContent = `Día ${state.day} (${DAYS[state.day - 1].date}) · ${doneCount}/6 pasos`;
+      }
       const bar = document.getElementById("steps-bar");
       bar.innerHTML = STEPS.map((s, idx) => {
+        const done = isStepDone(state.day, idx);
         const tag = s.kind === "day"
           ? `<span class="tag-day">Día ${state.day}</span>`
           : (s.kind === "mixed" ? `<span class="tag-day">Día ${state.day} + Fija</span>` : `<span class="tag-fixed">Fija</span>`);
-        return `<button class="index-item ${idx === state.stepIdx ? "active" : ""}" data-step="${idx}"><span>${s.label}</span>${tag}</button>`;
+        return `<button class="index-item ${idx === state.stepIdx ? "active" : ""}" data-step="${idx}"><span style="display:inline-flex;align-items:center;">${done ? `<span class="step-done-mark" title="Paso completado">✓</span>` : ""}${s.label}</span>${tag}</button>`;
       }).join("");
       bar.querySelectorAll(".index-item").forEach((btn) => {
         btn.addEventListener("click", () => {
+          pauseActiveMedia();
           state.stepIdx = parseInt(btn.dataset.step, 10); state.tvPage = 0;
-          renderReadingCard(); renderStepsBar();
+          renderReadingCard(); renderStepsBar(); updatePercussionVisibility();
         });
       });
     }
@@ -2002,7 +2625,10 @@
           </div>
           ${activeAudioSrc ? `
             <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border);">
-              <div style="font-size:0.78rem; color:var(--gold); margin-bottom:4px;">${customSrc ? "🎤 Tu MP3 cantado cargado:" : "🎵 Melodía instrumental descargada (100% offline):"}</div>
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; font-size:0.78rem; color:var(--gold); margin-bottom:4px;">
+                <span>${customSrc ? `🎤 Tu MP3 guardado en este dispositivo${state.customAudioNames[melodyKey] ? ` (${escapeHtml(state.customAudioNames[melodyKey])})` : ""}:` : "🎵 Melodía instrumental descargada (100% offline):"}</span>
+                ${customSrc ? `<button class="btn" id="btn-remove-custom-audio" data-mkey="${melodyKey}" style="padding:3px 8px; font-size:0.72rem;">🗑️ Quitar MP3</button>` : ""}
+              </div>
               <audio id="native-sung-audio" controls loop ${customSrc ? "autoplay" : ""} src="${activeAudioSrc}" style="width:100%; height:38px;"></audio>
             </div>
           ` : ""}
@@ -2024,11 +2650,13 @@
       const card = document.getElementById("reading-card");
       const d = DAYS[state.day - 1];
       const step = STEPS[state.stepIdx];
+      window.__ttsTexts = {};
       let bodyHtml = "";
 
       if (step.id === "villancico_ini") {
         const initCarol = CAROLS[d.villancicoInicial];
         const mKey = `carol-${d.villancicoInicial}`;
+        window.__ttsTexts["encomienda"] = { target: "sec-encomienda", text: "Oración para encomendar la Novena. " + PRAYERS.encomienda.join(" ") };
         bodyHtml = `
           <div class="reading-meta">
             <div>
@@ -2044,12 +2672,18 @@
             <summary>📜 Letra completa de «${initCarol.title}» (se despliega automáticamente al reproducir) <span>▾</span></summary>
             <div class="carol-lyrics" style="margin-top:10px;">${initCarol.lyrics}</div>
           </details>
-          <div class="encomienda-box">
+          <div class="encomienda-box" id="sec-encomienda">
+            ${renderTurnBadge("encomienda")}
             <h3>🙏 Oración para encomendar la Novena</h3>
+            ${renderTtsBar("encomienda", "Escuchar Encomienda en voz alta")}
             <div class="prayer-text">${PRAYERS.encomienda.map((p) => `<p>${p}</p>`).join("")}</div>
           </div>`;
       } else if (step.id === "oraciones_todas") {
         const labels = ["Padre Nuestro", "Avemaría", "Gloria"];
+        window.__ttsTexts["todos"] = { target: "oracion-todos", text: "Oración para todos los días. " + PRAYERS.todosLosDias.join(" ") };
+        window.__ttsTexts["virgen"] = { target: "oracion-virgen", text: "Oración a la Santísima Virgen María. " + PRAYERS.virgen.join(" ") };
+        window.__ttsTexts["sanjose"] = { target: "oracion-sanjose", text: "Oración a San José. " + PRAYERS.sanJose.join(" ") };
+        window.__ttsTexts["nino"] = { target: "oracion-nino", text: "Oración al Niño Jesús. " + PRAYERS.ninoJesus.join(" ") + " " + PRAYERS.cierreNinoJesus };
         bodyHtml = `
           <div class="reading-meta">
             <div>
@@ -2066,8 +2700,10 @@
           </div>
 
           <section id="oracion-todos">
+            ${renderTurnBadge("todos")}
             <h3 style="margin:0 0 8px; font-family:var(--font-serif); color:var(--gold); font-size:1.15rem;">1) Oración para todos los días</h3>
             ${renderSectionPhoto(SCENE_IMAGES.familia, "Sagrada Familia · Oración para todos los días")}
+            ${renderTtsBar("todos", "Escuchar Oración para todos los días")}
             ${renderParagraphs(PRAYERS.todosLosDias)}
             <div class="fixed-prayer-card">
               <h4>Gloria al Padre (se reza 3 veces)</h4>
@@ -2082,8 +2718,10 @@
           <hr class="prayer-divider" />
 
           <section id="oracion-virgen">
+            ${renderTurnBadge("virgen")}
             <h3 style="margin:0 0 8px; font-family:var(--font-serif); color:var(--gold); font-size:1.15rem;">2) Oración a la Santísima Virgen María</h3>
             ${renderSectionPhoto(SCENE_IMAGES.anunciacion, "Santísima Virgen María · Madre del Sí confiado")}
+            ${renderTtsBar("virgen", "Escuchar Oración a la Virgen María")}
             ${renderParagraphs(PRAYERS.virgen)}
             <div class="fixed-prayer-card">
               <h4>Avemaría (se reza 3 veces)</h4>
@@ -2102,8 +2740,10 @@
           <hr class="prayer-divider" />
 
           <section id="oracion-sanjose">
+            ${renderTurnBadge("sanjose")}
             <h3 style="margin:0 0 8px; font-family:var(--font-serif); color:var(--gold); font-size:1.15rem;">3) Oración a San José</h3>
             ${renderSectionPhoto(SCENE_IMAGES.sanjose, "San José · Custodio fiel de la Sagrada Familia")}
+            ${renderTtsBar("sanjose", "Escuchar Oración a San José")}
             ${renderParagraphs(PRAYERS.sanJose)}
             <div class="fixed-prayer-card">
               <h4>Padre Nuestro</h4>
@@ -2125,8 +2765,10 @@
           <hr class="prayer-divider" />
 
           <section id="oracion-nino">
+            ${renderTurnBadge("nino")}
             <h3 style="margin:0 0 8px; font-family:var(--font-serif); color:var(--gold); font-size:1.15rem;">4) Oración al Niño Jesús</h3>
             ${renderSectionPhoto(SCENE_IMAGES.navidad, "Divino Niño Jesús en el pesebre")}
+            ${renderTtsBar("nino", "Escuchar Oración al Niño Jesús")}
             ${renderParagraphs(PRAYERS.ninoJesus)}
             <div class="closing-invocation">✨ ${PRAYERS.cierreNinoJesus} ✨</div>
             <div class="intentions-box">
@@ -2142,6 +2784,15 @@
             </div>
           </section>`;
       } else if (step.id === "dia") {
+        const psObj = DAILY_PSALMS[state.day - 1];
+        window.__ttsTexts["dia-biblia"] = {
+          target: "sec-dia-biblia",
+          text: `Día ${d.day}. Lema: ${d.lema}. Texto bíblico, ${d.scriptureRef}: ${d.scriptureText}. Salmo responsorial, ${psObj.ref}: ${psObj.resp}. ${psObj.verses.replace(/Lector:|Todos:/g, "")}`
+        };
+        window.__ttsTexts["dia-meditacion"] = {
+          target: "sec-dia-meditacion",
+          text: `Meditación del Día ${d.day}. ${d.meditacion.join(" ")}`
+        };
         bodyHtml = `
           <div class="reading-meta">
             <div>
@@ -2150,31 +2801,32 @@
             </div>
           </div>
           ${renderSectionPhoto(d.image, `Día ${d.day} (${d.date}) · ${d.lema}`)}
-          <div class="pastoral-grid" style="margin-top:0; margin-bottom:14px;">
-            <div class="pastoral-box">
-              <img class="pastoral-box-photo" src="${SCENE_IMAGES.lema}" alt="Ilustración del Lema del día" loading="lazy" />
-              <h4>✨ Lema del día</h4>
-              <p><strong>«${d.lema}»</strong></p>
+          <div id="sec-dia-biblia">
+            ${renderTurnBadge("biblia")}
+            <div class="pastoral-grid" style="margin-top:0; margin-bottom:14px;">
+              <div class="pastoral-box">
+                <img class="pastoral-box-photo" src="${SCENE_IMAGES.lema}" alt="Ilustración del Lema del día" loading="lazy" />
+                <h4>✨ Lema del día</h4>
+                <p><strong>«${d.lema}»</strong></p>
+              </div>
+              <div class="pastoral-box">
+                <img class="pastoral-box-photo" src="${SCENE_IMAGES.signo}" alt="Ilustración del Signo del día" loading="lazy" />
+                <h4>🕯️ Signo del día</h4>
+                <p>${d.signo}</p>
+              </div>
             </div>
-            <div class="pastoral-box">
-              <img class="pastoral-box-photo" src="${SCENE_IMAGES.signo}" alt="Ilustración del Signo del día" loading="lazy" />
-              <h4>🕯️ Signo del día</h4>
-              <p>${d.signo}</p>
+            ${renderTtsBar("dia-biblia", "Escuchar Palabra de Dios y Salmo en voz alta")}
+            <div class="scripture-box">
+              <div class="scripture-ref">📖 Texto bíblico del día · ${d.scriptureRef}</div>
+              <p class="scripture-quote">«${d.scriptureText}»</p>
+            </div>
+            <div class="psalm-box">
+              ${renderTurnBadge("salmo")}
+              <h4>🎶 Salmo Responsorial del Día ${d.day} · ${psObj.ref} (a dos coros)</h4>
+              <p class="psalm-resp">R/. ${psObj.resp}</p>
+              <div class="psalm-verses">${psObj.verses.replace(/Lector:/g, "<strong>Lector:</strong>").replace(/Todos:/g, "<strong>Todos:</strong>")}</div>
             </div>
           </div>
-          <div class="scripture-box">
-            <div class="scripture-ref">📖 Texto bíblico del día · ${d.scriptureRef}</div>
-            <p class="scripture-quote">«${d.scriptureText}»</p>
-          </div>
-          ${(() => {
-            const ps = DAILY_PSALMS[state.day - 1];
-            return `
-              <div class="psalm-box">
-                <h4>🎶 Salmo Responsorial del Día ${d.day} · ${ps.ref} (a dos coros)</h4>
-                <p class="psalm-resp">R/. ${ps.resp}</p>
-                <div class="psalm-verses">${ps.verses.replace(/Lector:/g, "<strong>Lector:</strong>").replace(/Todos:/g, "<strong>Todos:</strong>")}</div>
-              </div>`;
-          })()}
           ${d.day === 3 ? `
             <details class="collapsible" open style="margin-bottom:14px;">
               <summary>🕊️ El Magníficat — Cántico bíblico de la Virgen María (Lucas 1, 46-55) <span>▾</span></summary>
@@ -2188,13 +2840,24 @@
           ${(() => {
             const dv = DAY_VIDEOS[d.day];
             if (!dv) return "";
+            const playerHtml = dv.youtubeId
+              ? `<div class="yt-embed-frame"><iframe src="https://www.youtube-nocookie.com/embed/${dv.youtubeId}?rel=0" title="${escapeHtml(dv.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`
+              : `<video controls playsinline preload="metadata" poster="${d.image}" style="width:100%; border-radius:12px; background:#000; border:1px solid var(--border); max-height:460px;">
+                   <source src="${dv.src}" type="video/mp4" />
+                   ${dv.vtt ? `<track kind="subtitles" srclang="es" label="Español" src="${dv.vtt}" default />` : ""}
+                 </video>`;
             return `
               <div class="cross-box" style="border-color:var(--gold);">
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
                   <h4 style="margin:0;">🎬 ${escapeHtml(dv.title)}</h4>
-                  <a class="btn btn-pdf" href="${dv.src}" download style="padding:5px 10px; font-size:0.76rem;">⬇️ Descargar video</a>
+                  ${dv.src ? `<a class="btn btn-pdf" href="${dv.src}" download style="padding:5px 10px; font-size:0.76rem;">⬇️ Descargar video</a>` : ""}
                 </div>
-                <video controls playsinline preload="metadata" poster="${d.image}" src="${dv.src}" style="width:100%; border-radius:12px; background:#000; border:1px solid var(--border); max-height:460px;"></video>
+                ${playerHtml}
+                ${Array.isArray(dv.transcript) && dv.transcript.length ? `
+                  <details class="collapsible" style="margin-top:10px;">
+                    <summary>📝 Ver transcripción y subtítulos del video <span>▾</span></summary>
+                    <div class="prayer-text" style="margin-top:10px; font-size:0.94rem;">${dv.transcript.map((line) => `<p>${escapeHtml(line)}</p>`).join("")}</div>
+                  </details>` : ""}
               </div>`;
           })()}
           ${(() => {
@@ -2214,14 +2877,22 @@
                 <p class="cross-explain"><strong>💡 Explicación bíblica integrada:</strong> ${cr.explicacionCruzada}</p>
               </div>`;
           })()}
-          <h3 style="margin:14px 0 8px; color:var(--gold); font-size:1.05rem;">💭 Meditación del texto bíblico</h3>
-          ${renderParagraphs(d.meditacion)}
+          <div id="sec-dia-meditacion">
+            ${renderTurnBadge("meditacion")}
+            <h3 style="margin:14px 0 8px; color:var(--gold); font-size:1.05rem;">💭 Meditación del texto bíblico</h3>
+            ${renderTtsBar("dia-meditacion", "Escuchar Meditación del Día " + d.day)}
+            ${renderParagraphs(d.meditacion)}
+          </div>
           <details class="collapsible">
             <summary>📜 Leer también la Consideración tradicional del Día ${d.day} <span>▾</span></summary>
             <div class="prayer-text" style="margin-top:12px;">${d.consideracion.map((p) => `<p>${p}</p>`).join("")}</div>
           </details>`;
       } else if (step.id === "gozos") {
         const showSingle = state.tvMode;
+        window.__ttsTexts["gozos-read"] = {
+          target: "sec-gozos-wrap",
+          text: PRAYERS.gozos.map((g, i) => `Estrofa ${i + 1}. ${g}. Ven a nuestras almas, ven no tardes tanto.`).join(" ")
+        };
         const stanzasHtml = showSingle
           ? `<div class="gozo-stanza"><div class="gozo-num">Estrofa ${state.gozoIdx + 1} de ${PRAYERS.gozos.length} · 📖 ${GOZOS_REFS[state.gozoIdx] || ""}</div><div class="prayer-text" style="white-space:pre-line;">${PRAYERS.gozos[state.gozoIdx]}</div></div>
              <div class="gozo-refrain ${state.pulseGozos ? "pulse-on" : ""}">🎶 ¡Ven a nuestras almas, ven no tardes tanto! 🎶</div>
@@ -2233,18 +2904,27 @@
             <div><div class="step-kicker">Día ${d.day} · Paso 4 de 6</div><h2 class="reading-title">4. Gozos (Aspiraciones al Niño Jesús)</h2></div>
             <button class="btn ${state.pulseGozos ? "btn-active" : ""}" id="btn-pulse">✨ Pulso visual: ${state.pulseGozos ? "Sí" : "No"}</button>
           </div>
+          ${renderTurnBadge("gozos")}
           ${renderSectionPhoto(SCENE_IMAGES.gozos, "Gozos en familia · ¡Ven a nuestras almas, ven no tardes tanto!")}
           ${renderAudioPlayerBar("gozos", "Cántico sencillo (Gozos)", GOZOS_YT_VIDEO)}
-          ${stanzasHtml}`;
+          ${renderTtsBar("gozos-read", "Escuchar recitación de los 12 Gozos")}
+          <div id="sec-gozos-wrap">${stanzasHtml}</div>`;
       } else if (step.id === "gesto") {
         const isLit = state.litDays.includes(state.day);
+        const savedCommit = state.familyCommitments[String(d.day)] || "";
+        window.__ttsTexts["gesto-read"] = {
+          target: "sec-gesto-wrap",
+          text: `Gesto concreto del Día ${d.day}: ${d.gesto}. Dinámica para los niños: ${d.dinamicaNinos}.`
+        };
         bodyHtml = `
           <div class="reading-meta">
             <div><div class="step-kicker">Día ${d.day} · ${d.date} · Paso 5 de 6</div><h2 class="reading-title">5. Gesto del día y Compartir en Familia</h2></div>
             <button class="btn ${isLit ? "" : "btn-primary"}" id="btn-finish-day">${isLit ? "✅ Velita del Día " + d.day + " encendida" : "🕯️ Marcar Día " + d.day + " rezado"}</button>
           </div>
+          ${renderTurnBadge("gesto")}
           ${renderSectionPhoto(d.image, `Gesto y compartir fraterno · Día ${d.day}`)}
-          <div class="pastoral-grid">
+          ${renderTtsBar("gesto-read", "Escuchar Gesto y Dinámica del día")}
+          <div class="pastoral-grid" id="sec-gesto-wrap">
             <div class="pastoral-box"><h4>🤝 Gesto concreto del día</h4><p>${d.gesto}</p></div>
             <div class="pastoral-box"><h4>🌟 Dinámica para los Niños</h4><p>${d.dinamicaNinos}</p></div>
             <div class="pastoral-box">
@@ -2255,6 +2935,18 @@
               <img class="pastoral-box-photo" src="${SCENE_IMAGES.lema}" alt="Ilustración del Lema del día" loading="lazy" />
               <h4>✨ Lema para recordar</h4><p><strong>«${d.lema}»</strong></p>
             </div>
+          </div>
+          <div class="commitment-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <h4>✍️ Compromiso o intención familiar del Día ${d.day}</h4>
+              <span id="commitment-saved-badge" style="font-size:0.75rem; color:var(--success);">${savedCommit ? "✓ Guardado en este dispositivo" : "Opcional · se guarda automáticamente"}</span>
+            </div>
+            <div class="chip-row">
+              <button class="chip-btn" data-commit-chip="Dar gracias hoy por nuestra familia y la salud.">🙏 Agradecer en familia</button>
+              <button class="chip-btn" data-commit-chip="Llamar o visitar a un ser querido que nos necesita.">💛 Visitar o llamar</button>
+              <button class="chip-btn" data-commit-chip="Sembrar paz en casa con palabras amables y perdón.">🕊️ Gesto de paz hoy</button>
+            </div>
+            <textarea id="family-commitment-text" placeholder="Escribe aquí el propósito o la intención especial de tu familia para este Día ${d.day}..." maxlength="320">${escapeHtml(savedCommit)}</textarea>
           </div>
           <div class="rubric" style="margin-top:14px;">🍽️ <strong>Compartir fraterno:</strong> Como recuerda la Conferencia Episcopal de Colombia, la música y el compartir (natilla, buñuelos o una mesa sencilla) prolongan la alegría <em>después</em> de la oración.</div>
           <details class="collapsible" ${d.day === 9 ? "open" : ""}>
@@ -2272,7 +2964,7 @@
             </div>
           </details>
           <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
-            <button class="btn btn-wa" id="btn-wa-card">📲 Compartir Día ${d.day} por WhatsApp</button>
+            <button class="btn btn-wa" id="btn-wa-card">📲 Compartir Día ${d.day} e intención por WhatsApp</button>
             <button class="btn" onclick="window.print()">🖨️ Imprimir esta vista</button>
           </div>`;
       } else if (step.id === "villancicos") {
@@ -2295,26 +2987,85 @@
           <button class="btn" id="btn-prev-step" ${isFirst ? "disabled" : ""}>← Paso anterior</button>
           <span style="font-size:0.84rem; color:var(--muted);">Día ${d.day} · Paso ${state.stepIdx + 1}/${STEPS.length}</span>
           ${isLast
-            ? `<button class="btn btn-primary" id="btn-next-day">${state.day < 9 ? `Ir al Día ${state.day + 1} →` : "✨ ¡Feliz Navidad!"}</button>`
+            ? `<button class="btn btn-primary" id="btn-next-day">${state.day < 9 ? `Completar e ir al Día ${state.day + 1} →` : "✨ ¡Completar y Feliz Navidad!"}</button>`
             : `<button class="btn btn-primary" id="btn-next-step">Siguiente paso →</button>`}
         </div>
         <div class="swipe-hint">👆 Desliza a izquierda o derecha para cambiar de paso</div>`;
 
       card.innerHTML = progressBarHtml + bodyHtml + footerHtml;
       bindCardEvents();
+      updatePercussionVisibility();
     }
 
     function bindCardEvents() {
       const prevBtn = document.getElementById("btn-prev-step");
       const nextBtn = document.getElementById("btn-next-step");
       const nextDayBtn = document.getElementById("btn-next-day");
-      if (prevBtn) prevBtn.addEventListener("click", () => { if (state.stepIdx > 0) { state.stepIdx--; state.tvPage = 0; renderStepsBar(); renderReadingCard(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
-      if (nextBtn) nextBtn.addEventListener("click", () => { if (state.stepIdx < STEPS.length - 1) { state.stepIdx++; state.tvPage = 0; renderStepsBar(); renderReadingCard(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
+      if (prevBtn) prevBtn.addEventListener("click", () => {
+        if (state.stepIdx > 0) {
+          pauseActiveMedia();
+          state.stepIdx--; state.tvPage = 0;
+          renderStepsBar(); renderReadingCard();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+      if (nextBtn) nextBtn.addEventListener("click", () => {
+        if (state.stepIdx < STEPS.length - 1) {
+          pauseActiveMedia();
+          markStepDone(state.day, state.stepIdx);
+          state.stepIdx++; state.tvPage = 0;
+          renderHeroAndVelitas(); renderStepsBar(); renderReadingCard();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
       if (nextDayBtn) nextDayBtn.addEventListener("click", () => {
+        pauseActiveMedia();
+        markStepDone(state.day, state.stepIdx);
         if (!state.litDays.includes(state.day)) { state.litDays.push(state.day); savePrefs(); }
         if (state.day < 9) { resetDayBeads(); state.day++; state.stepIdx = 0; state.tvPage = 0; history.replaceState(null, "", `#dia-${state.day}`); renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); }
-        else renderHeroAndVelitas();
+        else { renderHeroAndVelitas(); renderStepsBar(); }
       });
+
+      // Controles de lectura en voz alta (TTS)
+      document.querySelectorAll("[data-tts-btn]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.ttsBtn;
+          const info = window.__ttsTexts && window.__ttsTexts[key];
+          if (info) speechReader.toggle(key, info.text, info.target);
+        });
+      });
+      document.querySelectorAll("[data-tts-stop]").forEach((btn) => {
+        btn.addEventListener("click", () => speechReader.stop());
+      });
+      document.querySelectorAll("[data-tts-rate]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.ttsRate = parseFloat(btn.dataset.ttsRate) || 0.95;
+          savePrefs();
+          document.querySelectorAll("[data-tts-rate]").forEach((b) => {
+            b.classList.toggle("btn-active", Math.abs(parseFloat(b.dataset.ttsRate) - state.ttsRate) < 0.03);
+          });
+        });
+      });
+
+      // Compromiso familiar persistente (Paso 5)
+      const commitTxt = document.getElementById("family-commitment-text");
+      const commitBadge = document.getElementById("commitment-saved-badge");
+      if (commitTxt) {
+        const saveCommit = () => {
+          const val = commitTxt.value.trim();
+          if (val) state.familyCommitments[String(state.day)] = val;
+          else delete state.familyCommitments[String(state.day)];
+          savePrefs();
+          if (commitBadge) commitBadge.textContent = val ? "✓ Guardado en este dispositivo" : "Opcional · se guarda automáticamente";
+        };
+        commitTxt.addEventListener("input", saveCommit);
+        document.querySelectorAll("[data-commit-chip]").forEach((ch) => {
+          ch.addEventListener("click", () => {
+            commitTxt.value = ch.dataset.commitChip;
+            saveCommit();
+          });
+        });
+      }
 
       const playBtn = document.getElementById("btn-play-melody");
       if (playBtn) playBtn.addEventListener("click", () => {
@@ -2339,13 +3090,25 @@
         renderReadingCard();
       });
       const customAudioInput = document.getElementById("input-custom-audio");
-      if (customAudioInput) customAudioInput.addEventListener("change", (e) => {
+      if (customAudioInput) customAudioInput.addEventListener("change", async (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
         const mkey = customAudioInput.dataset.mkey;
         audioEngine.stopMelody();
+        if (state.customAudioUrls[mkey]) { try { URL.revokeObjectURL(state.customAudioUrls[mkey]); } catch (_) {} }
         state.customAudioUrls[mkey] = URL.createObjectURL(file);
+        state.customAudioNames[mkey] = file.name;
+        await novenaAudioDB.save(mkey, file.name, file);
         state.initCarolOpen = true;
+        renderReadingCard();
+      });
+      const removeAudioBtn = document.getElementById("btn-remove-custom-audio");
+      if (removeAudioBtn) removeAudioBtn.addEventListener("click", async () => {
+        const mkey = removeAudioBtn.dataset.mkey;
+        if (state.customAudioUrls[mkey]) { try { URL.revokeObjectURL(state.customAudioUrls[mkey]); } catch (_) {} }
+        delete state.customAudioUrls[mkey];
+        delete state.customAudioNames[mkey];
+        await novenaAudioDB.remove(mkey);
         renderReadingCard();
       });
       const stopAudioBtn = document.getElementById("btn-stop-audio");
@@ -2400,12 +3163,14 @@
     function shareWhatsApp() {
       const d = DAYS[state.day - 1];
       const shareUrl = location.href.startsWith("http") ? `${location.origin}${location.pathname}#dia-${d.day}` : "";
+      const famCommit = (state.familyCommitments[String(d.day)] || "").trim();
       const msg = [
         `⭐ *Novena de Aguinaldos — Camino de Esperanza y Paz*`,
         `🕯️ *Día ${d.day} (${d.date})*`,
         `✨ *Lema:* ${d.lema}`,
         `📖 *${d.scriptureRef}:* ${d.scriptureText}`,
         `🤝 *Gesto de hoy:* ${d.gesto}`,
+        famCommit ? `✍️ *Nuestro compromiso familiar:* ${famCommit}` : "",
         shareUrl ? `\n📖 Rezamos juntos aquí:\n${shareUrl}` : ""
       ].filter(Boolean).join("\n");
       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
@@ -2522,23 +3287,155 @@
         swReloading = true;
         location.reload();
       });
-      navigator.serviceWorker.register("sw.js?v=12", { updateViaCache: "none" })
+      navigator.serviceWorker.register("sw.js?v=13", { updateViaCache: "none" })
         .then((reg) => { reg.update().catch(() => {}); })
         .catch(() => {});
     }
 
-    // Panel flotante de percusión (siempre activo en pantalla)
-    document.getElementById("float-btn-maracas").addEventListener("click", () => audioEngine.toggleMaracas());
-    document.getElementById("float-btn-maracas-real").addEventListener("click", () => audioEngine.toggleRealMaracas());
-    document.getElementById("float-btn-pandereta").addEventListener("click", () => audioEngine.togglePandereta());
-    document.getElementById("float-btn-stop").addEventListener("click", () => audioEngine.stopPercussion());
+    // Cajón rápido de controles en la cabecera + flechas del carrusel móvil de días
+    const quickToolsBtn = document.getElementById("btn-quick-tools");
+    const quickToolsDrawer = document.getElementById("quick-tools-drawer");
+    if (quickToolsBtn && quickToolsDrawer) {
+      quickToolsBtn.addEventListener("click", () => {
+        const open = quickToolsDrawer.classList.toggle("open");
+        quickToolsBtn.setAttribute("aria-expanded", String(open));
+        quickToolsBtn.textContent = open ? "⚙️ Lectura ▴" : "⚙️ Lectura ▾";
+      });
+      quickToolsDrawer.querySelectorAll("[data-proxy-click]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = document.getElementById(btn.dataset.proxyClick);
+          if (target) target.click();
+        });
+      });
+    }
+    const vLeft = document.getElementById("btn-velitas-left");
+    const vRight = document.getElementById("btn-velitas-right");
+    const vGridEl = document.getElementById("velitas-grid");
+    if (vLeft && vGridEl) vLeft.addEventListener("click", () => vGridEl.scrollBy({ left: -210, behavior: "smooth" }));
+    if (vRight && vGridEl) vRight.addEventListener("click", () => vGridEl.scrollBy({ left: 210, behavior: "smooth" }));
+
+    // Modal: Modo Rezo en Familia (Turnos)
+    const famBackdrop = document.getElementById("family-modal-backdrop");
+    const famInput = document.getElementById("family-member-input");
+    const famRotateChk = document.getElementById("chk-family-rotate");
+    function renderFamilyModal() {
+      const listEl = document.getElementById("family-members-list");
+      const prevEl = document.getElementById("family-turns-preview");
+      if (famRotateChk) famRotateChk.checked = state.familyRotate;
+      if (listEl) {
+        listEl.innerHTML = state.familyMembers.length
+          ? state.familyMembers.map((m, i) => `<span class="family-member-pill">👤 ${escapeHtml(m)} <button data-rm-fam="${i}" aria-label="Quitar">✕</button></span>`).join("")
+          : `<span style="font-size:0.82rem; color:var(--muted);">Aún no hay participantes agregados. Agrega nombres o usa la plantilla rápida.</span>`;
+        listEl.querySelectorAll("[data-rm-fam]").forEach((b) => {
+          b.addEventListener("click", () => {
+            state.familyMembers.splice(parseInt(b.dataset.rmFam, 10), 1);
+            savePrefs(); renderFamilyModal(); applyThemeAndFont(); renderReadingCard();
+          });
+        });
+      }
+      if (prevEl) {
+        prevEl.innerHTML = state.familyMembers.length
+          ? `<strong style="color:var(--gold); display:block; margin-bottom:6px;">Reparto automático para el Día ${state.day}:</strong>` +
+            TURN_SLOTS.map((s) => `<div class="turns-preview-row"><span>${s.label}</span><strong style="color:var(--gold);">${escapeHtml(getTurnName(s.id))}</strong></div>`).join("")
+          : `<span style="color:var(--muted);">Cuando agregues al menos una persona, verás aquí quién lee cada sección del Día ${state.day}.</span>`;
+      }
+    }
+    const openFamilyModal = () => { renderFamilyModal(); famBackdrop.classList.add("open"); if (famInput) famInput.focus(); };
+    const closeFamilyModal = () => { famBackdrop.classList.remove("open"); };
+    document.getElementById("btn-open-family").addEventListener("click", openFamilyModal);
+    document.getElementById("btn-close-family").addEventListener("click", closeFamilyModal);
+    document.getElementById("btn-done-family").addEventListener("click", () => { closeFamilyModal(); applyThemeAndFont(); renderReadingCard(); });
+    famBackdrop.addEventListener("click", (e) => { if (e.target === famBackdrop) closeFamilyModal(); });
+    const addFamilyMember = () => {
+      const val = (famInput.value || "").trim();
+      if (!val) return;
+      state.familyMembers.push(val);
+      famInput.value = "";
+      savePrefs(); renderFamilyModal(); applyThemeAndFont(); renderReadingCard();
+    };
+    document.getElementById("btn-add-family-member").addEventListener("click", addFamilyMember);
+    famInput.addEventListener("keydown", (e) => { if (e.key === "Enter") addFamilyMember(); });
+    document.getElementById("btn-family-preset").addEventListener("click", () => {
+      state.familyMembers = ["Guía", "Lector 1", "Lector 2", "Niños"];
+      savePrefs(); renderFamilyModal(); applyThemeAndFont(); renderReadingCard();
+    });
+    document.getElementById("btn-family-clear").addEventListener("click", () => {
+      state.familyMembers = [];
+      savePrefs(); renderFamilyModal(); applyThemeAndFont(); renderReadingCard();
+    });
+    famRotateChk.addEventListener("change", () => {
+      state.familyRotate = famRotateChk.checked;
+      savePrefs(); renderFamilyModal(); renderReadingCard();
+    });
+
+    // Panel contextual de percusión + agitar celular (DeviceMotion API)
+    document.getElementById("float-btn-maracas").addEventListener("click", () => { audioEngine.toggleMaracas(); updatePercussionVisibility(); });
+    document.getElementById("float-btn-maracas-real").addEventListener("click", () => { audioEngine.toggleRealMaracas(); updatePercussionVisibility(); });
+    document.getElementById("float-btn-pandereta").addEventListener("click", () => { audioEngine.togglePandereta(); updatePercussionVisibility(); });
+    document.getElementById("float-btn-stop").addEventListener("click", () => { audioEngine.stopPercussion(); updatePercussionVisibility(); });
     const floatTapBtn = document.getElementById("float-btn-tap");
     floatTapBtn.addEventListener("click", () => {
       audioEngine.playManualHit();
+      spawnSparkles(6);
       floatTapBtn.classList.remove("btn-hit-flash");
       void floatTapBtn.offsetWidth;
       floatTapBtn.classList.add("btn-hit-flash");
     });
+
+    let lastShakeMs = 0;
+    let lastAccelMag = 0;
+    function onDeviceMotionShake(e) {
+      if (!state.shakeEnabled) return;
+      const a = e.accelerationIncludingGravity || e.acceleration;
+      if (!a) return;
+      const mag = Math.sqrt((a.x || 0) ** 2 + (a.y || 0) ** 2 + (a.z || 0) ** 2);
+      const delta = Math.abs(mag - lastAccelMag);
+      lastAccelMag = mag;
+      const now = Date.now();
+      if (delta > 8.5 && now - lastShakeMs > 180) {
+        lastShakeMs = now;
+        audioEngine.ensureCtx();
+        if (audioEngine.panderetaOn) audioEngine.playPanderetaHit(true);
+        else if (audioEngine.maracasOn) audioEngine.playMaracaHit(true);
+        else audioEngine.playRealisticMaracaHit(true);
+        spawnSparkles(5);
+      }
+    }
+    const shakeBtn = document.getElementById("float-btn-shake");
+    if (shakeBtn) {
+      shakeBtn.addEventListener("click", async () => {
+        if (state.shakeEnabled) {
+          state.shakeEnabled = false;
+          window.removeEventListener("devicemotion", onDeviceMotionShake);
+          shakeBtn.classList.remove("btn-primary");
+          shakeBtn.textContent = "📱 Agitar";
+          return;
+        }
+        if (!("DeviceMotionEvent" in window)) {
+          alert("El modo agitar funciona en teléfonos móviles con acelerómetro. En computador puedes usar el botón ✋ ¡Golpe!.");
+          return;
+        }
+        try {
+          if (typeof DeviceMotionEvent.requestPermission === "function") {
+            const perm = await DeviceMotionEvent.requestPermission();
+            if (perm !== "granted") {
+              alert("Se requiere permiso de sensores de movimiento para agitar el celular como maraca.");
+              return;
+            }
+          }
+          audioEngine.ensureCtx();
+          state.shakeEnabled = true;
+          window.addEventListener("devicemotion", onDeviceMotionShake);
+          shakeBtn.classList.add("btn-primary");
+          shakeBtn.textContent = "📱 Agitar: Sí";
+          audioEngine.playRealisticMaracaHit(true);
+          spawnSparkles(7);
+        } catch (_) {
+          alert("No fue posible activar el sensor de movimiento en este dispositivo. Usa el botón ✋ ¡Golpe!.");
+        }
+      });
+    }
+
     const floatVolSlider = document.getElementById("float-vol-slider");
     const floatVolVal = document.getElementById("float-vol-val");
     floatVolSlider.addEventListener("input", () => {
@@ -2551,9 +3448,21 @@
     floatMinBtn.addEventListener("click", () => {
       const min = floatDock.classList.toggle("minimized");
       floatMinBtn.textContent = min ? "▴" : "▾";
+      updatePercussionVisibility();
     });
 
     loadPrefs(); initStars(); drawStars(); renderAll(); updateAudioBarUI();
+    // Restaurar MP3 propios guardados en IndexedDB
+    novenaAudioDB.loadAll().then((tracks) => {
+      if (!tracks || !tracks.length) return;
+      tracks.forEach((t) => {
+        if (t && t.key && t.blob) {
+          state.customAudioUrls[t.key] = URL.createObjectURL(t.blob);
+          state.customAudioNames[t.key] = t.name || "Audio personalizado";
+        }
+      });
+      renderReadingCard();
+    });
   </script>
 </body>
 </html>
