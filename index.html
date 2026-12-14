@@ -299,36 +299,107 @@
     .velita-steps-dots i { width: 4px; height: 4px; border-radius: 50%; background: rgba(148, 163, 184, 0.32); display: block; }
     .velita-steps-dots i.done { background: var(--gold); }
 
-    /* Pesebre interactivo progresivo de 9 días */
+    /* Pesebre fotográfico interactivo (solo en Paso 1 · mismo formato acuarela + orillo iluminado + voz) */
     .pesebre-interactive-card {
-      margin-top: 12px; padding: 12px 14px; border-radius: 14px;
-      background: var(--surface-2); border: 1px solid var(--border);
+      margin: 14px 0 16px; padding: 14px 16px; border-radius: 16px;
+      background: var(--surface-2); border: 1.5px solid var(--border);
     }
     .pesebre-interactive-head {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;
     }
-    .pesebre-interactive-head h3 { margin: 0; font-size: 0.88rem; color: var(--gold); }
-    .pesebre-svg-wrap {
-      position: relative; width: 100%; border-radius: 12px; overflow: hidden;
-      background: linear-gradient(180deg, #0b1428 0%, #162444 65%, #241c18 100%);
-      border: 1px solid var(--border);
+    .pesebre-interactive-head h3 { margin: 0; font-family: var(--font-serif); font-size: 1.02rem; color: var(--gold); }
+    .pesebre-stage {
+      position: relative; width: 100%; border-radius: 16px; overflow: hidden;
+      aspect-ratio: 16 / 8.2; min-height: 210px; max-height: 360px;
+      background: #0b1630;
+      border: 2.5px solid rgba(245, 185, 66, 0.55);
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
     }
-    .pesebre-svg { width: 100%; height: auto; display: block; max-height: 210px; }
-    .pesebre-layer {
-      opacity: 0.16; filter: saturate(0.15); transition: opacity 0.45s ease, filter 0.45s ease; cursor: pointer;
+    .pesebre-stage.glowing {
+      border-color: #fde047;
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.55), 0 0 28px rgba(245, 158, 11, 0.78), 0 0 54px rgba(251, 191, 36, 0.35);
+      animation: pesebreRimGlow 2.4s ease-in-out infinite alternate;
     }
-    .pesebre-layer.lit { opacity: 1; filter: drop-shadow(0 0 8px rgba(245, 185, 66, 0.55)); }
-    .pesebre-layer.current-day { opacity: 0.72; }
-    .pesebre-layer.lit.current-day { opacity: 1; filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.85)); }
-    .pesebre-legend {
-      display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px;
+    @keyframes pesebreRimGlow {
+      0% { box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.5), 0 0 22px rgba(245, 158, 11, 0.72), inset 0 0 20px rgba(253, 224, 71, 0.25); }
+      100% { box-shadow: 0 0 0 3px rgba(254, 240, 138, 0.85), 0 0 38px rgba(251, 191, 36, 0.92), inset 0 0 34px rgba(254, 240, 138, 0.42); }
     }
-    .pesebre-chip {
-      font-size: 0.7rem; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--muted); cursor: pointer; transition: all 0.2s;
+    .pesebre-stage::after {
+      content: ""; position: absolute; inset: 0; border-radius: 14px; pointer-events: none;
+      box-shadow: inset 0 0 0 2px rgba(254, 240, 138, 0.35), inset 0 0 36px rgba(245, 158, 11, 0.32);
+      opacity: 0; transition: opacity 0.35s ease;
     }
-    .pesebre-chip.lit { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); font-weight: 700; }
-    .pesebre-chip.current { box-shadow: 0 0 0 1px var(--gold); }
+    .pesebre-stage.glowing::after { opacity: 1; }
+    .pesebre-stage img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      animation: kenBurns 20s ease-in-out infinite alternate;
+    }
+    .pesebre-stage-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(11,18,32,0.18) 0%, rgba(11,18,32,0.08) 40%, rgba(11,18,32,0.90) 100%);
+      display: flex; flex-direction: column; justify-content: space-between; padding: 12px 14px;
+    }
+    .pesebre-stage-top {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+    }
+    .pesebre-voice-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(11, 18, 32, 0.84); border: 1px solid rgba(251, 191, 36, 0.65);
+      color: #fef3c7; border-radius: 999px; padding: 4px 11px; font-size: 0.74rem; font-weight: 700;
+      backdrop-filter: blur(6px);
+    }
+    .pesebre-stage-caption {
+      color: #fffbeb; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+    }
+    .pesebre-stage-title {
+      font-family: var(--font-serif); font-size: 1.04rem; font-weight: 700; color: #fde68a; margin: 0 0 4px;
+    }
+    .pesebre-stage-narration {
+      font-size: 0.88rem; line-height: 1.48; margin: 0; color: #f8fafc;
+    }
+    .pesebre-stage-actions {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center;
+    }
+    .pesebre-photo-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px;
+    }
+    @media (max-width: 560px) {
+      .pesebre-photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+      .pesebre-stage { aspect-ratio: 16 / 10.5; min-height: 220px; }
+    }
+    .pesebre-photo-card {
+      position: relative; border-radius: 12px; overflow: hidden; padding: 0; cursor: pointer;
+      aspect-ratio: 16 / 10; background: #0b1630;
+      border: 2px solid var(--border); text-align: left;
+      transition: transform 0.18s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .pesebre-photo-card:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .pesebre-photo-card img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      filter: brightness(0.58) saturate(0.6); transition: filter 0.3s ease, transform 0.3s ease;
+    }
+    .pesebre-photo-card.lit img, .pesebre-photo-card.active img {
+      filter: brightness(1.04) saturate(1.08);
+    }
+    .pesebre-photo-card.lit {
+      border-color: #f59e0b;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.55), inset 0 0 10px rgba(253, 224, 71, 0.25);
+    }
+    .pesebre-photo-card.active {
+      border-color: #fef08a;
+      box-shadow: 0 0 0 2px rgba(254, 240, 138, 0.85), 0 0 20px rgba(251, 191, 36, 0.9);
+      transform: translateY(-2px);
+    }
+    .pesebre-photo-card-label {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      padding: 16px 7px 5px;
+      background: linear-gradient(180deg, rgba(11,18,32,0) 0%, rgba(11,18,32,0.88) 100%);
+      color: #fffbeb; font-size: 0.72rem; font-weight: 700; line-height: 1.2;
+      display: flex; justify-content: space-between; align-items: center; gap: 4px;
+    }
+    .pesebre-photo-card .lit-dot {
+      font-size: 0.68rem; color: #fde047;
+    }
 
     /* Controles rápidos desplegables arriba (sin barra fija) */
     .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
@@ -949,6 +1020,7 @@
         <button class="btn" data-proxy-click="btn-theme" id="q-btn-theme">☀️ Papel</button>
         <button class="btn" data-proxy-click="btn-contrast" id="q-btn-contrast">◐ Contraste</button>
         <button class="btn" data-proxy-click="btn-wakelock" id="q-btn-wakelock">🔆 Pantalla fija</button>
+        <button class="btn" data-proxy-click="btn-toggle-stars" id="q-btn-stars" title="Encender o apagar las estrellas animadas del fondo nocturno">✨ Estrellas fondo</button>
         <div class="btn-group" role="group" aria-label="Tamaño de letra rápido">
           <button class="btn" data-proxy-click="btn-font-dec" aria-label="Reducir letra">A-</button>
           <button class="btn" data-proxy-click="btn-font-inc" aria-label="Aumentar letra">A+</button>
@@ -981,7 +1053,6 @@
         <div style="display:flex; flex-wrap:wrap; gap:6px;">
           <button class="btn" id="btn-toggle-lit">🕯️ Encender velita</button>
           <button class="btn" id="btn-extinguish-all" title="Apagar todas las velitas">💨 Apagar todas</button>
-          <button class="btn" id="btn-toggle-stars" title="Encender o apagar estrellas del fondo">✨ Luces fondo</button>
         </div>
       </div>
       <div class="velitas-rail-wrap">
@@ -989,20 +1060,6 @@
         <div class="velitas-grid" id="velitas-grid" role="tablist" aria-label="Días de la Novena"></div>
         <button class="velitas-scroll-btn" id="btn-velitas-right" aria-label="Ver días siguientes">›</button>
       </div>
-
-      <!-- PESEBRE INTERACTIVO DE 9 DÍAS -->
-      <details class="pesebre-interactive-card" id="pesebre-interactive-details" open>
-        <summary style="cursor:pointer; list-style:none;">
-          <div class="pesebre-interactive-head" style="margin-bottom:0;">
-            <h3>🌟 Pesebre interactivo del camino (se ilumina cada día rezado)</h3>
-            <span class="pesebre-badge" id="pesebre-figures-count">0/9 figuras iluminadas · ▾</span>
-          </div>
-        </summary>
-        <div style="margin-top:10px;">
-          <div class="pesebre-svg-wrap" id="pesebre-svg-wrap" aria-label="Pesebre interactivo de 9 días"></div>
-          <div class="pesebre-legend" id="pesebre-legend"></div>
-        </div>
-      </details>
 
       <details class="collapsible" style="margin-top:12px;">
         <summary>⛪ Orientaciones pastorales (Conferencia Episcopal de Colombia y Papa León XIV, 2026) <span>▾</span></summary>
@@ -1038,6 +1095,7 @@
         <button class="btn" id="btn-theme" title="Cambiar entre Noche y Papel Cálido">☀️ Papel</button>
         <button class="btn" id="btn-contrast" title="Alto contraste para mejor lectura">◐ Contraste</button>
         <button class="btn" id="btn-wakelock" title="Mantener la pantalla encendida mientras rezan">🔆 Pantalla fija</button>
+        <button class="btn" id="btn-toggle-stars" title="Encender o apagar las estrellas animadas del fondo nocturno">✨ Estrellas fondo</button>
         <div class="btn-group" role="group" aria-label="Tamaño de letra">
           <button class="btn" id="btn-font-dec" aria-label="Reducir letra">A-</button>
           <button class="btn" id="btn-font-inc" aria-label="Aumentar letra">A+</button>
@@ -1050,7 +1108,7 @@
     <!-- PASTORAL NOTE -->
     <footer class="pastoral-note">
       🕊️ <strong>Criterio pastoral (Conferencia Episcopal de Colombia):</strong> <em>«La corona, la Novena, el pesebre y el árbol están al servicio de la contemplación. Vividos así, no nos alejan del altar: nos llevan a él.»</em><br/>
-      <strong>Audio 100% offline + video incrustado:</strong> melodías polifónicas descargadas en la app, maracas clásicas, maracas reales, pandereta y videos cantados de YouTube integrados.
+      <strong>Experiencia familiar interactiva:</strong> videos cantados de YouTube integrados, maracas clásicas y reales, pandereta, agitar el celular, carga de MP3 propios, narrador en voz alta y Pesebre fotográfico iluminado.
     </footer>
   </div>
 
@@ -1525,16 +1583,70 @@
       }
     };
 
-    const PESEBRE_FIGURES = [
-      { day: 1, icon: "⭐", label: "Día 1 · Estrella" },
-      { day: 2, icon: "👼", label: "Día 2 · Ángel" },
-      { day: 3, icon: "💙", label: "Día 3 · María" },
-      { day: 4, icon: "🏮", label: "Día 4 · San José" },
-      { day: 5, icon: "🫏", label: "Día 5 · Burrito" },
-      { day: 6, icon: "🕊️", label: "Día 6 · Paz" },
-      { day: 7, icon: "🐂", label: "Día 7 · Buey y paja" },
-      { day: 8, icon: "🐑", label: "Día 8 · Pastores" },
-      { day: 9, icon: "✨", label: "Día 9 · Niño Jesús" }
+    const PESEBRE_SCENES = [
+      {
+        day: 1,
+        icon: "⭐",
+        shortLabel: "Día 1 · Estrella",
+        title: "Día 1 · La Estrella ilumina el pesebre en espera",
+        narration: "Día uno. La Estrella de Belén brilla sobre nuestro hogar: la Palabra se hizo carne y puso su morada entre nosotros. Dios se hace humano para dignificar nuestra vida."
+      },
+      {
+        day: 2,
+        icon: "👼",
+        shortLabel: "Día 2 · Anunciación",
+        title: "Día 2 · El Sí confiado de María en Nazaret",
+        narration: "Día dos. El ángel anuncia a María la buena noticia, y con su «hágase» abre la puerta de la salvación. Con María decimos sí a la paz de Dios."
+      },
+      {
+        day: 3,
+        icon: "💙",
+        shortLabel: "Día 3 · Visitación",
+        title: "Día 3 · María sale de prisa a servir a Isabel",
+        narration: "Día tres. María lleva a Jesús en su seno y corre a abrazar y servir a su prima Isabel. Quien lleva a Jesús se pone en camino con alegría y caridad."
+      },
+      {
+        day: 4,
+        icon: "🏮",
+        shortLabel: "Día 4 · San José",
+        title: "Día 4 · La fe silenciosa y protectora de San José",
+        narration: "Día cuatro. San José confía en el sueño del ángel y cuida con ternura firme a María y al Niño. Dios sostiene con ternura a cada hogar y a cada familia."
+      },
+      {
+        day: 5,
+        icon: "🫏",
+        shortLabel: "Día 5 · Camino a Belén",
+        title: "Día 5 · José y María peregrinos hacia Belén",
+        narration: "Día cinco. Entre caminos polvorientos y esperanza fiel, José y María suben a Belén llevando la promesa de Dios. Caminamos juntos como peregrinos de esperanza."
+      },
+      {
+        day: 6,
+        icon: "🕊️",
+        shortLabel: "Día 6 · Príncipe de Paz",
+        title: "Día 6 · Belén aguarda al Príncipe de la Paz",
+        narration: "Día seis. El profeta Isaías anuncia un Niño cuyo reino es justicia y paz sin límites. Abre tu casa y tu corazón al Príncipe de la Paz."
+      },
+      {
+        day: 7,
+        icon: "🌾",
+        shortLabel: "Día 7 · Humildad",
+        title: "Día 7 · La grandeza escondida en el portal humilde",
+        narration: "Día siete. Dios no eligió un palacio ruidoso sino la pequeña y humilde aldea de Belén. En la humildad y la sencillez brilla la verdadera grandeza humana."
+      },
+      {
+        day: 8,
+        icon: "🐑",
+        shortLabel: "Día 8 · Pastores",
+        title: "Día 8 · Los pastores velan en la noche luminosa",
+        narration: "Día ocho. En medio de la noche, los ángeles anuncian primero a los pastores humildes una gran alegría para todo el pueblo. Despiertos en la noche para anunciar la alegría."
+      },
+      {
+        day: 9,
+        icon: "✨",
+        shortLabel: "Día 9 · Niño Jesús",
+        title: "Día 9 · ¡Hoy nace el Divino Niño Jesús en Belén!",
+        narration: "Día nueve, Nochebuena. El cielo toca la tierra y el Hijo de Dios descansa envuelto en pañales en nuestro pesebre. Hoy nace en nuestra mesa el Dios con nosotros. ¡Feliz Navidad!"
+      }
     ];
 
     const TURN_SLOTS = [
@@ -1554,47 +1666,47 @@
       {
         ref: "Salmo 85 (84), 9-14",
         resp: "Muéstranos, Señor, tu misericordia y danos tu salvación.",
-        verses: "Lector: Voy a escuchar lo que dice el Señor: «Dios anuncia la paz a su pueblo y a sus amigos».\nTodos: Muéstranos, Señor, tu misericordia y danos tu salvación.\nLector: La misericordia y la fidelidad se encuentran, la justicia y la paz se besan; la fidelidad brota de la tierra y la justicia mira desde el cielo.\nTodos: Muéstranos, Señor, tu misericordia y danos tu salvación."
+        verses: "Lector: Voy a escuchar lo que dice el Señor: «Dios anuncia la paz a su pueblo y a sus amigos y a los que se convierten de corazón». La salvación está ya cerca de sus fieles, y la gloria habitará en nuestra tierra.\nTodos: Muéstranos, Señor, tu misericordia y danos tu salvación.\nLector: La misericordia y la fidelidad se encuentran, la justicia y la paz se besan; la fidelidad brota de la tierra, y la justicia mira desde el cielo.\nTodos: Muéstranos, Señor, tu misericordia y danos tu salvación.\nLector: El Señor nos dará la lluvia, y nuestra tierra dará su fruto. La justicia marchará ante Él, y sus pasos señalarán el camino.\nTodos: Muéstranos, Señor, tu misericordia y danos tu salvación."
       },
       {
         ref: "Salmo 24 (23), 1-6",
         resp: "Va a entrar el Señor, Él es el Rey de la gloria.",
-        verses: "Lector: Del Señor es la tierra y cuanto la llena, el orbe y todos sus habitantes: Él la fundó sobre los mares, Él la afianzó sobre los ríos.\nTodos: Va a entrar el Señor, Él es el Rey de la gloria.\nLector: ¿Quién puede subir al monte del Señor? El hombre de manos inocentes y puro corazón; ése recibirá la bendición del Señor.\nTodos: Va a entrar el Señor, Él es el Rey de la gloria."
+        verses: "Lector: Del Señor es la tierra y cuanto la llena, el orbe y todos sus habitantes: Él la fundó sobre los mares, Él la afianzó sobre los ríos.\nTodos: Va a entrar el Señor, Él es el Rey de la gloria.\nLector: ¿Quién puede subir al monte del Señor? ¿Quién puede estar en el recinto sacro? El hombre de manos inocentes y puro corazón, que no confía en los ídolos ni jura contra el prójimo en falso.\nTodos: Va a entrar el Señor, Él es el Rey de la gloria.\nLector: Ése recibirá la bendición del Señor, le hará justicia el Dios de salvación. Éste es el grupo que busca al Señor, que viene a tu presencia, Dios de Jacob.\nTodos: Va a entrar el Señor, Él es el Rey de la gloria."
       },
       {
         ref: "Salmo 45 (44), 11-12.14-15",
         resp: "Escucha, hija, mira: el Rey se prenda de tu belleza.",
-        verses: "Lector: Escucha, hija, mira, inclina el oído: olvida tu pueblo y la casa paterna; prendado está el Rey de tu belleza.\nTodos: Escucha, hija, mira: el Rey se prenda de tu belleza.\nLector: Con alegría y regocijo van entrando en el palacio real.\nTodos: Escucha, hija, mira: el Rey se prenda de tu belleza."
+        verses: "Lector: Escucha, hija, mira, inclina el oído; olvida tu pueblo y la casa paterna: prendado está el Rey de tu belleza; póstrate ante Él, que Él es tu Señor.\nTodos: Escucha, hija, mira: el Rey se prenda de tu belleza.\nLector: Ya entra la princesa, bellísima, vestida de perlas y brocado; la llevan ante el Rey, con séquito de vírgenes, la siguen sus compañeras.\nTodos: Escucha, hija, mira: el Rey se prenda de tu belleza.\nLector: Las traen entre alegría y algazara, van entrando en el palacio real.\nTodos: Escucha, hija, mira: el Rey se prenda de tu belleza."
       },
       {
         ref: "Salmo 89 (88), 2-5.27",
         resp: "Cantaré eternamente las misericordias del Señor.",
-        verses: "Lector: Cantaré eternamente las misericordias del Señor, anunciaré tu fidelidad por todas las edades.\nTodos: Cantaré eternamente las misericordias del Señor.\nLector: «Sellé una alianza con mi elegido, jurando a David, mi siervo: Te fundaré un linaje perpetuo, edificaré tu trono para todas las edades.»\nTodos: Cantaré eternamente las misericordias del Señor."
+        verses: "Lector: Cantaré eternamente las misericordias del Señor, anunciaré tu fidelidad por todas las edades. Porque dije: «Tu misericordia es un edificio eterno, más que el cielo has afianzado tu fidelidad».\nTodos: Cantaré eternamente las misericordias del Señor.\nLector: «Sellé una alianza con mi elegido, jurando a David, mi siervo: Te fundaré un linaje perpetuo, edificaré tu trono para todas las edades.»\nTodos: Cantaré eternamente las misericordias del Señor.\nLector: «Él me invocará: “Tú eres mi padre, mi Dios, mi Roca salvadora”.»\nTodos: Cantaré eternamente las misericordias del Señor."
       },
       {
         ref: "Salmo 80 (79), 2-3.15-16",
         resp: "¡Oh Dios, restáuranos, que brille tu rostro y nos salve!",
-        verses: "Lector: Pastor de Israel, escucha; Tú que te sientas sobre querubines, resplandece. Despierta tu poder y ven a salvarnos.\nTodos: ¡Oh Dios, restáuranos, que brille tu rostro y nos salve!\nLector: Dios de los ejércitos, vuélvete: mira desde el cielo, fíjate, ven a visitar tu viña.\nTodos: ¡Oh Dios, restáuranos, que brille tu rostro y nos salve!"
+        verses: "Lector: Pastor de Israel, escucha; Tú que guías a José como a un rebaño, Tú que te sientas sobre querubines, resplandece ante Efraín, Benjamín y Manasés; despierta tu poder y ven a salvarnos.\nTodos: ¡Oh Dios, restáuranos, que brille tu rostro y nos salve!\nLector: Dios de los ejércitos, vuélvete: mira desde el cielo, fíjate, ven a visitar tu viña; cuida la cepa que tu diestra plantó, y al hijo del hombre que tú has fortalecido.\nTodos: ¡Oh Dios, restáuranos, que brille tu rostro y nos salve!"
       },
       {
         ref: "Salmo 72 (71), 1-2.7-8.17",
         resp: "Que en sus días florezca la justicia y la paz abunde eternamente.",
-        verses: "Lector: Dios mío, confía tu juicio al rey, tu justicia al hijo de reyes, para que rija a tu pueblo con justicia, a tus humildes con rectitud.\nTodos: Que en sus días florezca la justicia y la paz abunde eternamente.\nLector: En sus días florezca la justicia y la paz hasta que falte la luna; domine de mar a mar, del Gran Río al confín de la tierra.\nTodos: Que en sus días florezca la justicia y la paz abunde eternamente."
+        verses: "Lector: Dios mío, confía tu juicio al rey, tu justicia al hijo de reyes, para que rija a tu pueblo con justicia, a tus humildes con rectitud.\nTodos: Que en sus días florezca la justicia y la paz abunde eternamente.\nLector: Que en sus días florezca la justicia y la paz hasta que falte la luna; que domine de mar a mar, del Gran Río al confín de la tierra.\nTodos: Que en sus días florezca la justicia y la paz abunde eternamente.\nLector: Que su nombre sea eterno y su fama dure como el sol; que Él sea la bendición de todos los pueblos, y lo proclamen dichoso todas las razas de la tierra.\nTodos: Que en sus días florezca la justicia y la paz abunde eternamente."
       },
       {
         ref: "Salmo 113 (112), 1-8",
         resp: "¡Bendito sea el nombre del Señor, ahora y por siempre!",
-        verses: "Lector: Alabad, siervos del Señor, alabad el nombre del Señor. Bendito sea el nombre del Señor, ahora y por siempre.\nTodos: ¡Bendito sea el nombre del Señor, ahora y por siempre!\nLector: Levanta del polvo al desvalido, alza de la basura al pobre, para sentarlo con los príncipes de su pueblo.\nTodos: ¡Bendito sea el nombre del Señor, ahora y por siempre!"
+        verses: "Lector: Alabad, siervos del Señor, alabad el nombre del Señor. Bendito sea el nombre del Señor, ahora y por siempre: de la salida del sol hasta su ocaso, alabado sea el nombre del Señor.\nTodos: ¡Bendito sea el nombre del Señor, ahora y por siempre!\nLector: El Señor se eleva sobre todos los pueblos, su gloria sobre los cielos. ¿Quién como el Señor, Dios nuestro, que se eleva en su trono y se abaja para mirar al cielo y a la tierra?\nTodos: ¡Bendito sea el nombre del Señor, ahora y por siempre!\nLector: Levanta del polvo al desvalido, alza de la basura al pobre, para sentarlo con los príncipes, los príncipes de su pueblo.\nTodos: ¡Bendito sea el nombre del Señor, ahora y por siempre!"
       },
       {
         ref: "Salmo 98 (97), 1-4",
         resp: "Los confines de la tierra han contemplado la victoria de nuestro Dios.",
-        verses: "Lector: Cantad al Señor un cántico nuevo, porque ha hecho maravillas; su diestra le ha dado la victoria, su santo brazo.\nTodos: Los confines de la tierra han contemplado la victoria de nuestro Dios.\nLector: El Señor da a conocer su victoria, revela a las naciones su justicia; aclamad al Señor, tierra entera.\nTodos: Los confines de la tierra han contemplado la victoria de nuestro Dios."
+        verses: "Lector: Cantad al Señor un cántico nuevo, porque ha hecho maravillas: su diestra le ha dado la victoria, su santo brazo. El Señor da a conocer su victoria, revela a las naciones su justicia.\nTodos: Los confines de la tierra han contemplado la victoria de nuestro Dios.\nLector: Se acordó de su misericordia y su fidelidad en favor de la casa de Israel. Los confines de la tierra han contemplado la victoria de nuestro Dios. Aclamad al Señor, tierra entera; gritad, vitoread, tocad.\nTodos: Los confines de la tierra han contemplado la victoria de nuestro Dios."
       },
       {
         ref: "Salmo 96 (95), 1-3.11-13",
         resp: "Hoy nos ha nacido un Salvador: el Mesías, el Señor.",
-        verses: "Lector: Cantad al Señor un cántico nuevo, cantad al Señor, toda la tierra; proclamad día tras día su victoria.\nTodos: Hoy nos ha nacido un Salvador: el Mesías, el Señor.\nLector: Alégrese el cielo, goce la tierra, retumbe el mar y cuanto lo llena; regocíjense los árboles del bosque delante del Señor, que ya llega.\nTodos: Hoy nos ha nacido un Salvador: el Mesías, el Señor."
+        verses: "Lector: Cantad al Señor un cántico nuevo, cantad al Señor, toda la tierra; cantad al Señor, bendecid su nombre, proclamad día tras día su victoria. Contad a los pueblos su gloria, sus maravillas a todas las naciones.\nTodos: Hoy nos ha nacido un Salvador: el Mesías, el Señor.\nLector: Alégrese el cielo, goce la tierra, retumbe el mar y cuanto lo llena; vitoreen los campos y cuanto hay en ellos, aclamen los árboles del bosque.\nTodos: Hoy nos ha nacido un Salvador: el Mesías, el Señor.\nLector: Delante del Señor, que ya llega, ya llega a regir la tierra: regirá el orbe con justicia y los pueblos con fidelidad.\nTodos: Hoy nos ha nacido un Salvador: el Mesías, el Señor."
       }
     ];
 
@@ -1826,6 +1938,26 @@
         this.playRealisticMaracaHit(true);
       },
 
+      // Campanita celestial sutil (0.8s) al iluminar una escena del Pesebre
+      playChime() {
+        this.ensureCtx();
+        const now = this.ctx.currentTime;
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "sine";
+          const t0 = now + idx * 0.085;
+          osc.frequency.setValueAtTime(freq, t0);
+          gain.gain.setValueAtTime(0.0001, t0);
+          gain.gain.exponentialRampToValueAtTime(0.09, t0 + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.65);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(t0);
+          osc.stop(t0 + 0.7);
+        });
+      },
+
       startMelody(key, songObj) {
         this.ensureCtx();
         this.stopMelody();
@@ -1967,38 +2099,29 @@
 
     function updateAudioBarUI() {
       const anyPerc = audioEngine.anyPercActive();
-      const playBtn = document.getElementById("btn-play-melody");
       const maracasBtn = document.getElementById("btn-toggle-maracas");
       const realMaracasBtn = document.getElementById("btn-toggle-real-maracas");
       const panderetaBtn = document.getElementById("btn-toggle-pandereta");
       const statusEl = document.getElementById("audio-status-box");
       const stopBtn = document.getElementById("btn-stop-audio");
 
-      if (playBtn) {
-        const mkey = playBtn.dataset.mkey;
-        const label = playBtn.dataset.mlabel || "Melodía";
-        const playingThis = audioEngine.melodyPlaying === mkey;
-        const anyActive = playingThis || anyPerc;
-        playBtn.classList.toggle("btn-primary", playingThis);
-        playBtn.textContent = playingThis ? "⏸ Pausar sintetizador" : "🎹 " + label;
-        if (maracasBtn) {
-          maracasBtn.classList.toggle("btn-primary", audioEngine.maracasOn);
-          maracasBtn.textContent = audioEngine.maracasOn ? "🥁 Maracas: Sí" : "🥁 Maracas";
-        }
-        if (realMaracasBtn) {
-          realMaracasBtn.classList.toggle("btn-primary", audioEngine.realMaracasOn);
-          realMaracasBtn.textContent = audioEngine.realMaracasOn ? "🪇 M. Reales: Sí" : "🪇 M. Reales";
-        }
-        if (panderetaBtn) {
-          panderetaBtn.classList.toggle("btn-primary", audioEngine.panderetaOn);
-          panderetaBtn.textContent = audioEngine.panderetaOn ? "🪘 Pandereta: Sí" : "🪘 Pandereta";
-        }
-        if (stopBtn) stopBtn.style.display = anyActive ? "inline-flex" : "none";
-        if (statusEl) {
-          statusEl.innerHTML = anyActive
-            ? `<span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span> Sonando en vivo`
-            : "🔇 Audio listo";
-        }
+      if (maracasBtn) {
+        maracasBtn.classList.toggle("btn-primary", audioEngine.maracasOn);
+        maracasBtn.textContent = audioEngine.maracasOn ? "🥁 Maracas: Sí" : "🥁 Maracas";
+      }
+      if (realMaracasBtn) {
+        realMaracasBtn.classList.toggle("btn-primary", audioEngine.realMaracasOn);
+        realMaracasBtn.textContent = audioEngine.realMaracasOn ? "🪇 M. Reales: Sí" : "🪇 M. Reales";
+      }
+      if (panderetaBtn) {
+        panderetaBtn.classList.toggle("btn-primary", audioEngine.panderetaOn);
+        panderetaBtn.textContent = audioEngine.panderetaOn ? "🪘 Pandereta: Sí" : "🪘 Pandereta";
+      }
+      if (stopBtn) stopBtn.style.display = anyPerc ? "inline-flex" : "none";
+      if (statusEl) {
+        statusEl.innerHTML = anyPerc
+          ? `<span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span> Percusión sonando`
+          : "🎵 Listo para cantar";
       }
 
       // Sincronizar panel flotante de percusión
@@ -2141,6 +2264,8 @@
 
     function pauseActiveMedia() {
       speechReader.stop();
+      state.pesebreVoiceActive = false;
+      state.pesebreTourRunning = false;
       document.querySelectorAll("#reading-card audio, #reading-card video").forEach((m) => {
         try { if (!m.paused) m.pause(); } catch (_) {}
       });
@@ -2188,7 +2313,10 @@
       familyRotate: true,
       familyCommitments: {},
       shakeEnabled: false,
-      ttsRate: 0.95
+      ttsRate: 0.95,
+      pesebreActiveDay: null,
+      pesebreVoiceActive: false,
+      pesebreTourRunning: false
     };
 
     function loadPrefs() {
@@ -2309,7 +2437,15 @@
       document.body.classList.toggle("tv-mode", state.tvMode);
       document.body.classList.toggle("stars-off", state.starsOff);
       const starsBtn = document.getElementById("btn-toggle-stars");
-      if (starsBtn) starsBtn.textContent = state.starsOff ? "✨ Encender estrellas" : "🌑 Apagar estrellas";
+      if (starsBtn) {
+        starsBtn.textContent = state.starsOff ? "🌑 Estrellas fondo: No" : "✨ Estrellas fondo: Sí";
+        starsBtn.classList.toggle("btn-active", !state.starsOff);
+      }
+      const qStarsBtn = document.getElementById("q-btn-stars");
+      if (qStarsBtn) {
+        qStarsBtn.textContent = state.starsOff ? "🌑 Estrellas: No" : "✨ Estrellas: Sí";
+        qStarsBtn.classList.toggle("btn-active", !state.starsOff);
+      }
       document.documentElement.style.setProperty("--font-scale", state.fontScale.toFixed(2));
       document.getElementById("btn-theme").textContent = state.paperTheme ? "🌙 Noche" : "☀️ Papel";
       const modeBtn = document.getElementById("btn-mode");
@@ -2353,125 +2489,164 @@
       document.body.classList.toggle("perc-minimized", !!(dock && dock.classList.contains("minimized")));
     }
 
-    function renderPesebreInteractive() {
-      const wrap = document.getElementById("pesebre-svg-wrap");
-      const legend = document.getElementById("pesebre-legend");
-      const counter = document.getElementById("pesebre-figures-count");
-      if (!wrap || !legend) return;
-      const cls = (dayNum) => {
-        const lit = state.litDays.includes(dayNum) ? "lit" : "";
-        const cur = state.day === dayNum ? "current-day" : "";
-        return `pesebre-layer ${lit} ${cur}`.trim();
+    function renderPesebreStep1Html() {
+      const activeDay = state.pesebreActiveDay || state.day;
+      const scene = PESEBRE_SCENES[activeDay - 1] || PESEBRE_SCENES[0];
+      const dayObj = DAYS[activeDay - 1] || DAYS[0];
+      const isLit = state.litDays.includes(activeDay);
+      const isGlowing = isLit || state.pesebreVoiceActive || state.pesebreActiveDay === activeDay;
+      return `
+        <section class="pesebre-interactive-card" id="pesebre-step1-card" aria-label="Pesebre fotográfico interactivo">
+          <div class="pesebre-interactive-head">
+            <h3>🌟 Pesebre fotográfico interactivo · Toca una escena para iluminarla y escucharla</h3>
+            <span class="pesebre-badge">${state.litDays.length}/9 escenas encendidas</span>
+          </div>
+
+          <div class="pesebre-stage ${isGlowing ? "glowing" : ""}" id="pesebre-stage" style="cursor:pointer;" title="Toca la escena para iluminarla y escucharla">
+            <img id="pesebre-stage-img" src="${dayObj.image}" alt="${escapeHtml(scene.title)}" />
+            <div class="pesebre-stage-overlay">
+              <div class="pesebre-stage-top">
+                <span class="pesebre-badge" id="pesebre-stage-badge">${scene.icon} ${escapeHtml(scene.shortLabel)} · ${dayObj.date}</span>
+                <span class="pesebre-voice-pill" id="pesebre-voice-status">
+                  ${state.pesebreVoiceActive
+                    ? `<span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span> Voz activa`
+                    : (isLit ? "✨ Escena iluminada" : "👆 Toca para iluminar y escuchar")}
+                </span>
+              </div>
+              <div class="pesebre-stage-caption">
+                <p class="pesebre-stage-title" id="pesebre-stage-title">${escapeHtml(scene.title)}</p>
+                <p class="pesebre-stage-narration" id="pesebre-stage-narration">${escapeHtml(scene.narration)}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pesebre-stage-actions">
+            <button class="btn btn-primary" id="btn-pesebre-activate">✨ Iluminar y escuchar Día ${activeDay}</button>
+            <button class="btn" id="btn-pesebre-tour" title="Reproduce con voz y brillo todas las escenas que ya encendiste">${state.pesebreTourRunning ? "⏹ Detener recorrido" : "🌟 Recorrido iluminado"}</button>
+            <button class="btn" id="btn-pesebre-mute" style="display:${state.pesebreVoiceActive ? "inline-flex" : "none"};">🔇 Silenciar voz</button>
+            ${activeDay !== state.day ? `<button class="btn" id="btn-pesebre-goto">Ir a rezar Día ${activeDay} →</button>` : ""}
+          </div>
+
+          <div class="pesebre-photo-grid" id="pesebre-photo-grid">
+            ${PESEBRE_SCENES.map((sc, i) => {
+              const imgSrc = DAYS[i].image;
+              const lit = state.litDays.includes(sc.day);
+              const act = sc.day === activeDay;
+              return `
+                <button class="pesebre-photo-card ${lit ? "lit" : ""} ${act ? "active" : ""}" data-pday="${sc.day}" aria-label="${escapeHtml(sc.title)}">
+                  <img src="${imgSrc}" alt="${escapeHtml(sc.shortLabel)}" loading="lazy" />
+                  <div class="pesebre-photo-card-label">
+                    <span>${sc.icon} Día ${sc.day}</span>
+                    <span class="lit-dot">${lit ? "✨" : (act ? "🔊" : "")}</span>
+                  </div>
+                </button>`;
+            }).join("")}
+          </div>
+        </section>`;
+    }
+
+    function speakPesebreScene(dayNum, onFinished) {
+      const scene = PESEBRE_SCENES[dayNum - 1];
+      if (!scene) return;
+      state.pesebreActiveDay = dayNum;
+      if (!state.litDays.includes(dayNum)) {
+        state.litDays.push(dayNum);
+        savePrefs();
+      }
+      audioEngine.playChime();
+      spawnSparkles(9);
+      renderHeroAndVelitas();
+      updatePesebreStep1DOM(true);
+
+      if (!speechReader.supported) {
+        if (onFinished) setTimeout(onFinished, 2200);
+        return;
+      }
+      speechReader.stop();
+      const utter = new SpeechSynthesisUtterance(scene.narration);
+      utter.lang = "es-CO";
+      utter.rate = state.ttsRate || 0.95;
+      const v = speechReader.pickVoice();
+      if (v) utter.voice = v;
+      state.pesebreVoiceActive = true;
+      updatePesebreStep1DOM(true);
+      utter.onend = () => {
+        state.pesebreVoiceActive = false;
+        updatePesebreStep1DOM(false);
+        if (onFinished) onFinished();
       };
-      if (counter) counter.textContent = `${state.litDays.length}/9 figuras iluminadas · ▾`;
-      wrap.innerHTML = `
-        <svg class="pesebre-svg" viewBox="0 0 640 205" role="img" aria-label="Pesebre interactivo de los 9 días">
-          <defs>
-            <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95"/>
-              <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
-            </radialGradient>
-            <linearGradient id="portalWood" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#78350f"/>
-              <stop offset="100%" stop-color="#451a03"/>
-            </linearGradient>
-          </defs>
-          <!-- Colinas y portal base -->
-          <path d="M0 175 Q140 135 320 155 T640 165 L640 205 L0 205 Z" fill="#1e293b"/>
-          <path d="M185 170 L185 95 L320 55 L455 95 L455 170" fill="rgba(69,26,3,0.45)" stroke="url(#portalWood)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Día 1: Estrella de Belén -->
-          <g class="${cls(1)}" data-pday="1">
-            <title>Día 1 · Estrella de Belén</title>
-            <circle cx="320" cy="28" r="28" fill="url(#starGlow)"/>
-            <polygon points="320,6 325,21 340,26 325,31 320,46 315,31 300,26 315,21" fill="#fde047"/>
-            <line x1="320" y1="42" x2="320" y2="122" stroke="#fde047" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
-          </g>
-          <!-- Día 2: Ángel Anunciador -->
-          <g class="${cls(2)}" data-pday="2">
-            <title>Día 2 · Ángel de la Anunciación</title>
-            <path d="M112 52 Q92 38 78 52 Q96 60 112 56 Z" fill="#fef3c7"/>
-            <path d="M128 52 Q148 38 162 52 Q144 60 128 56 Z" fill="#fef3c7"/>
-            <circle cx="120" cy="44" r="8" fill="#fde68a"/>
-            <ellipse cx="120" cy="34" rx="9" ry="2.5" fill="none" stroke="#fbbf24" stroke-width="2"/>
-            <path d="M111 54 L129 54 L135 82 L105 82 Z" fill="#e0f2fe"/>
-          </g>
-          <!-- Día 3: Virgen María -->
-          <g class="${cls(3)}" data-pday="3">
-            <title>Día 3 · Virgen María</title>
-            <circle cx="268" cy="116" r="10" fill="#fde68a"/>
-            <path d="M254 128 Q268 118 282 128 L289 170 L247 170 Z" fill="#2563eb"/>
-            <path d="M258 110 Q268 100 278 110 L284 146 L252 146 Z" fill="#60a5fa" opacity="0.72"/>
-          </g>
-          <!-- Día 4: San José con farol -->
-          <g class="${cls(4)}" data-pday="4">
-            <title>Día 4 · San José con farol</title>
-            <circle cx="374" cy="108" r="10.5" fill="#fde68a"/>
-            <path d="M358 120 Q374 112 390 120 L396 170 L352 170 Z" fill="#92400e"/>
-            <line x1="398" y1="106" x2="398" y2="170" stroke="#d97706" stroke-width="3"/>
-            <circle cx="406" cy="122" r="7" fill="#fef08a"/>
-            <circle cx="406" cy="122" r="14" fill="url(#starGlow)"/>
-          </g>
-          <!-- Día 5: Camino dorado y burrito -->
-          <g class="${cls(5)}" data-pday="5">
-            <title>Día 5 · Camino y Burrito peregrino</title>
-            <path d="M24 195 Q115 178 215 174" fill="none" stroke="#f59e0b" stroke-width="4" stroke-dasharray="6 5" opacity="0.75"/>
-            <ellipse cx="122" cy="162" rx="22" ry="13" fill="#94a3b8"/>
-            <circle cx="145" cy="152" r="9" fill="#cbd5e1"/>
-            <path d="M142 144 L138 131 L146 141 Z M149 144 L154 131 L153 142 Z" fill="#94a3b8"/>
-            <line x1="108" y1="172" x2="108" y2="188" stroke="#64748b" stroke-width="3.5"/>
-            <line x1="134" y1="172" x2="134" y2="188" stroke="#64748b" stroke-width="3.5"/>
-          </g>
-          <!-- Día 6: Paloma y luz de paz -->
-          <g class="${cls(6)}" data-pday="6">
-            <title>Día 6 · Paloma y Príncipe de la Paz</title>
-            <circle cx="320" cy="88" r="24" fill="url(#starGlow)" opacity="0.65"/>
-            <path d="M306 86 Q320 75 335 84 Q324 94 312 92 Z" fill="#ffffff"/>
-            <path d="M316 84 Q324 68 334 74 Q326 83 320 85 Z" fill="#f8fafc"/>
-          </g>
-          <!-- Día 7: Buey y pesebre humilde -->
-          <g class="${cls(7)}" data-pday="7">
-            <title>Día 7 · Buey humilde y paja del pesebre</title>
-            <ellipse cx="478" cy="162" rx="26" ry="15" fill="#b45309"/>
-            <circle cx="452" cy="154" r="10" fill="#d97706"/>
-            <path d="M446 146 Q438 137 444 134 M456 146 Q463 137 458 134" fill="none" stroke="#fef3c7" stroke-width="2.5"/>
-            <path d="M294 170 L346 170 L338 156 L302 156 Z" fill="#a16207" stroke="#fde047" stroke-width="1.5"/>
-          </g>
-          <!-- Día 8: Pastores y ovejas -->
-          <g class="${cls(8)}" data-pday="8">
-            <title>Día 8 · Pastores y ovejas en la noche</title>
-            <circle cx="545" cy="134" r="8" fill="#fde68a"/>
-            <path d="M534 144 L556 144 L560 176 L530 176 Z" fill="#0f766e"/>
-            <path d="M565 130 Q571 124 571 134 L571 176" fill="none" stroke="#fcd34d" stroke-width="2.5"/>
-            <ellipse cx="596" cy="168" rx="14" ry="9" fill="#f8fafc"/>
-            <circle cx="583" cy="165" r="5" fill="#e2e8f0"/>
-          </g>
-          <!-- Día 9: Divino Niño Jesús en el pesebre -->
-          <g class="${cls(9)}" data-pday="9">
-            <title>Día 9 · Nacimiento del Niño Jesús (24 dic)</title>
-            <circle cx="320" cy="150" r="30" fill="url(#starGlow)"/>
-            <ellipse cx="320" cy="154" rx="16" ry="8" fill="#fffbeb"/>
-            <circle cx="320" cy="147" r="7" fill="#fde68a"/>
-            <circle cx="320" cy="147" r="11" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="2 2"/>
-          </g>
-        </svg>`;
+      utter.onerror = () => {
+        state.pesebreVoiceActive = false;
+        state.pesebreTourRunning = false;
+        updatePesebreStep1DOM(false);
+      };
+      window.speechSynthesis.speak(utter);
+    }
 
-      legend.innerHTML = PESEBRE_FIGURES.map((f) => {
-        const lit = state.litDays.includes(f.day);
-        const cur = state.day === f.day;
-        return `<button class="pesebre-chip ${lit ? "lit" : ""} ${cur ? "current" : ""}" data-pday="${f.day}">${f.icon} ${f.label}${lit ? " ✓" : ""}</button>`;
-      }).join("");
+    function updatePesebreStep1DOM(voiceOn) {
+      const card = document.getElementById("pesebre-step1-card");
+      if (!card) return;
+      const activeDay = state.pesebreActiveDay || state.day;
+      const scene = PESEBRE_SCENES[activeDay - 1] || PESEBRE_SCENES[0];
+      const dayObj = DAYS[activeDay - 1] || DAYS[0];
+      const stage = document.getElementById("pesebre-stage");
+      const img = document.getElementById("pesebre-stage-img");
+      const titleEl = document.getElementById("pesebre-stage-title");
+      const narrEl = document.getElementById("pesebre-stage-narration");
+      const statusEl = document.getElementById("pesebre-voice-status");
+      const actBtn = document.getElementById("btn-pesebre-activate");
+      const tourBtn = document.getElementById("btn-pesebre-tour");
+      const muteBtn = document.getElementById("btn-pesebre-mute");
 
-      const jumpDay = (el) => {
-        const nd = parseInt(el.dataset.pday, 10);
-        if (!nd) return;
+      if (stage) stage.classList.add("glowing");
+      if (img && img.getAttribute("src") !== dayObj.image) img.setAttribute("src", dayObj.image);
+      const stageBadge = document.getElementById("pesebre-stage-badge");
+      if (stageBadge) stageBadge.textContent = `${scene.icon} ${scene.shortLabel} · ${dayObj.date}`;
+      if (titleEl) titleEl.textContent = scene.title;
+      if (narrEl) narrEl.textContent = scene.narration;
+      if (statusEl) {
+        statusEl.innerHTML = voiceOn
+          ? `<span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span> Voz activa`
+          : `✨ Escena iluminada · Día ${activeDay}`;
+      }
+      if (actBtn) actBtn.textContent = `✨ Iluminar y escuchar Día ${activeDay}`;
+      if (tourBtn) tourBtn.textContent = state.pesebreTourRunning ? "⏹ Detener recorrido" : "🌟 Recorrido iluminado";
+      if (muteBtn) muteBtn.style.display = voiceOn ? "inline-flex" : "none";
+
+      card.querySelectorAll(".pesebre-photo-card").forEach((btn) => {
+        const dNum = parseInt(btn.dataset.pday, 10);
+        const lit = state.litDays.includes(dNum);
+        btn.classList.toggle("lit", lit);
+        btn.classList.toggle("active", dNum === activeDay);
+        const dot = btn.querySelector(".lit-dot");
+        if (dot) dot.textContent = (dNum === activeDay && voiceOn) ? "🔊" : (lit ? "✨" : "");
+      });
+      const badge = card.querySelector(".pesebre-interactive-head .pesebre-badge");
+      if (badge) badge.textContent = `${state.litDays.length}/9 escenas encendidas`;
+    }
+
+    function startPesebreTour() {
+      if (state.pesebreTourRunning) {
         pauseActiveMedia();
-        if (nd !== state.day) resetDayBeads();
-        state.day = nd; state.tvPage = 0;
-        history.replaceState(null, "", `#dia-${state.day}`);
-        renderAll();
+        updatePesebreStep1DOM(false);
+        return;
+      }
+      const litSorted = [...state.litDays].sort((a, b) => a - b);
+      const queue = litSorted.length ? litSorted : [state.day];
+      state.pesebreTourRunning = true;
+      let idx = 0;
+      const playNext = () => {
+        if (!state.pesebreTourRunning || idx >= queue.length) {
+          state.pesebreTourRunning = false;
+          updatePesebreStep1DOM(false);
+          return;
+        }
+        const dNum = queue[idx++];
+        speakPesebreScene(dNum, () => {
+          if (state.pesebreTourRunning) setTimeout(playNext, 450);
+        });
       };
-      wrap.querySelectorAll("[data-pday]").forEach((g) => g.addEventListener("click", () => jumpDay(g)));
-      legend.querySelectorAll("[data-pday]").forEach((b) => b.addEventListener("click", () => jumpDay(b)));
+      playNext();
     }
 
     function updateCountdownBadge() {
@@ -2532,14 +2707,16 @@
         btn.addEventListener("click", () => {
           const newDay = parseInt(btn.dataset.day, 10);
           pauseActiveMedia();
-          if (newDay !== state.day) resetDayBeads();
+          if (newDay !== state.day) {
+            resetDayBeads();
+            state.pesebreActiveDay = newDay;
+          }
           state.day = newDay;
           state.tvPage = 0;
           history.replaceState(null, "", `#dia-${state.day}`);
           renderAll();
         });
       });
-      renderPesebreInteractive();
       updateCountdownBadge();
     }
 
@@ -2590,19 +2767,13 @@
     }
 
     function renderAudioPlayerBar(melodyKey, melodyLabel, ytVideoObj) {
-      const playingThis = audioEngine.melodyPlaying === melodyKey;
-      const anyActive = playingThis || audioEngine.anyPercActive();
+      const anyPerc = audioEngine.anyPercActive();
       const customSrc = state.customAudioUrls[melodyKey] || "";
-      const builtInSrc = AUDIO_TRACKS[melodyKey] || "";
-      const activeAudioSrc = customSrc || builtInSrc;
       const videoOpen = state.ytEmbedOpen[melodyKey] !== false;
       return `
         <div class="audio-bar" style="flex-direction:column; align-items:stretch;">
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
             <div class="audio-bar-controls">
-              <button class="btn ${playingThis ? "btn-primary" : ""}" id="btn-play-melody" data-mkey="${melodyKey}" data-mlabel="${escapeHtml(melodyLabel)}">
-                ${playingThis ? "⏸ Pausar sintetizador" : "🎹 " + melodyLabel}
-              </button>
               <button class="btn ${audioEngine.maracasOn ? "btn-primary" : ""}" id="btn-toggle-maracas">
                 ${audioEngine.maracasOn ? "🥁 Maracas: Sí" : "🥁 Maracas"}
               </button>
@@ -2612,24 +2783,24 @@
               <button class="btn ${audioEngine.panderetaOn ? "btn-primary" : ""}" id="btn-toggle-pandereta">
                 ${audioEngine.panderetaOn ? "🪘 Pandereta: Sí" : "🪘 Pandereta"}
               </button>
-              <label class="btn" title="Reemplazar por un MP3/M4A cantado desde tu dispositivo">
-                📁 Otro MP3
+              <label class="btn" title="Cargar un MP3/M4A cantado desde tu dispositivo (se guarda automáticamente)">
+                📁 Subir mi MP3
                 <input type="file" id="input-custom-audio" data-mkey="${melodyKey}" accept="audio/*" style="display:none;" />
               </label>
               ${ytVideoObj ? `<button class="btn btn-yt" id="btn-toggle-yt" data-mkey="${melodyKey}">${videoOpen ? "🔽 Ocultar video cantado" : "🎬 Mostrar video cantado"}</button>` : ""}
-              <button class="btn" id="btn-stop-audio" style="display:${anyActive ? "inline-flex" : "none"};">⏹ Detener</button>
+              <button class="btn" id="btn-stop-audio" style="display:${anyPerc ? "inline-flex" : "none"};">⏹ Detener</button>
             </div>
             <div class="audio-status" id="audio-status-box">
-              ${anyActive ? `<span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span> Sonando en vivo` : "🔇 Audio listo"}
+              ${anyPerc ? `<span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span> Percusión sonando` : "🎵 Listo para cantar"}
             </div>
           </div>
-          ${activeAudioSrc ? `
+          ${customSrc ? `
             <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border);">
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; font-size:0.78rem; color:var(--gold); margin-bottom:4px;">
-                <span>${customSrc ? `🎤 Tu MP3 guardado en este dispositivo${state.customAudioNames[melodyKey] ? ` (${escapeHtml(state.customAudioNames[melodyKey])})` : ""}:` : "🎵 Melodía instrumental descargada (100% offline):"}</span>
-                ${customSrc ? `<button class="btn" id="btn-remove-custom-audio" data-mkey="${melodyKey}" style="padding:3px 8px; font-size:0.72rem;">🗑️ Quitar MP3</button>` : ""}
+                <span>🎤 Tu MP3 guardado en este dispositivo${state.customAudioNames[melodyKey] ? ` (${escapeHtml(state.customAudioNames[melodyKey])})` : ""}:</span>
+                <button class="btn" id="btn-remove-custom-audio" data-mkey="${melodyKey}" style="padding:3px 8px; font-size:0.72rem;">🗑️ Quitar MP3</button>
               </div>
-              <audio id="native-sung-audio" controls loop ${customSrc ? "autoplay" : ""} src="${activeAudioSrc}" style="width:100%; height:38px;"></audio>
+              <audio id="native-sung-audio" controls loop autoplay src="${customSrc}" style="width:100%; height:38px;"></audio>
             </div>
           ` : ""}
           ${ytVideoObj && videoOpen ? `
@@ -2666,7 +2837,8 @@
             <span class="step-kicker">✝️ En el nombre del Padre, del Hijo y del Espíritu Santo</span>
           </div>
           ${renderSectionPhoto(SCENE_IMAGES.gozos, `Villancico inicial · «${initCarol.title}»`)}
-          <div class="rubric">🎵 <strong>Inicio festivo del Día ${d.day}:</strong> Cantemos juntos para disponer el corazón ante el pesebre.</div>
+          <div class="rubric">🎵 <strong>Inicio festivo del Día ${d.day}:</strong> Iluminemos el pesebre y cantemos juntos para disponer el corazón.</div>
+          ${renderPesebreStep1Html()}
           ${renderAudioPlayerBar(mKey, `Melodía «${initCarol.title}»`, SUNG_YT_VIDEOS[d.villancicoInicial])}
           <details class="collapsible" id="init-carol-details" style="margin:0;" ${state.initCarolOpen || audioEngine.melodyPlaying === mKey || state.customAudioUrls[mKey] ? "open" : ""}>
             <summary>📜 Letra completa de «${initCarol.title}» (se despliega automáticamente al reproducir) <span>▾</span></summary>
@@ -3026,6 +3198,44 @@
         else { renderHeroAndVelitas(); renderStepsBar(); }
       });
 
+      // Eventos del Pesebre fotográfico interactivo (solo en Paso 1)
+      const pesebreCard = document.getElementById("pesebre-step1-card");
+      if (pesebreCard) {
+        pesebreCard.querySelectorAll(".pesebre-photo-card").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.pesebreTourRunning = false;
+            const targetDay = parseInt(btn.dataset.pday, 10);
+            if (targetDay) speakPesebreScene(targetDay);
+          });
+        });
+        const stageEl = document.getElementById("pesebre-stage");
+        if (stageEl) stageEl.addEventListener("click", () => {
+          state.pesebreTourRunning = false;
+          speakPesebreScene(state.pesebreActiveDay || state.day);
+        });
+        const actBtn = document.getElementById("btn-pesebre-activate");
+        if (actBtn) actBtn.addEventListener("click", () => {
+          state.pesebreTourRunning = false;
+          speakPesebreScene(state.pesebreActiveDay || state.day);
+        });
+        const tourBtn = document.getElementById("btn-pesebre-tour");
+        if (tourBtn) tourBtn.addEventListener("click", startPesebreTour);
+        const muteBtn = document.getElementById("btn-pesebre-mute");
+        if (muteBtn) muteBtn.addEventListener("click", () => {
+          pauseActiveMedia();
+          updatePesebreStep1DOM(false);
+        });
+        const gotoBtn = document.getElementById("btn-pesebre-goto");
+        if (gotoBtn) gotoBtn.addEventListener("click", () => {
+          const targetDay = state.pesebreActiveDay || state.day;
+          pauseActiveMedia();
+          if (targetDay !== state.day) resetDayBeads();
+          state.day = targetDay; state.tvPage = 0;
+          history.replaceState(null, "", `#dia-${state.day}`);
+          renderAll();
+        });
+      }
+
       // Controles de lectura en voz alta (TTS)
       document.querySelectorAll("[data-tts-btn]").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -3287,7 +3497,7 @@
         swReloading = true;
         location.reload();
       });
-      navigator.serviceWorker.register("sw.js?v=13", { updateViaCache: "none" })
+      navigator.serviceWorker.register("sw.js?v=14", { updateViaCache: "none" })
         .then((reg) => { reg.update().catch(() => {}); })
         .catch(() => {});
     }
