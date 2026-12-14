@@ -2521,10 +2521,12 @@
           </div>
 
           <div class="pesebre-stage-actions">
-            <button class="btn btn-primary" id="btn-pesebre-activate">✨ Iluminar y escuchar Día ${activeDay}</button>
-            <button class="btn" id="btn-pesebre-tour" title="Reproduce con voz y brillo todas las escenas que ya encendiste">${state.pesebreTourRunning ? "⏹ Detener recorrido" : "🌟 Recorrido iluminado"}</button>
-            <button class="btn" id="btn-pesebre-mute" style="display:${state.pesebreVoiceActive ? "inline-flex" : "none"};">🔇 Silenciar voz</button>
-            ${activeDay !== state.day ? `<button class="btn" id="btn-pesebre-goto">Ir a rezar Día ${activeDay} →</button>` : ""}
+            <button class="btn" id="btn-pesebre-prev" ${activeDay <= 1 ? "disabled" : ""} title="Ver escena anterior">◀ Anterior</button>
+            <button class="btn btn-primary" id="btn-pesebre-activate">🔊 Escuchar Día ${activeDay}</button>
+            <button class="btn" id="btn-pesebre-next" ${activeDay >= 9 ? "disabled" : ""} title="Avanzar a la siguiente escena">Siguiente ▶</button>
+            <button class="btn" id="btn-pesebre-tour" title="Avanza y narra automáticamente desde el Día ${activeDay} hasta el Día 9">${state.pesebreTourRunning ? "⏹ Detener recorrido" : "▶ Recorrido 1 → 9"}</button>
+            <button class="btn" id="btn-pesebre-mute" style="display:${state.pesebreVoiceActive ? "inline-flex" : "none"};">🔇 Silenciar</button>
+            <button class="btn btn-primary" id="btn-pesebre-goto" style="display:${activeDay !== state.day ? "inline-flex" : "none"};">📖 Cambiar Novena al Día ${activeDay} →</button>
           </div>
 
           <div class="pesebre-photo-grid" id="pesebre-photo-grid">
@@ -2564,6 +2566,7 @@
       }
       speechReader.stop();
       const utter = new SpeechSynthesisUtterance(scene.narration);
+      window.__pesebreUtter = utter;
       utter.lang = "es-CO";
       utter.rate = state.ttsRate || 0.95;
       const v = speechReader.pickVoice();
@@ -2572,12 +2575,14 @@
       updatePesebreStep1DOM(true);
       utter.onend = () => {
         state.pesebreVoiceActive = false;
+        window.__pesebreUtter = null;
         updatePesebreStep1DOM(false);
         if (onFinished) onFinished();
       };
       utter.onerror = () => {
         state.pesebreVoiceActive = false;
         state.pesebreTourRunning = false;
+        window.__pesebreUtter = null;
         updatePesebreStep1DOM(false);
       };
       window.speechSynthesis.speak(utter);
@@ -2595,8 +2600,11 @@
       const narrEl = document.getElementById("pesebre-stage-narration");
       const statusEl = document.getElementById("pesebre-voice-status");
       const actBtn = document.getElementById("btn-pesebre-activate");
+      const prevBtn = document.getElementById("btn-pesebre-prev");
+      const nextBtn = document.getElementById("btn-pesebre-next");
       const tourBtn = document.getElementById("btn-pesebre-tour");
       const muteBtn = document.getElementById("btn-pesebre-mute");
+      const gotoBtn = document.getElementById("btn-pesebre-goto");
 
       if (stage) stage.classList.add("glowing");
       if (img && img.getAttribute("src") !== dayObj.image) img.setAttribute("src", dayObj.image);
@@ -2609,9 +2617,15 @@
           ? `<span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span> Voz activa`
           : `✨ Escena iluminada · Día ${activeDay}`;
       }
-      if (actBtn) actBtn.textContent = `✨ Iluminar y escuchar Día ${activeDay}`;
-      if (tourBtn) tourBtn.textContent = state.pesebreTourRunning ? "⏹ Detener recorrido" : "🌟 Recorrido iluminado";
+      if (actBtn) actBtn.textContent = `🔊 Escuchar Día ${activeDay}`;
+      if (prevBtn) prevBtn.disabled = activeDay <= 1;
+      if (nextBtn) nextBtn.disabled = activeDay >= 9;
+      if (tourBtn) tourBtn.textContent = state.pesebreTourRunning ? "⏹ Detener recorrido" : "▶ Recorrido 1 → 9";
       if (muteBtn) muteBtn.style.display = voiceOn ? "inline-flex" : "none";
+      if (gotoBtn) {
+        gotoBtn.style.display = activeDay !== state.day ? "inline-flex" : "none";
+        gotoBtn.textContent = `📖 Cambiar Novena al Día ${activeDay} →`;
+      }
 
       card.querySelectorAll(".pesebre-photo-card").forEach((btn) => {
         const dNum = parseInt(btn.dataset.pday, 10);
@@ -2631,8 +2645,13 @@
         updatePesebreStep1DOM(false);
         return;
       }
-      const litSorted = [...state.litDays].sort((a, b) => a - b);
-      const queue = litSorted.length ? litSorted : [state.day];
+      const startFrom = state.pesebreActiveDay || state.day || 1;
+      const queue = [];
+      for (let d = startFrom; d <= 9; d++) queue.push(d);
+      if (queue.length === 1 && startFrom === 9) {
+        queue.length = 0;
+        for (let d = 1; d <= 9; d++) queue.push(d);
+      }
       state.pesebreTourRunning = true;
       let idx = 0;
       const playNext = () => {
@@ -2643,7 +2662,7 @@
         }
         const dNum = queue[idx++];
         speakPesebreScene(dNum, () => {
-          if (state.pesebreTourRunning) setTimeout(playNext, 450);
+          if (state.pesebreTourRunning) setTimeout(playNext, 550);
         });
       };
       playNext();
@@ -3218,6 +3237,18 @@
           state.pesebreTourRunning = false;
           speakPesebreScene(state.pesebreActiveDay || state.day);
         });
+        const pPrevBtn = document.getElementById("btn-pesebre-prev");
+        if (pPrevBtn) pPrevBtn.addEventListener("click", () => {
+          state.pesebreTourRunning = false;
+          const cur = state.pesebreActiveDay || state.day;
+          if (cur > 1) speakPesebreScene(cur - 1);
+        });
+        const pNextBtn = document.getElementById("btn-pesebre-next");
+        if (pNextBtn) pNextBtn.addEventListener("click", () => {
+          state.pesebreTourRunning = false;
+          const cur = state.pesebreActiveDay || state.day;
+          if (cur < 9) speakPesebreScene(cur + 1);
+        });
         const tourBtn = document.getElementById("btn-pesebre-tour");
         if (tourBtn) tourBtn.addEventListener("click", startPesebreTour);
         const muteBtn = document.getElementById("btn-pesebre-mute");
@@ -3497,7 +3528,7 @@
         swReloading = true;
         location.reload();
       });
-      navigator.serviceWorker.register("sw.js?v=14", { updateViaCache: "none" })
+      navigator.serviceWorker.register("sw.js?v=15", { updateViaCache: "none" })
         .then((reg) => { reg.update().catch(() => {}); })
         .catch(() => {});
     }
