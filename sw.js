@@ -1,4 +1,4 @@
-const CACHE_NAME = "novena-aguinaldos-2026-v16";
+const CACHE_NAME = "novena-aguinaldos-2026-v17";
 const ASSETS = [
   "./",
   "./index.html",
@@ -38,8 +38,11 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const req = event.request;
+  // Nunca interceptar peticiones Range ni archivos multimedia/PDF (requieren HTTP 206 nativo del servidor)
+  if (req.headers.has("range") || req.destination === "video" || req.destination === "audio") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (/\.(mp4|webm|m4a|mp3|wav|ogg|pdf)$/i.test(url.pathname)) return;
 
   const isFreshDoc =
     req.mode === "navigate" ||
@@ -52,7 +55,7 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       fetch(new Request(req.url, { cache: "no-store" }))
         .then((resp) => {
-          if (resp && resp.ok) {
+          if (resp && resp.status === 200) {
             const copy = resp.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
           }
@@ -66,7 +69,7 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     caches.match(req).then((cached) => {
       const networkFetch = fetch(req).then((resp) => {
-        if (resp && resp.ok) {
+        if (resp && resp.status === 200) {
           const copy = resp.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
         }

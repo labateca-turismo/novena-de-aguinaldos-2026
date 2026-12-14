@@ -3034,8 +3034,7 @@
             if (!dv) return "";
             const playerHtml = dv.youtubeId
               ? `<div class="yt-embed-frame"><iframe src="https://www.youtube-nocookie.com/embed/${dv.youtubeId}?rel=0" title="${escapeHtml(dv.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`
-              : `<video controls playsinline preload="metadata" poster="${d.image}" style="width:100%; border-radius:12px; background:#000; border:1px solid var(--border); max-height:460px;">
-                   <source src="${dv.src}" type="video/mp4" />
+              : `<video controls playsinline preload="auto" poster="${d.image}" src="${dv.src}" style="width:100%; border-radius:12px; background:#000; border:1px solid var(--border); max-height:460px;">
                    ${dv.vtt ? `<track kind="subtitles" srclang="es" label="Español" src="${dv.vtt}" default />` : ""}
                  </video>`;
             return `
@@ -3529,7 +3528,7 @@
         swReloading = true;
         location.reload();
       });
-      navigator.serviceWorker.register("sw.js?v=16", { updateViaCache: "none" })
+      navigator.serviceWorker.register("sw.js?v=17", { updateViaCache: "none" })
         .then((reg) => { reg.update().catch(() => {}); })
         .catch(() => {});
     }
