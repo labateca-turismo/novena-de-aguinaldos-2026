@@ -908,8 +908,20 @@
       0%, 100% { box-shadow: 0 0 0 0 rgba(245, 185, 66, 0.35); transform: scale(1); }
       50% { box-shadow: 0 0 0 10px rgba(245, 185, 66, 0); transform: scale(1.015); }
     }
-    .gozo-stanza { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; margin-bottom: 12px; }
+    .gozo-stanza { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; margin-bottom: 14px; }
     .gozo-num { font-size: 0.78rem; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; }
+    .gozo-chorus-strip {
+      margin-top: 12px; padding: 10px 12px; border-radius: 12px;
+      background: var(--gold-soft); border: 1px solid var(--gold);
+    }
+    .gozo-chorus-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .gozo-chorus-text {
+      font-family: var(--font-serif); font-weight: 700; color: var(--gold);
+      font-size: calc(0.96rem * var(--font-scale));
+    }
+    .gozo-chorus-player { margin-top: 10px; }
 
     /* 6-element Pastoral grid */
     .pastoral-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
@@ -1539,6 +1551,11 @@
       { id: "C0YImrwIypo", title: "Noche de paz — Villancico Cantado (Mundo Canticuentos)", url: "https://www.youtube.com/watch?v=C0YImrwIypo" }
     ];
     const GOZOS_YT_VIDEO = { id: "FYFqpn3qUPg", title: "Gozos de la Novena Cantados (TeleVID)", url: "https://www.youtube.com/watch?v=FYFqpn3qUPg" };
+    const GOZOS_CHORUS_YT = {
+      id: "3QRCOx0nUcs",
+      title: "Coro cantado: «¡Ven a nuestras almas, ven no tardes tanto!» (Fuentes Kids · 0:23)",
+      url: "https://www.youtube.com/watch?v=3QRCOx0nUcs"
+    };
 
     const GOZOS_REFS = [
       "Antífona O Sapientia · Sabiduría 8, 1",
@@ -1726,10 +1743,102 @@
       "Cuando los ángeles se marcharon al cielo, los pastores se decían unos a otros: «Vayamos derechos a Belén, a ver eso que ha pasado y que nos ha comunicado el Señor». Fueron corriendo y encontraron a María y a José, y al niño acostado en el pesebre. Al verlo, contaron lo que les habían dicho de aquel niño. Todos los que lo oían se admiraban de lo que les decían los pastores. Y María conservaba todas estas cosas, meditándolas en su corazón. Los pastores se volvieron dando gloria y alabanza a Dios por lo que habían visto y oído; todo como les habían dicho. Palabra del Señor."
     ];
 
+    const DAILY_BRIDGES = [
+      {
+        day: 1,
+        summary: "⭐ Puente bíblico del Día 1: La promesa del Verbo hecho carne",
+        firstTitle: "📖 Profecía del Camino del Señor",
+        firstText: "Isaías 40, 3-5: «Una voz grita: “En el desierto preparen el camino al Señor, tracen en la estepa una calzada para nuestro Dios. [...] Entonces se revelará la gloria del Señor, y la verán todos los hombres juntos”.»",
+        secondTitle: "📖 Plenitud en Cristo",
+        secondText: "Colosenses 1, 15-17: «Él es imagen del Dios invisible, primogénito de toda criatura; porque por medio de Él fueron creadas todas las cosas [...] Él es anterior a todo, y todo se mantiene en Él.»",
+        prayerTitle: "🙏 Oración de cierre del Día 1:",
+        prayer: "Señor Jesús, Verbo eterno que iluminas nuestra historia: prepara hoy nuestro corazón y el de nuestra familia para caminar los nueve días de esta Novena con fe viva y gratitud por el don de la vida. Amén."
+      },
+      {
+        day: 2,
+        summary: "⭐ Puente bíblico del Día 2: La Anunciación y el Sí de María",
+        firstTitle: "📖 Promesa de la Mujer y su descendencia",
+        firstText: "Génesis 3, 15: «Pondré enemistad entre ti y la mujer, entre tu linaje y el suyo: él te herirá en la cabeza cuando tú le hieras en el talón.»",
+        secondTitle: "📖 Alegría de la Hija de Sión",
+        secondText: "Sofonías 3, 14-17: «¡Regocíjate, hija de Sión! ¡Grita de júbilo, Israel! [...] El Señor, tu Dios, está en medio de ti, valiente y salvador; se alegra y goza contigo, te renueva con su amor.»",
+        prayerTitle: "🙏 Oración de cierre del Día 2:",
+        prayer: "Virgen María, Hija de Sión llena de gracia: enséñanos a escuchar la Palabra de Dios con sencillez y a responder cada día con un «sí» generoso que siembre paz en nuestro hogar. Amén."
+      },
+      {
+        day: 3,
+        summary: "⭐ Puente bíblico del Día 3: La alegría del encuentro y el servicio",
+        firstTitle: "📖 Pasos que anuncian la buena noticia",
+        firstText: "Isaías 52, 7: «¡Qué hermosos son sobre los montes los pies del mensajero que proclama la paz, que anuncia la buena noticia, que pregona la justicia!»",
+        secondTitle: "📖 Bienaventuranza de quien cree",
+        secondText: "Lucas 1, 43-45: «¿Quién soy yo para que me visite la madre de mi Señor? [...] ¡Bienaventurada la que ha creído, porque lo que le ha dicho el Señor se cumplirá!»",
+        prayerTitle: "🙏 Oración de cierre del Día 3:",
+        prayer: "Señor Jesús, que te hiciste presente en la casa de Isabel por medio de María: concédenos pies ágiles para servir y un corazón alegre para visitar y acompañar a quienes más nos necesitan. Amén."
+      },
+      {
+        day: 4,
+        summary: "⭐ Puente bíblico del Día 4: La casa de David y la fidelidad de San José",
+        firstTitle: "📖 Alianza eterna con la casa de David",
+        firstText: "2 Samuel 7, 12.16: «Mantendré después de ti la descendencia que saldrá de tus entrañas y consolidaré su reino. [...] Tu casa y tu reino durarán por siempre en mi presencia.»",
+        secondTitle: "📖 Obediencia fiel de José",
+        secondText: "Mateo 1, 22-25: «Todo esto sucedió para que se cumpliese lo que había dicho el Señor por el profeta [...] José acogió a su mujer, y le puso por nombre Jesús.»",
+        prayerTitle: "🙏 Oración de cierre del Día 4:",
+        prayer: "San José, custodio fiel del hogar de Nazaret: intercede hoy por todos los padres, madres y familias monoparentales, para que nunca les falte fortaleza, trabajo digno y el abrazo de su comunidad. Amén."
+      },
+      {
+        day: 5,
+        summary: "⭐ Puente bíblico del Día 5: El camino hacia Belén, ciudad de David",
+        firstTitle: "📖 El vástago justo de David",
+        firstText: "Jeremías 23, 5-6: «Miren que llegan días —oráculo del Señor— en que suscitaré a David un vástago legítimo: reinará como rey prudente, hará justicia y derecho en la tierra.»",
+        secondTitle: "📖 Calzada santa de los peregrinos",
+        secondText: "Isaías 35, 8.10: «Habrá allí una calzada, un camino que se llamará Camino Santo [...] Los rescatados del Señor volverán, vendrán a Sión con cánticos, en cabeza alegría perpetua.»",
+        prayerTitle: "🙏 Oración de cierre del Día 5:",
+        prayer: "Señor peregrino hacia Belén: camina junto a nuestra familia en las alegrías y cansancios de cada día, y abre nuestro corazón para acoger con hospitalidad a los migrantes y caminantes. Amén."
+      },
+      {
+        day: 6,
+        summary: "⭐ Puente bíblico del Día 6: La aurora del Príncipe de la Paz",
+        firstTitle: "📖 El Rey humilde que trae paz a las naciones",
+        firstText: "Zacarías 9, 9-10: «¡Alégrate mucho, hija de Sión! Mira a tu rey que viene hacia ti: justo y victorioso, humilde, cabalgando un asno [...] Él proclamará la paz a las naciones.»",
+        secondTitle: "📖 El Sol que nace de lo alto",
+        secondText: "Lucas 1, 78-79: «Por la entrañable misericordia de nuestro Dios, nos visitará el sol que nace de lo alto, para iluminar a los que viven en tinieblas y guiar nuestros pasos por el camino de la paz.»",
+        prayerTitle: "🙏 Oración de cierre del Día 6:",
+        prayer: "Príncipe de la Paz, Sol que naces de lo alto: desarma los rencores de nuestro corazón, bendice a Colombia con reconciliación verdadera y haz de nuestra casa un refugio de diálogo y perdón. Amén."
+      },
+      {
+        day: 7,
+        summary: "⭐ Puente bíblico del Día 7: La humildad donde Dios revela su gloria",
+        firstTitle: "📖 El retoño humilde del tronco de Jesé",
+        firstText: "Isaías 11, 1-2: «Brotará un renuevo del tronco de Jesé, y de su raíz florecerá un vástago. Sobre Él se posará el espíritu del Señor: espíritu de sabiduría y entendimiento.»",
+        secondTitle: "📖 El abajamiento amoroso de Cristo",
+        secondText: "Filipenses 2, 5-8: «Tengan entre ustedes los sentimientos propios de Cristo Jesús [...] Se humilló a sí mismo, hecho obediente hasta la muerte.»",
+        prayerTitle: "🙏 Oración de cierre del Día 7:",
+        prayer: "Señor humilde que eliges la pequeña Belén: purifica nuestra Navidad del afán y las apariencias, y enséñanos a cuidar tu creación y a descubrir tu presencia en lo sencillo y en los pobres. Amén."
+      },
+      {
+        day: 8,
+        summary: "⭐ Puente bíblico del Día 8: La vigilia luminosa de los pastores",
+        firstTitle: "📖 Levántate y brilla, llega tu luz",
+        firstText: "Isaías 60, 1-3: «¡Levántate y resplandece, Jerusalén, porque llega tu luz; la gloria del Señor amanece sobre ti! [...] Caminarán los pueblos a tu luz.»",
+        secondTitle: "📖 La gracia salvadora manifestada a todos",
+        secondText: "Tito 2, 11-14: «Ha aparecido la gracia de Dios, que trae la salvación para todos los hombres [...] aguardando la dichosa esperanza y la manifestación de la gloria del gran Dios y Salvador nuestro, Jesucristo.»",
+        prayerTitle: "🙏 Oración de cierre del Día 8:",
+        prayer: "Dios de la alegría en la noche: a las puertas de la Nochebuena, mantén despierta nuestra esperanza como la de los pastores para anunciar con gozo que Tú eres nuestro Salvador. Amén."
+      },
+      {
+        day: 9,
+        summary: "⭐ Puente bíblico hacia la Epifanía (6 de enero): La Estrella y los Magos de Oriente",
+        firstTitle: "📖 Profecía de la Estrella",
+        firstText: "Números 24, 17: «Lo veo, pero no es ahora; lo contemplo, pero no será pronto: avanza una estrella de Jacob, y surge un cetro de Israel.»",
+        secondTitle: "📖 Adoración de los Magos",
+        secondText: "Mateo 2, 1-2.9-11: «Nacido Jesús en Belén de Judea, en tiempo del rey Herodes, unos magos que venían del Oriente se presentaron en Jerusalén, diciendo: “¿Dónde está el Rey de los judíos que ha nacido? Porque hemos visto su estrella en el Oriente y venimos a adorarlo”. [...] La estrella que habían visto salir comenzó a guiarlos hasta que vino a pararse encima de donde estaba el niño. Al ver la estrella, se llenaron de inmensa alegría. Entraron en la casa, vieron al niño con María, su madre, y cayendo de rodillas lo adoraron; después, abriendo sus cofres, le ofrecieron regalos: oro, incienso y mirra.»",
+        prayerTitle: "🙏 Oración de Epifanía en familia:",
+        prayer: "Señor Jesús, Luz de todas las naciones: así como guiaste con una estrella a los Magos de Oriente hasta el pesebre de Belén, guía también a nuestra familia durante todo el nuevo año para que sepamos ofrecerte el oro de nuestra fe, el incienso de nuestra oración y la mirra de nuestro servicio a los más necesitados. Amén."
+      }
+    ];
     const EPIFANIA_BRIDGE = {
-      profecia: "Números 24, 17: «Lo veo, pero no es ahora; lo contemplo, pero no será pronto: avanza una estrella de Jacob, y surge un cetro de Israel.»",
-      evangelio: "Mateo 2, 1-2.9-11: «Nacido Jesús en Belén de Judea, en tiempo del rey Herodes, unos magos que venían del Oriente se presentaron en Jerusalén, diciendo: “¿Dónde está el Rey de los judíos que ha nacido? Porque hemos visto su estrella en el Oriente y venimos a adorarlo”. [...] La estrella que habían visto salir comenzó a guiarlos hasta que vino a pararse encima de donde estaba el niño. Al ver la estrella, se llenaron de inmensa alegría. Entraron en la casa, vieron al niño con María, su madre, y cayendo de rodillas lo adoraron; después, abriendo sus cofres, le ofrecieron regalos: oro, incienso y mirra.»",
-      oracion: "Señor Jesús, Luz de todas las naciones: así como guiaste con una estrella a los Magos de Oriente hasta el pesebre de Belén, guía también a nuestra familia durante todo el nuevo año para que sepamos ofrecerte el oro de nuestra fe, el incienso de nuestra oración y la mirra de nuestro servicio a los más necesitados. Amén."
+      profecia: DAILY_BRIDGES[8].firstText,
+      evangelio: DAILY_BRIDGES[8].secondText,
+      oracion: DAILY_BRIDGES[8].prayer
     };
 
     const STEPS = [
@@ -2267,6 +2376,7 @@
       speechReader.stop();
       state.pesebreVoiceActive = false;
       state.pesebreTourRunning = false;
+      state.activeGozoChorus = null;
       document.querySelectorAll("#reading-card audio, #reading-card video").forEach((m) => {
         try { if (!m.paused) m.pause(); } catch (_) {}
       });
@@ -2317,7 +2427,8 @@
       ttsRate: 0.95,
       pesebreActiveDay: null,
       pesebreVoiceActive: false,
-      pesebreTourRunning: false
+      pesebreTourRunning: false,
+      activeGozoChorus: null
     };
 
     function loadPrefs() {
@@ -3084,12 +3195,44 @@
           target: "sec-gozos-wrap",
           text: PRAYERS.gozos.map((g, i) => `Estrofa ${i + 1}. ${g}. Ven a nuestras almas, ven no tardes tanto.`).join(" ")
         };
+        const renderChorusAfter = (idx) => {
+          const isOpen = state.activeGozoChorus === idx;
+          const customGozos = state.customAudioUrls["gozos"] || "";
+          return `
+            <div class="gozo-chorus-strip ${isOpen && state.pulseGozos ? "pulse-on" : ""}">
+              <div class="gozo-chorus-head">
+                <span class="gozo-chorus-text">🎶 Coro cantado: «¡Ven a nuestras almas, ven no tardes tanto!»</span>
+                <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                  <button class="btn ${isOpen ? "btn-primary" : "btn-yt"}" data-gozo-chorus="${idx}">
+                    ${isOpen ? "⏹ Cerrar pista cantada" : "▶ Cantar coro (0:23)"}
+                  </button>
+                  <a href="${GOZOS_CHORUS_YT.url}" target="_blank" rel="noopener" style="color:var(--muted); font-size:0.74rem;">YouTube ↗</a>
+                </div>
+              </div>
+              ${isOpen ? `
+                <div class="gozo-chorus-player">
+                  ${customGozos
+                    ? `<audio controls autoplay src="${customGozos}" style="width:100%; height:38px;"></audio>`
+                    : `<div class="yt-embed-frame">
+                         <iframe src="https://www.youtube-nocookie.com/embed/${GOZOS_CHORUS_YT.id}?autoplay=1&rel=0" title="${escapeHtml(GOZOS_CHORUS_YT.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                       </div>`}
+                </div>` : ""}
+            </div>`;
+        };
         const stanzasHtml = showSingle
-          ? `<div class="gozo-stanza"><div class="gozo-num">Estrofa ${state.gozoIdx + 1} de ${PRAYERS.gozos.length} · 📖 ${GOZOS_REFS[state.gozoIdx] || ""}</div><div class="prayer-text" style="white-space:pre-line;">${PRAYERS.gozos[state.gozoIdx]}</div></div>
-             <div class="gozo-refrain ${state.pulseGozos ? "pulse-on" : ""}">🎶 ¡Ven a nuestras almas, ven no tardes tanto! 🎶</div>
+          ? `<div class="gozo-stanza">
+               <div class="gozo-num">Estrofa ${state.gozoIdx + 1} de ${PRAYERS.gozos.length} · 📖 ${GOZOS_REFS[state.gozoIdx] || ""}</div>
+               <div class="prayer-text" style="white-space:pre-line;">${PRAYERS.gozos[state.gozoIdx]}</div>
+               ${renderChorusAfter(state.gozoIdx)}
+             </div>
              <div class="tv-pager active"><button class="btn" id="gozo-prev" ${state.gozoIdx === 0 ? "disabled" : ""}>← Estrofa anterior</button><span>Estrofa ${state.gozoIdx + 1} / 12</span><button class="btn btn-primary" id="gozo-next" ${state.gozoIdx === PRAYERS.gozos.length - 1 ? "disabled" : ""}>Siguiente estrofa →</button></div>`
-          : `<div class="gozo-refrain ${state.pulseGozos ? "pulse-on" : ""}">🎶 Todos cantan tras cada estrofa:<br/>«¡Ven a nuestras almas, ven no tardes tanto!»</div>
-             ${PRAYERS.gozos.map((st, idx) => `<div class="gozo-stanza"><div class="gozo-num">Estrofa ${idx + 1} de 12 · 📖 ${GOZOS_REFS[idx] || ""}</div><div class="prayer-text" style="white-space:pre-line;">${st}</div></div>`).join("")}`;
+          : `<div class="gozo-refrain ${state.pulseGozos ? "pulse-on" : ""}">🎶 Todos cantan tras cada estrofa:<br/>«¡Ven a nuestras almas, ven no tardes tanto!»<br/><span style="font-size:0.8rem; font-weight:500; color:var(--text);">Toca <strong>▶ Cantar coro (0:23)</strong> al terminar cada gozo para reproducir la pista cantada.</span></div>
+             ${PRAYERS.gozos.map((st, idx) => `
+               <div class="gozo-stanza">
+                 <div class="gozo-num">Estrofa ${idx + 1} de 12 · 📖 ${GOZOS_REFS[idx] || ""}</div>
+                 <div class="prayer-text" style="white-space:pre-line;">${st}</div>
+                 ${renderChorusAfter(idx)}
+               </div>`).join("")}`;
         bodyHtml = `
           <div class="reading-meta">
             <div><div class="step-kicker">Día ${d.day} · Paso 4 de 6</div><h2 class="reading-title">4. Gozos (Aspiraciones al Niño Jesús)</h2></div>
@@ -3103,6 +3246,7 @@
       } else if (step.id === "gesto") {
         const isLit = state.litDays.includes(state.day);
         const savedCommit = state.familyCommitments[String(d.day)] || "";
+        const bridge = DAILY_BRIDGES[d.day - 1] || DAILY_BRIDGES[8];
         window.__ttsTexts["gesto-read"] = {
           target: "sec-gesto-wrap",
           text: `Gesto concreto del Día ${d.day}: ${d.gesto}. Dinámica para los niños: ${d.dinamicaNinos}.`
@@ -3140,18 +3284,18 @@
             <textarea id="family-commitment-text" placeholder="Escribe aquí el propósito o la intención especial de tu familia para este Día ${d.day}..." maxlength="320">${escapeHtml(savedCommit)}</textarea>
           </div>
           <div class="rubric" style="margin-top:14px;">🍽️ <strong>Compartir fraterno:</strong> Como recuerda la Conferencia Episcopal de Colombia, la música y el compartir (natilla, buñuelos o una mesa sencilla) prolongan la alegría <em>después</em> de la oración.</div>
-          <details class="collapsible" ${d.day === 9 ? "open" : ""}>
-            <summary>⭐ Puente bíblico hacia la Epifanía (6 de enero): La Estrella y los Magos de Oriente <span>▾</span></summary>
+          <details class="collapsible" open>
+            <summary>${escapeHtml(bridge.summary)} <span>▾</span></summary>
             <div style="margin-top:12px;">
               <div class="cross-item" style="margin-bottom:10px;">
-                <div class="cref">📖 Profecía de la Estrella</div>
-                <p class="cquote">${EPIFANIA_BRIDGE.profecia}</p>
+                <div class="cref">${escapeHtml(bridge.firstTitle)}</div>
+                <p class="cquote">${escapeHtml(bridge.firstText)}</p>
               </div>
               <div class="cross-item" style="margin-bottom:10px;">
-                <div class="cref">📖 Adoración de los Magos</div>
-                <p class="cquote">${EPIFANIA_BRIDGE.evangelio}</p>
+                <div class="cref">${escapeHtml(bridge.secondTitle)}</div>
+                <p class="cquote">${escapeHtml(bridge.secondText)}</p>
               </div>
-              <p class="cross-explain"><strong>🙏 Oración de Epifanía en familia:</strong> ${EPIFANIA_BRIDGE.oracion}</p>
+              <p class="cross-explain"><strong>${escapeHtml(bridge.prayerTitle)}</strong> ${escapeHtml(bridge.prayer)}</p>
             </div>
           </details>
           <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
@@ -3361,8 +3505,19 @@
       if (tvNext) tvNext.addEventListener("click", () => { state.tvPage++; renderReadingCard(); });
       const gozoPrev = document.getElementById("gozo-prev");
       const gozoNext = document.getElementById("gozo-next");
-      if (gozoPrev) gozoPrev.addEventListener("click", () => { if (state.gozoIdx > 0) { state.gozoIdx--; renderReadingCard(); } });
-      if (gozoNext) gozoNext.addEventListener("click", () => { if (state.gozoIdx < PRAYERS.gozos.length - 1) { state.gozoIdx++; renderReadingCard(); } });
+      if (gozoPrev) gozoPrev.addEventListener("click", () => { if (state.gozoIdx > 0) { state.gozoIdx--; state.activeGozoChorus = null; renderReadingCard(); } });
+      if (gozoNext) gozoNext.addEventListener("click", () => { if (state.gozoIdx < PRAYERS.gozos.length - 1) { state.gozoIdx++; state.activeGozoChorus = null; renderReadingCard(); } });
+      document.querySelectorAll("[data-gozo-chorus]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = parseInt(btn.dataset.gozoChorus, 10);
+          state.activeGozoChorus = (state.activeGozoChorus === idx) ? null : idx;
+          renderReadingCard();
+          if (state.activeGozoChorus !== null) {
+            const target = document.querySelector(`[data-gozo-chorus="${idx}"]`);
+            if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        });
+      });
       const pulseBtn = document.getElementById("btn-pulse");
       if (pulseBtn) pulseBtn.addEventListener("click", () => { state.pulseGozos = !state.pulseGozos; renderReadingCard(); });
 
@@ -3528,7 +3683,7 @@
         swReloading = true;
         location.reload();
       });
-      navigator.serviceWorker.register("sw.js?v=17", { updateViaCache: "none" })
+      navigator.serviceWorker.register("sw.js?v=18", { updateViaCache: "none" })
         .then((reg) => { reg.update().catch(() => {}); })
         .catch(() => {});
     }
