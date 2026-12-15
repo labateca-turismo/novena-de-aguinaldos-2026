@@ -1551,11 +1551,7 @@
       { id: "C0YImrwIypo", title: "Noche de paz — Villancico Cantado (Mundo Canticuentos)", url: "https://www.youtube.com/watch?v=C0YImrwIypo" }
     ];
     const GOZOS_YT_VIDEO = { id: "FYFqpn3qUPg", title: "Gozos de la Novena Cantados (TeleVID)", url: "https://www.youtube.com/watch?v=FYFqpn3qUPg" };
-    const GOZOS_CHORUS_YT = {
-      id: "3QRCOx0nUcs",
-      title: "Coro cantado: «¡Ven a nuestras almas, ven no tardes tanto!» (Fuentes Kids · 0:23)",
-      url: "https://www.youtube.com/watch?v=3QRCOx0nUcs"
-    };
+    const GOZOS_CHORUS_AUDIO = "assets/audio/coro_gozos.mp3";
 
     const GOZOS_REFS = [
       "Antífona O Sapientia · Sabiduría 8, 1",
@@ -3197,25 +3193,18 @@
         };
         const renderChorusAfter = (idx) => {
           const isOpen = state.activeGozoChorus === idx;
-          const customGozos = state.customAudioUrls["gozos"] || "";
+          const chorusSrc = state.customAudioUrls["gozos"] || GOZOS_CHORUS_AUDIO;
           return `
             <div class="gozo-chorus-strip ${isOpen && state.pulseGozos ? "pulse-on" : ""}">
               <div class="gozo-chorus-head">
                 <span class="gozo-chorus-text">🎶 Coro cantado: «¡Ven a nuestras almas, ven no tardes tanto!»</span>
-                <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-                  <button class="btn ${isOpen ? "btn-primary" : "btn-yt"}" data-gozo-chorus="${idx}">
-                    ${isOpen ? "⏹ Cerrar pista cantada" : "▶ Cantar coro (0:23)"}
-                  </button>
-                  <a href="${GOZOS_CHORUS_YT.url}" target="_blank" rel="noopener" style="color:var(--muted); font-size:0.74rem;">YouTube ↗</a>
-                </div>
+                <button class="btn ${isOpen ? "btn-primary" : ""}" data-gozo-chorus="${idx}">
+                  ${isOpen ? "⏹ Detener coro" : "▶ Cantar coro (solo audio)"}
+                </button>
               </div>
               ${isOpen ? `
                 <div class="gozo-chorus-player">
-                  ${customGozos
-                    ? `<audio controls autoplay src="${customGozos}" style="width:100%; height:38px;"></audio>`
-                    : `<div class="yt-embed-frame">
-                         <iframe src="https://www.youtube-nocookie.com/embed/${GOZOS_CHORUS_YT.id}?autoplay=1&rel=0" title="${escapeHtml(GOZOS_CHORUS_YT.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                       </div>`}
+                  <audio id="active-gozo-chorus-audio" controls autoplay src="${chorusSrc}" style="width:100%; height:38px;"></audio>
                 </div>` : ""}
             </div>`;
         };
@@ -3226,7 +3215,7 @@
                ${renderChorusAfter(state.gozoIdx)}
              </div>
              <div class="tv-pager active"><button class="btn" id="gozo-prev" ${state.gozoIdx === 0 ? "disabled" : ""}>← Estrofa anterior</button><span>Estrofa ${state.gozoIdx + 1} / 12</span><button class="btn btn-primary" id="gozo-next" ${state.gozoIdx === PRAYERS.gozos.length - 1 ? "disabled" : ""}>Siguiente estrofa →</button></div>`
-          : `<div class="gozo-refrain ${state.pulseGozos ? "pulse-on" : ""}">🎶 Todos cantan tras cada estrofa:<br/>«¡Ven a nuestras almas, ven no tardes tanto!»<br/><span style="font-size:0.8rem; font-weight:500; color:var(--text);">Toca <strong>▶ Cantar coro (0:23)</strong> al terminar cada gozo para reproducir la pista cantada.</span></div>
+          : `<div class="gozo-refrain ${state.pulseGozos ? "pulse-on" : ""}">🎶 Todos cantan tras cada estrofa:<br/>«¡Ven a nuestras almas, ven no tardes tanto!»<br/><span style="font-size:0.8rem; font-weight:500; color:var(--text);">Toca <strong>▶ Cantar coro (solo audio)</strong> al terminar cada gozo para reproducir la pista cantada.</span></div>
              ${PRAYERS.gozos.map((st, idx) => `
                <div class="gozo-stanza">
                  <div class="gozo-num">Estrofa ${idx + 1} de 12 · 📖 ${GOZOS_REFS[idx] || ""}</div>
@@ -3513,8 +3502,16 @@
           state.activeGozoChorus = (state.activeGozoChorus === idx) ? null : idx;
           renderReadingCard();
           if (state.activeGozoChorus !== null) {
-            const target = document.querySelector(`[data-gozo-chorus="${idx}"]`);
-            if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+            const audioEl = document.getElementById("active-gozo-chorus-audio");
+            if (audioEl) {
+              audioEl.play().catch(() => {});
+              audioEl.addEventListener("ended", () => {
+                if (state.activeGozoChorus === idx) {
+                  state.activeGozoChorus = null;
+                  renderReadingCard();
+                }
+              });
+            }
           }
         });
       });
@@ -3683,7 +3680,7 @@
         swReloading = true;
         location.reload();
       });
-      navigator.serviceWorker.register("sw.js?v=18", { updateViaCache: "none" })
+      navigator.serviceWorker.register("sw.js?v=19", { updateViaCache: "none" })
         .then((reg) => { reg.update().catch(() => {}); })
         .catch(() => {});
     }
