@@ -1551,7 +1551,7 @@
       { id: "C0YImrwIypo", title: "Noche de paz — Villancico Cantado (Mundo Canticuentos)", url: "https://www.youtube.com/watch?v=C0YImrwIypo" }
     ];
     const GOZOS_YT_VIDEO = { id: "FYFqpn3qUPg", title: "Gozos de la Novena Cantados (TeleVID)", url: "https://www.youtube.com/watch?v=FYFqpn3qUPg" };
-    const GOZOS_CHORUS_AUDIO = "assets/audio/coro_gozos.mp3";
+    const GOZOS_CHORUS_AUDIO = "assets/audio/coro_gozos.mp3?v=20";
 
     const GOZOS_REFS = [
       "Antífona O Sapientia · Sabiduría 8, 1",
@@ -3199,7 +3199,7 @@
               <div class="gozo-chorus-head">
                 <span class="gozo-chorus-text">🎶 Coro cantado: «¡Ven a nuestras almas, ven no tardes tanto!»</span>
                 <button class="btn ${isOpen ? "btn-primary" : ""}" data-gozo-chorus="${idx}">
-                  ${isOpen ? "⏹ Detener coro" : "▶ Cantar coro (solo audio)"}
+                  ${isOpen ? "⏹ Detener coro" : "▶ Cantar coro (0:18)"}
                 </button>
               </div>
               ${isOpen ? `
@@ -3680,7 +3680,7 @@
         swReloading = true;
         location.reload();
       });
-      navigator.serviceWorker.register("sw.js?v=19", { updateViaCache: "none" })
+      navigator.serviceWorker.register("sw.js?v=20", { updateViaCache: "none" })
         .then((reg) => { reg.update().catch(() => {}); })
         .catch(() => {});
     }
