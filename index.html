@@ -17,6 +17,7 @@
   <link rel="icon" href="assets/icon-192.png" type="image/png" />
   <link rel="apple-touch-icon" href="assets/icon-192.png" />
   <link rel="manifest" href="manifest.json" />
+  <link rel="preload" as="audio" href="assets/audio/coro_gozos.mp3?v=20" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lora:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" />
@@ -922,6 +923,38 @@
       font-size: calc(0.96rem * var(--font-scale));
     }
     .gozo-chorus-player { margin-top: 10px; }
+    .gozo-stanza-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px;
+    }
+    .gozo-stanza-head .gozo-num { margin-bottom: 0; }
+    .gozo-turn-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: var(--gold-soft); border: 1px solid var(--gold); color: var(--gold);
+      border-radius: 999px; padding: 2px 9px; font-size: 0.74rem; font-weight: 700;
+    }
+    .gozos-mode-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      margin: 10px 0 12px; padding: 8px 12px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border); font-size: 0.8rem; color: var(--muted);
+    }
+    .gozos-mode-bar label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+    .family-seal-banner {
+      display: none; margin-top: 4px; font-size: 0.76rem; font-weight: 700;
+      color: var(--gold); letter-spacing: 0.2px;
+    }
+    .family-seal-banner.visible { display: block; }
+    .prayer-done-row {
+      display: flex; justify-content: flex-end; margin-top: 12px;
+    }
+    .celebration-toast {
+      position: fixed; top: 18px; left: 50%; transform: translateX(-50%) translateY(-16px);
+      z-index: 150; background: var(--surface); border: 1.5px solid var(--gold);
+      color: var(--gold); border-radius: 14px; padding: 10px 16px;
+      font-size: 0.86rem; font-weight: 700; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease;
+      max-width: min(92vw, 480px); text-align: center;
+    }
+    .celebration-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     /* 6-element Pastoral grid */
     .pastoral-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
@@ -1009,6 +1042,7 @@
 <body>
   <canvas id="star-canvas" aria-hidden="true"></canvas>
   <div id="sparkle-layer" aria-hidden="true"></div>
+  <div class="celebration-toast" id="celebration-toast" role="status" aria-live="polite"></div>
 
   <div class="app-shell">
     <!-- TOP BAR (no sticky: título limpio + accesos discretos a Turnos y Lectura) -->
@@ -1018,10 +1052,12 @@
         <div>
           <h1>Novena de Aguinaldos</h1>
           <p>Camino de Esperanza y Paz · Pautas CEC y Magisterio del Papa León XIV</p>
+          <div class="family-seal-banner" id="family-seal-banner"></div>
         </div>
       </div>
       <div class="topbar-actions">
-        <button class="btn" id="btn-open-family" title="Repartir turnos de lectura en familia">👨‍👩‍👧‍👦 Turnos</button>
+        <button class="btn btn-primary" id="btn-install-pwa" style="display:none;" title="Instalar la Novena en la pantalla de inicio">📲 Instalar App</button>
+        <button class="btn" id="btn-open-family" title="Repartir turnos de lectura y personalizar hogar">👨‍👩‍👧‍👦 Turnos</button>
         <button class="btn" id="btn-quick-tools" aria-expanded="false" title="Abrir controles rápidos de lectura">⚙️ Lectura ▾</button>
       </div>
     </header>
@@ -1114,6 +1150,7 @@
           <button class="btn" id="btn-font-inc" aria-label="Aumentar letra">A+</button>
         </div>
         <a class="btn btn-pdf" href="Novena_de_Aguinaldos_2026_Letra_Grande.pdf" download title="Descargar edición PDF en letra grande (14 pt)">📄 PDF</a>
+        <button class="btn btn-primary" id="btn-install-pwa-bottom" style="display:none;" title="Instalar como aplicación en tu celular">📲 Instalar App</button>
         <button class="btn btn-wa" id="btn-wa" title="Compartir este día por WhatsApp">📲 WhatsApp</button>
       </div>
     </section>
@@ -1154,14 +1191,17 @@
   <div class="family-modal-backdrop" id="family-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="family-modal-title">
     <div class="family-modal">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-        <h3 id="family-modal-title">👨‍👩‍👧‍👦 Modo Rezo en Familia — Turnos de lectura</h3>
+        <h3 id="family-modal-title">👨‍👩‍👧‍👦 Modo Rezo en Familia — Turnos y Sello del Hogar</h3>
         <button class="btn" id="btn-close-family" aria-label="Cerrar">✕</button>
       </div>
-      <p style="margin:0 0 10px; font-size:0.84rem; color:var(--muted);">
-        Escribe los nombres de quienes rezan hoy y la Novena repartirá automáticamente cada lectura y oración.
+      <p style="margin:0 0 8px; font-size:0.84rem; color:var(--muted);">
+        Personaliza opcionalmente el sello de tu hogar y escribe los nombres de quienes rezan hoy (también se rotan automáticamente en cada uno de los 12 Gozos).
       </p>
+      <div class="intentions-row" style="margin-top:0; margin-bottom:10px;">
+        <input type="text" id="family-seal-input" placeholder="Sello del hogar (ej. Familia Cáceres · Labateca, N. de S.)" maxlength="64" />
+      </div>
       <div class="intentions-row" style="margin-top:0;">
-        <input type="text" id="family-member-input" placeholder="Ej. Abuela, Papá, Mamá, Sofía..." maxlength="32" />
+        <input type="text" id="family-member-input" placeholder="Agregar lector (ej. Abuela, Papá, Mamá, Sofía...)" maxlength="32" />
         <button class="btn btn-primary" id="btn-add-family-member">Agregar</button>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;">
@@ -2246,6 +2286,7 @@
       state.gloriaBeads = [false, false, false];
       state.virgenBeads = [false, false, false];
       state.joseBeads = [false, false, false];
+      state.prayersDone = [false, false, false, false];
     }
 
     // =========================================================================
@@ -2399,6 +2440,16 @@
       }
     }
 
+    let toastTimer = null;
+    function showCelebrationToast(msg) {
+      const el = document.getElementById("celebration-toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 3600);
+    }
+
     // =========================================================================
     // ESTADO DE LA APLICACIÓN
     // =========================================================================
@@ -2410,21 +2461,25 @@
       gloriaBeads: [false, false, false],
       virgenBeads: [false, false, false],
       joseBeads: [false, false, false],
+      prayersDone: [false, false, false, false],
       tempIntentions: [],
       indexCollapsed: false,
       wakeLockOn: false,
       wakeLockSentinel: null,
-      ytEmbedOpen: {},
+      ytEmbedOpen: { gozos: false },
       completedSteps: {},
       familyMembers: [],
       familyRotate: true,
+      familySeal: "",
       familyCommitments: {},
       shakeEnabled: false,
       ttsRate: 0.95,
       pesebreActiveDay: null,
       pesebreVoiceActive: false,
       pesebreTourRunning: false,
-      activeGozoChorus: null
+      activeGozoChorus: null,
+      gozosAutoNext: true,
+      gozosChorusMaracas: false
     };
 
     function loadPrefs() {
@@ -2437,8 +2492,11 @@
         if (saved.completedSteps && typeof saved.completedSteps === "object") state.completedSteps = saved.completedSteps;
         if (Array.isArray(saved.familyMembers)) state.familyMembers = saved.familyMembers;
         if (typeof saved.familyRotate === "boolean") state.familyRotate = saved.familyRotate;
+        if (typeof saved.familySeal === "string") state.familySeal = saved.familySeal;
         if (saved.familyCommitments && typeof saved.familyCommitments === "object") state.familyCommitments = saved.familyCommitments;
         if (typeof saved.ttsRate === "number") state.ttsRate = saved.ttsRate;
+        if (typeof saved.gozosAutoNext === "boolean") state.gozosAutoNext = saved.gozosAutoNext;
+        if (typeof saved.gozosChorusMaracas === "boolean") state.gozosChorusMaracas = saved.gozosChorusMaracas;
       } catch (_) {}
 
       const hashMatch = location.hash.match(/^#dia-([1-9])$/);
@@ -2457,10 +2515,19 @@
           completedSteps: state.completedSteps,
           familyMembers: state.familyMembers,
           familyRotate: state.familyRotate,
+          familySeal: state.familySeal,
           familyCommitments: state.familyCommitments,
-          ttsRate: state.ttsRate
+          ttsRate: state.ttsRate,
+          gozosAutoNext: state.gozosAutoNext,
+          gozosChorusMaracas: state.gozosChorusMaracas
         }));
       } catch (_) {}
+    }
+
+    function getGozoTurnName(stanzaIdx) {
+      if (!state.familyMembers.length) return "";
+      const offset = state.familyRotate ? (state.day - 1) : 0;
+      return state.familyMembers[(stanzaIdx + offset) % state.familyMembers.length];
     }
 
     function markStepDone(dayNum, stepIndex) {
@@ -2576,8 +2643,14 @@
       if (qWl) { qWl.classList.toggle("btn-active", state.wakeLockOn); qWl.textContent = state.wakeLockOn ? "🔆 Pantalla fija: Sí" : "🔆 Pantalla fija"; }
       const famBtn = document.getElementById("btn-open-family");
       if (famBtn) {
-        famBtn.classList.toggle("btn-active", state.familyMembers.length > 0);
+        famBtn.classList.toggle("btn-active", state.familyMembers.length > 0 || !!state.familySeal);
         famBtn.textContent = state.familyMembers.length > 0 ? `👨‍👩‍👧‍👦 Turnos (${state.familyMembers.length})` : "👨‍👩‍👧‍👦 Turnos";
+      }
+      const sealBanner = document.getElementById("family-seal-banner");
+      if (sealBanner) {
+        const cleanSeal = (state.familySeal || "").trim();
+        sealBanner.textContent = cleanSeal ? `🏡 ${cleanSeal}` : "";
+        sealBanner.classList.toggle("visible", !!cleanSeal);
       }
       const stepsBar = document.getElementById("steps-bar");
       const idxBtn = document.getElementById("btn-toggle-index");
@@ -3012,6 +3085,9 @@
                 ${state.gloriaBeads.map((done, i) => `<button class="bead ${done ? "done" : ""}" data-gbead="${i}" aria-label="Gloria ${i + 1}">${done ? "✓" : i + 1}</button>`).join("")}
               </div>
             </div>
+            <div class="prayer-done-row">
+              <button class="btn ${state.prayersDone[0] ? "btn-primary" : ""}" data-pdone="0" data-next-sec="oracion-virgen">${state.prayersDone[0] ? "✅ Oración 1 rezada" : "✓ Marcar rezada e ir a Virgen María ↓"}</button>
+            </div>
           </section>
 
           <hr class="prayer-divider" />
@@ -3034,6 +3110,9 @@
               <summary>📖 Rezar también el Magníficat — Cántico de María (Lucas 1, 46-55) <span>▾</span></summary>
               <div class="prayer-text" style="margin-top:12px;">${MAGNIFICAT.map((p) => `<p>${p}</p>`).join("")}</div>
             </details>
+            <div class="prayer-done-row">
+              <button class="btn ${state.prayersDone[1] ? "btn-primary" : ""}" data-pdone="1" data-next-sec="oracion-sanjose">${state.prayersDone[1] ? "✅ Oración 2 rezada" : "✓ Marcar rezada e ir a San José ↓"}</button>
+            </div>
           </section>
 
           <hr class="prayer-divider" />
@@ -3059,6 +3138,9 @@
             <div class="beads-row"><strong>Completar oraciones de San José:</strong>
               ${state.joseBeads.map((done, i) => `<button class="btn ${done ? "btn-primary" : ""}" data-jbead="${i}">${done ? "✓ " : ""}${labels[i]}</button>`).join("")}
             </div>
+            <div class="prayer-done-row">
+              <button class="btn ${state.prayersDone[2] ? "btn-primary" : ""}" data-pdone="2" data-next-sec="oracion-nino">${state.prayersDone[2] ? "✅ Oración 3 rezada" : "✓ Marcar rezada e ir al Niño Jesús ↓"}</button>
+            </div>
           </section>
 
           <hr class="prayer-divider" />
@@ -3070,6 +3152,9 @@
             ${renderTtsBar("nino", "Escuchar Oración al Niño Jesús")}
             ${renderParagraphs(PRAYERS.ninoJesus)}
             <div class="closing-invocation">✨ ${PRAYERS.cierreNinoJesus} ✨</div>
+            <div class="prayer-done-row">
+              <button class="btn ${state.prayersDone[3] ? "btn-primary" : ""}" data-pdone="3">${state.prayersDone[3] ? "✅ ¡Las 4 oraciones completadas!" : "✓ Marcar Oración al Niño Jesús rezada"}</button>
+            </div>
             <div class="intentions-box">
               <strong>🙏 Súplica del día e intenciones familiares (privado y temporal):</strong>
               <p style="margin:6px 0 8px; font-size:0.92rem;"><em>${d.suplica}</em></p>
@@ -3208,17 +3293,25 @@
                 </div>` : ""}
             </div>`;
         };
+        const renderGozoHeader = (idx) => {
+          const reader = getGozoTurnName(idx);
+          return `
+            <div class="gozo-stanza-head">
+              <div class="gozo-num">Estrofa ${idx + 1} de ${PRAYERS.gozos.length} · 📖 ${GOZOS_REFS[idx] || ""}</div>
+              ${reader ? `<span class="gozo-turn-pill">🎙️ Lee: ${escapeHtml(reader)}</span>` : ""}
+            </div>`;
+        };
         const stanzasHtml = showSingle
-          ? `<div class="gozo-stanza">
-               <div class="gozo-num">Estrofa ${state.gozoIdx + 1} de ${PRAYERS.gozos.length} · 📖 ${GOZOS_REFS[state.gozoIdx] || ""}</div>
+          ? `<div class="gozo-stanza" id="gozo-card-${state.gozoIdx}">
+               ${renderGozoHeader(state.gozoIdx)}
                <div class="prayer-text" style="white-space:pre-line;">${PRAYERS.gozos[state.gozoIdx]}</div>
                ${renderChorusAfter(state.gozoIdx)}
              </div>
              <div class="tv-pager active"><button class="btn" id="gozo-prev" ${state.gozoIdx === 0 ? "disabled" : ""}>← Estrofa anterior</button><span>Estrofa ${state.gozoIdx + 1} / 12</span><button class="btn btn-primary" id="gozo-next" ${state.gozoIdx === PRAYERS.gozos.length - 1 ? "disabled" : ""}>Siguiente estrofa →</button></div>`
-          : `<div class="gozo-refrain ${state.pulseGozos ? "pulse-on" : ""}">🎶 Todos cantan tras cada estrofa:<br/>«¡Ven a nuestras almas, ven no tardes tanto!»<br/><span style="font-size:0.8rem; font-weight:500; color:var(--text);">Toca <strong>▶ Cantar coro (solo audio)</strong> al terminar cada gozo para reproducir la pista cantada.</span></div>
+          : `<div class="gozo-refrain ${state.pulseGozos ? "pulse-on" : ""}">🎶 Todos cantan tras cada estrofa:<br/>«¡Ven a nuestras almas, ven no tardes tanto!»<br/><span style="font-size:0.8rem; font-weight:500; color:var(--text);">Toca <strong>▶ Cantar coro (0:18)</strong> al terminar cada gozo para reproducir la pista cantada.</span></div>
              ${PRAYERS.gozos.map((st, idx) => `
-               <div class="gozo-stanza">
-                 <div class="gozo-num">Estrofa ${idx + 1} de 12 · 📖 ${GOZOS_REFS[idx] || ""}</div>
+               <div class="gozo-stanza" id="gozo-card-${idx}">
+                 ${renderGozoHeader(idx)}
                  <div class="prayer-text" style="white-space:pre-line;">${st}</div>
                  ${renderChorusAfter(idx)}
                </div>`).join("")}`;
@@ -3227,9 +3320,12 @@
             <div><div class="step-kicker">Día ${d.day} · Paso 4 de 6</div><h2 class="reading-title">4. Gozos (Aspiraciones al Niño Jesús)</h2></div>
             <button class="btn ${state.pulseGozos ? "btn-active" : ""}" id="btn-pulse">✨ Pulso visual: ${state.pulseGozos ? "Sí" : "No"}</button>
           </div>
-          ${renderTurnBadge("gozos")}
           ${renderSectionPhoto(SCENE_IMAGES.gozos, "Gozos en familia · ¡Ven a nuestras almas, ven no tardes tanto!")}
           ${renderAudioPlayerBar("gozos", "Cántico sencillo (Gozos)", GOZOS_YT_VIDEO)}
+          <div class="gozos-mode-bar">
+            <label><input type="checkbox" id="chk-gozos-autonext" ${state.gozosAutoNext ? "checked" : ""} /> ⏭ Avanzar automáticamente a la siguiente estrofa al terminar el coro</label>
+            <label><input type="checkbox" id="chk-gozos-maracas" ${state.gozosChorusMaracas ? "checked" : ""} /> 🪇 Acompañar el coro con maracas reales</label>
+          </div>
           ${renderTtsBar("gozos-read", "Escuchar recitación de los 12 Gozos")}
           <div id="sec-gozos-wrap">${stanzasHtml}</div>`;
       } else if (step.id === "gesto") {
@@ -3289,6 +3385,7 @@
           </details>
           <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
             <button class="btn btn-wa" id="btn-wa-card">📲 Compartir Día ${d.day} e intención por WhatsApp</button>
+            <button class="btn btn-primary" id="btn-postcard-png">🖼️ Descargar postal familiar (PNG)</button>
             <button class="btn" onclick="window.print()">🖨️ Imprimir esta vista</button>
           </div>`;
       } else if (step.id === "villancicos") {
@@ -3496,22 +3593,70 @@
       const gozoNext = document.getElementById("gozo-next");
       if (gozoPrev) gozoPrev.addEventListener("click", () => { if (state.gozoIdx > 0) { state.gozoIdx--; state.activeGozoChorus = null; renderReadingCard(); } });
       if (gozoNext) gozoNext.addEventListener("click", () => { if (state.gozoIdx < PRAYERS.gozos.length - 1) { state.gozoIdx++; state.activeGozoChorus = null; renderReadingCard(); } });
+      const chkAutoNext = document.getElementById("chk-gozos-autonext");
+      if (chkAutoNext) chkAutoNext.addEventListener("change", () => {
+        state.gozosAutoNext = chkAutoNext.checked;
+        savePrefs();
+      });
+      const chkChorusMaracas = document.getElementById("chk-gozos-maracas");
+      if (chkChorusMaracas) chkChorusMaracas.addEventListener("change", () => {
+        state.gozosChorusMaracas = chkChorusMaracas.checked;
+        savePrefs();
+      });
       document.querySelectorAll("[data-gozo-chorus]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const idx = parseInt(btn.dataset.gozoChorus, 10);
-          state.activeGozoChorus = (state.activeGozoChorus === idx) ? null : idx;
+          const opening = state.activeGozoChorus !== idx;
+          if (!opening && window.__autoMaracasActive) {
+            audioEngine.stopRealMaracas();
+            window.__autoMaracasActive = false;
+            updateAudioBarUI();
+          }
+          state.activeGozoChorus = opening ? idx : null;
           renderReadingCard();
           if (state.activeGozoChorus !== null) {
             const audioEl = document.getElementById("active-gozo-chorus-audio");
             if (audioEl) {
+              if (state.gozosChorusMaracas && !audioEngine.realMaracasOn) {
+                audioEngine.toggleRealMaracas();
+                window.__autoMaracasActive = true;
+              }
               audioEl.play().catch(() => {});
               audioEl.addEventListener("ended", () => {
+                if (window.__autoMaracasActive) {
+                  audioEngine.stopRealMaracas();
+                  window.__autoMaracasActive = false;
+                  updateAudioBarUI();
+                }
                 if (state.activeGozoChorus === idx) {
                   state.activeGozoChorus = null;
-                  renderReadingCard();
+                  if (state.gozosAutoNext && idx < PRAYERS.gozos.length - 1) {
+                    if (state.tvMode) state.gozoIdx = idx + 1;
+                    renderReadingCard();
+                    if (!state.tvMode) {
+                      const nextCard = document.getElementById(`gozo-card-${idx + 1}`);
+                      if (nextCard) nextCard.scrollIntoView({ behavior: "smooth", block: "center" });
+                    }
+                  } else {
+                    renderReadingCard();
+                  }
                 }
               });
             }
+          }
+        });
+      });
+      document.querySelectorAll("[data-pdone]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const i = parseInt(btn.dataset.pdone, 10);
+          const nextSec = btn.dataset.nextSec;
+          state.prayersDone[i] = !state.prayersDone[i];
+          renderReadingCard();
+          if (state.prayersDone[i] && nextSec) {
+            const target = document.getElementById(nextSec);
+            if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+          } else if (state.prayersDone[i] && i === 3) {
+            showCelebrationToast("🙏 ¡Las 4 oraciones completadas! Pueden pasar al Paso 3.");
           }
         });
       });
@@ -3536,6 +3681,8 @@
       if (finishDayBtn) finishDayBtn.addEventListener("click", toggleLitDay);
       const waCardBtn = document.getElementById("btn-wa-card");
       if (waCardBtn) waCardBtn.addEventListener("click", shareWhatsApp);
+      const postcardBtn = document.getElementById("btn-postcard-png");
+      if (postcardBtn) postcardBtn.addEventListener("click", generateFamilyPostcard);
 
       document.querySelectorAll("[data-carol]").forEach((b) => b.addEventListener("click", () => {
         state.carolIdx = parseInt(b.dataset.carol, 10);
@@ -3549,16 +3696,176 @@
 
     function toggleLitDay() {
       const idx = state.litDays.indexOf(state.day);
-      if (idx === -1) state.litDays.push(state.day); else state.litDays.splice(idx, 1);
+      const turningOn = idx === -1;
+      if (turningOn) state.litDays.push(state.day); else state.litDays.splice(idx, 1);
       savePrefs(); renderHeroAndVelitas(); renderReadingCard();
+      if (turningOn) {
+        audioEngine.playChime();
+        spawnSparkles(18);
+        if (state.litDays.length === 9) {
+          showCelebrationToast("🎄✨ ¡9/9 velitas encendidas! ¡Feliz Navidad! Descarga tu postal familiar en el Paso 5.");
+        } else {
+          showCelebrationToast(`🕯️ ¡Velita del Día ${state.day} encendida! (${state.litDays.length}/9 completados)`);
+        }
+      }
+    }
+
+    async function generateFamilyPostcard() {
+      const d = DAYS[state.day - 1];
+      const W = 1080, H = 1350;
+      const cv = document.createElement("canvas");
+      cv.width = W; cv.height = H;
+      const g = cv.getContext("2d");
+
+      // Fondo nocturno degradado
+      const bg = g.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, "#0b1428");
+      bg.addColorStop(0.55, "#152342");
+      bg.addColorStop(1, "#0b1220");
+      g.fillStyle = bg;
+      g.fillRect(0, 0, W, H);
+
+      // Estrellas decorativas
+      for (let i = 0; i < 65; i++) {
+        const sx = (i * 173) % W;
+        const sy = (i * 97) % H;
+        g.fillStyle = `rgba(254, 243, 199, ${0.22 + (i % 5) * 0.12})`;
+        g.beginPath(); g.arc(sx, sy, 1.5 + (i % 3), 0, Math.PI * 2); g.fill();
+      }
+
+      // Marco dorado
+      g.strokeStyle = "#f5b942";
+      g.lineWidth = 5;
+      g.strokeRect(36, 36, W - 72, H - 72);
+      g.strokeStyle = "rgba(245, 185, 66, 0.35)";
+      g.lineWidth = 2;
+      g.strokeRect(48, 48, W - 96, H - 96);
+
+      // Encabezado
+      g.textAlign = "center";
+      g.fillStyle = "#f5b942";
+      g.font = "700 28px Inter, Segoe UI, sans-serif";
+      g.fillText("⭐ NOVENA DE AGUINALDOS 2026 ⭐", W / 2, 108);
+      g.fillStyle = "#fef3c7";
+      g.font = "italic 600 24px Georgia, serif";
+      g.fillText(state.familySeal ? state.familySeal : "Camino de Esperanza y Paz · Colombia", W / 2, 148);
+
+      // Ilustración acuarela del día
+      try {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = d.image; });
+        const ix = 76, iy = 182, iw = W - 152, ih = 450;
+        g.save();
+        g.beginPath();
+        g.roundRect(ix, iy, iw, ih, 24);
+        g.clip();
+        const scale = Math.max(iw / img.width, ih / img.height);
+        const dw = img.width * scale, dh = img.height * scale;
+        g.drawImage(img, ix + (iw - dw) / 2, iy + (ih - dh) / 2, dw, dh);
+        g.restore();
+        g.strokeStyle = "#f5b942";
+        g.lineWidth = 4;
+        g.beginPath();
+        g.roundRect(ix, iy, iw, ih, 24);
+        g.stroke();
+      } catch (_) {}
+
+      const wrapText = (text, x, y, maxW, lineH, maxLines) => {
+        const words = String(text || "").split(/\s+/);
+        let line = "";
+        let yy = y;
+        let count = 0;
+        for (let i = 0; i < words.length; i++) {
+          const test = line ? line + " " + words[i] : words[i];
+          if (g.measureText(test).width > maxW && line) {
+            g.fillText(line, x, yy);
+            line = words[i];
+            yy += lineH;
+            count++;
+            if (maxLines && count >= maxLines - 1) break;
+          } else {
+            line = test;
+          }
+        }
+        if (line) { g.fillText(line, x, yy); yy += lineH; }
+        return yy;
+      };
+
+      // Día y velitas
+      g.fillStyle = "#fde68a";
+      g.font = "700 34px Georgia, serif";
+      g.fillText(`Día ${d.day} · ${d.date}   |   🕯️ ${state.litDays.length}/9 velitas`, W / 2, 695);
+
+      // Lema
+      g.fillStyle = "#ffffff";
+      g.font = "700 38px Georgia, serif";
+      let nextY = wrapText(`«${d.lema}»`, W / 2, 762, W - 160, 48, 3);
+
+      // Cita bíblica
+      g.fillStyle = "#f5b942";
+      g.font = "700 24px Inter, Segoe UI, sans-serif";
+      g.fillText(`📖 ${d.scriptureRef}`, W / 2, nextY + 20);
+      g.fillStyle = "#e2e8f0";
+      g.font = "italic 25px Georgia, serif";
+      nextY = wrapText(`«${d.scriptureText}»`, W / 2, nextY + 60, W - 160, 36, 4);
+
+      // Compromiso o nombres de familia
+      const famCommit = (state.familyCommitments[String(d.day)] || "").trim();
+      const boxY = Math.max(nextY + 24, 1020);
+      g.fillStyle = "rgba(245, 185, 66, 0.14)";
+      g.strokeStyle = "rgba(245, 185, 66, 0.65)";
+      g.lineWidth = 2;
+      g.beginPath(); g.roundRect(76, boxY, W - 152, 165, 18); g.fill(); g.stroke();
+
+      g.fillStyle = "#f5b942";
+      g.font = "700 22px Inter, Segoe UI, sans-serif";
+      g.fillText(famCommit ? "✍️ Nuestro compromiso familiar" : "🤝 Gesto familiar de hoy", W / 2, boxY + 42);
+      g.fillStyle = "#fffbeb";
+      g.font = "500 24px Georgia, serif";
+      wrapText(famCommit || d.gesto, W / 2, boxY + 84, W - 210, 33, 3);
+
+      // Pie con participantes y enlace
+      g.fillStyle = "#cbd5e1";
+      g.font = "600 21px Inter, Segoe UI, sans-serif";
+      if (state.familyMembers.length) {
+        g.fillText(`Rezando juntos: ${state.familyMembers.join(" · ")}`, W / 2, H - 96);
+      }
+      g.fillStyle = "#f5b942";
+      g.font = "600 20px Inter, Segoe UI, sans-serif";
+      g.fillText("labateca-turismo.github.io/novena-de-aguinaldos-2026", W / 2, H - 62);
+
+      const fileName = `Novena_2026_Dia_${d.day}.png`;
+      cv.toBlob(async (blob) => {
+        if (!blob) return;
+        try {
+          const file = new File([blob], fileName, { type: "image/png" });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              files: [file],
+              title: `Novena de Aguinaldos 2026 — Día ${d.day}`,
+              text: `🕯️ Día ${d.day} (${d.date}): «${d.lema}»`
+            });
+            return;
+          }
+        } catch (_) {}
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = fileName;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        showCelebrationToast(`🖼️ Postal del Día ${d.day} descargada (${fileName})`);
+      }, "image/png");
     }
 
     function shareWhatsApp() {
       const d = DAYS[state.day - 1];
       const shareUrl = location.href.startsWith("http") ? `${location.origin}${location.pathname}#dia-${d.day}` : "";
       const famCommit = (state.familyCommitments[String(d.day)] || "").trim();
+      const seal = (state.familySeal || "").trim();
       const msg = [
         `⭐ *Novena de Aguinaldos — Camino de Esperanza y Paz*`,
+        seal ? `🏡 *${seal}*` : "",
         `🕯️ *Día ${d.day} (${d.date})*`,
         `✨ *Lema:* ${d.lema}`,
         `📖 *${d.scriptureRef}:* ${d.scriptureText}`,
@@ -3680,10 +3987,33 @@
         swReloading = true;
         location.reload();
       });
-      navigator.serviceWorker.register("sw.js?v=20", { updateViaCache: "none" })
+      navigator.serviceWorker.register("sw.js?v=21", { updateViaCache: "none" })
         .then((reg) => { reg.update().catch(() => {}); })
         .catch(() => {});
     }
+
+    // Instalación directa como App en el celular (PWA beforeinstallprompt)
+    let deferredInstallPrompt = null;
+    const pwaBtns = [document.getElementById("btn-install-pwa"), document.getElementById("btn-install-pwa-bottom")].filter(Boolean);
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      pwaBtns.forEach((b) => { b.style.display = "inline-flex"; });
+    });
+    pwaBtns.forEach((b) => {
+      b.addEventListener("click", async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        try { await deferredInstallPrompt.userChoice; } catch (_) {}
+        deferredInstallPrompt = null;
+        pwaBtns.forEach((btn) => { btn.style.display = "none"; });
+      });
+    });
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      pwaBtns.forEach((btn) => { btn.style.display = "none"; });
+      showCelebrationToast("📲 ¡Novena instalada en tu dispositivo!");
+    });
 
     // Cajón rápido de controles en la cabecera + flechas del carrusel móvil de días
     const quickToolsBtn = document.getElementById("btn-quick-tools");
@@ -3707,14 +4037,16 @@
     if (vLeft && vGridEl) vLeft.addEventListener("click", () => vGridEl.scrollBy({ left: -210, behavior: "smooth" }));
     if (vRight && vGridEl) vRight.addEventListener("click", () => vGridEl.scrollBy({ left: 210, behavior: "smooth" }));
 
-    // Modal: Modo Rezo en Familia (Turnos)
+    // Modal: Modo Rezo en Familia (Turnos y Sello del Hogar)
     const famBackdrop = document.getElementById("family-modal-backdrop");
     const famInput = document.getElementById("family-member-input");
+    const famSealInput = document.getElementById("family-seal-input");
     const famRotateChk = document.getElementById("chk-family-rotate");
     function renderFamilyModal() {
       const listEl = document.getElementById("family-members-list");
       const prevEl = document.getElementById("family-turns-preview");
       if (famRotateChk) famRotateChk.checked = state.familyRotate;
+      if (famSealInput) famSealInput.value = state.familySeal || "";
       if (listEl) {
         listEl.innerHTML = state.familyMembers.length
           ? state.familyMembers.map((m, i) => `<span class="family-member-pill">👤 ${escapeHtml(m)} <button data-rm-fam="${i}" aria-label="Quitar">✕</button></span>`).join("")
@@ -3748,6 +4080,13 @@
     };
     document.getElementById("btn-add-family-member").addEventListener("click", addFamilyMember);
     famInput.addEventListener("keydown", (e) => { if (e.key === "Enter") addFamilyMember(); });
+    if (famSealInput) {
+      famSealInput.addEventListener("input", () => {
+        state.familySeal = famSealInput.value.trim();
+        savePrefs();
+        applyThemeAndFont();
+      });
+    }
     document.getElementById("btn-family-preset").addEventListener("click", () => {
       state.familyMembers = ["Guía", "Lector 1", "Lector 2", "Niños"];
       savePrefs(); renderFamilyModal(); applyThemeAndFont(); renderReadingCard();
